@@ -2,6 +2,646 @@
   "version": 1,
   "posts": [
     {
+      "filename": "20261120-sdd-asistente-ia-v2.md",
+      "title": "\"Asistente IA v2: plan técnico y tareas listas\"",
+      "excerpt": "Se preparó la especificación completa de la segunda versión del Asistente IA: más funciones en Conversaciones, Skills y Traductor, siete pantallas nuevas y modelos de IA alojados en el propio servidor…",
+      "tags": [
+        "asistente-ia",
+        "planificacion",
+        "modelos-locales"
+      ],
+      "date": "2026-11-20",
+      "content": "# Asistente IA v2: plan técnico y tareas listas\n\n## Resumen\n\nSe preparó la especificación completa de la segunda versión del Asistente IA: más funciones en Conversaciones, Skills y Traductor, siete pantallas nuevas y modelos de IA alojados en el propio servidor. Aún no se programó nada.\n\n## Descripción\n\n### Contexto\n\nEl Asistente IA ejecuta sus modelos en el navegador y los descarga de servicios de terceros. Su código está dentro de las vistas, lo que dificulta ampliarlo.\n\n### Porqué\n\nSe quiere ampliar el asistente, no depender de terceros y mantener los modelos fuera de las carpetas públicas e internas del software.\n\n### Descripción\n\nSe creó el proyecto `projects/asistente_ia_v2/` con requisitos, especificaciones, arquitectura, validación y 367 tareas atómicas repartidas en cinco fases, y dos decisiones de arquitectura propuestas (modelos locales y copiloto local). Quedan ocho decisiones que debe tomar el usuario antes de empezar.\n\n## Contenido del cambio\n\nEl plan cubre resumen y acta de conversaciones, exportar subtítulos, traducción en sesión, varios hablantes, audio subido, sentimiento y entidades, un copiloto local, y nuevas pantallas de transcripción de archivos, actas, análisis de texto, OCR, catálogo de modelos, informe de uso y widgets.\n\n## Notas\n\nSin breaking changes ni acción requerida por ahora. Requiere responder las decisiones abiertas (ruta de la carpeta de modelos, espacio en disco, licencias y otras) para desbloquear la implementación.\n"
+    },
+    {
+      "filename": "20261119-sdd-gestion-cron.md",
+      "title": "\"Especificación del motor de cron (proyecto gestion-cron)\"",
+      "excerpt": "Se escribió la especificación completa de un módulo cron para ejecutar tareas programadas desde el backoffice. Todavía no hay código: queda a la espera de aprobación.",
+      "tags": [
+        "cron",
+        "sdd",
+        "administracion"
+      ],
+      "date": "2026-11-19",
+      "content": "# Especificación del motor de cron (proyecto gestion-cron)\n\n## Resumen\n\nSe escribió la especificación completa de un módulo `cron` para ejecutar tareas programadas desde el backoffice. Todavía no hay código: queda a la espera de aprobación.\n\n## Descripción\n\n### Contexto\n\nHoy los cálculos predictivos (reposición, segmentación de clientes, riesgo de cancelación, uso anómalo de tokens) solo se recalculan a mano. El futuro CRM necesitará recordatorios, envíos masivos y limpiezas programadas.\n\n### Porqué\n\nUn único crontab del sistema, una vez por minuto, permite que cada tarea se active, desactive y cambie de frecuencia desde la pantalla de administración, sin tocar el servidor.\n\n### Descripción\n\nEl proyecto `projects/gestion-cron/` define un runner de línea de comandos (`admin/cron.php`), una tabla de jobs y otra de ejecuciones, un listado de jobs (activar, editar la expresión cron con presets, ejecutar ahora) y un historial con retención. Cada módulo declara sus jobs en un archivo `cron.php`; los cuatro recálculos predictivos serán los primeros. El módulo se excluye del servidor MCP. Se documenta como decisión en `docs/architecture/decisions/0026-motor-cron-manifiesto-por-modulo.md` (propuesta).\n\n## Contenido del cambio\n\nRequisitos, especificaciones (funcional, técnica, base de datos, API, seguridad), arquitectura, 120 tareas atómicas y el esqueleto de validación, además del ADR-0026.\n\n## Notas\n\nQuedan decisiones propias del arquitecto por aprobar (por ejemplo, que \"Ejecutar ahora\" encole el job en lugar de correrlo en la web y que los jobs iniciales se creen inactivos).\n"
+    },
+    {
+      "filename": "20261119-sdd-crm.md",
+      "title": "\"Especificación del CRM y marketing: un módulo independiente y seguro\"",
+      "excerpt": "Se dejó escrita, para aprobación, la especificación completa de un CRM y marketing dentro del panel de administración: cuentas, contactos, leads, oportunidades, actividades, correo, campañas, casos y…",
+      "tags": [
+        "CRM",
+        "Marketing",
+        "Especificación",
+        "Seguridad"
+      ],
+      "date": "2026-11-19",
+      "content": "# Especificación del CRM y marketing: un módulo independiente y seguro\n\n## Resumen\n\nSe dejó escrita, para aprobación, la especificación completa de un CRM y marketing dentro del panel de administración: cuentas, contactos, leads, oportunidades, actividades, correo, campañas, casos y base de conocimiento. Vive en un solo módulo independiente del resto del negocio y no es visible para el MCP ni para la consulta por IA. Aún no se programó nada.\n\n## Descripción\n\n### Contexto\n\nEl panel no tenía una capa de relación con clientes. Tras compararlo con un CRM abierto (solo como inspiración, sin copiar código) se acordó construirla como un módulo propio, con sus propias tablas, sin mezclarla con entidades, campañas, cotizaciones ni reservas.\n\n### Porqué\n\nPara vender y comunicar de forma ordenada hace falta una base de datos de personas y empresas, un embudo de oportunidades, actividades con recordatorios y campañas de correo con baja y consentimiento. Como maneja datos personales y publica enlaces públicos (baja, confirmación, formularios), la seguridad y la privacidad se resolvieron antes de escribir código.\n\n### Descripción\n\n- Se creó el proyecto de especificación `projects/crm/`: requisitos (47), especificaciones funcional, técnica, de base de datos (42 tablas), de API (33 permisos y 309 rutas) y de seguridad, la arquitectura y un plan de trabajo de 1.199 tareas pequeñas ordenadas por dependencias, en seis fases más una transversal.\n- Todos los permisos del CRM van en una categoría nueva, «CRM Marketing», que se crea sola al instalar el módulo.\n- Se redactó el ADR-0027 «CRM independiente del negocio» (tablas propias, sin dependencia ni interacción con los módulos de negocio, y exclusión del MCP y de la IA) y el ADR-0028 que amplía de forma mínima el envío de correo para poder incluir el enlace de baja.\n- Las páginas públicas (baja, confirmación, formularios, medición de aperturas y clics) irán en una interfaz separada, `admin/public_crm`, con su propio sitio, sin sesión del panel y con diseño Bulma.\n- Las dudas que dependen del usuario (por ejemplo si el panel es accesible desde Internet) quedaron listadas para responder antes de empezar.\n\n## Contenido del cambio\n\nEl usuario podrá, una vez aprobado: gestionar cuentas y contactos con varios correos y teléfonos, captar leads por formularios web con confirmación, repartirlos entre vendedores, convertirlos en oportunidades y verlas en un tablero; agendar actividades con recordatorios y calendario; enviar correos desde cada ficha y campañas masivas con límites de envío, baja de un clic y medición de aperturas y clics; atender casos con una base de conocimiento; y importar o exportar datos. Cada persona solo ve lo que le corresponde por su equipo.\n\n## Notas\n\nSin breaking changes ni acción requerida por ahora: solo documentación. Antes de implementar hay que aprobar la especificación, responder las dudas abiertas (por ejemplo, el host público y una cuenta de base de datos con permisos mínimos) y contar con el proyecto de cron (los recordatorios y envíos masivos dependen de él).\n"
+    },
+    {
+      "filename": "20261118-sdd-geografia-chile.md",
+      "title": "\"Spec lista para integrar mapas y datos geográficos de Chile en el backoffice\"",
+      "excerpt": "Se diseñó, sin programar, la integración de los mapas por región y comuna de Chile (datos de la Biblioteca del Congreso Nacional): mapas coloreados en widgets e informes, selector de comuna por clic e…",
+      "tags": [
+        "geografia",
+        "mapas",
+        "sdd",
+        "chile"
+      ],
+      "date": "2026-11-18",
+      "content": "# Spec lista para integrar mapas y datos geográficos de Chile en el backoffice\n\n## Resumen\n\nSe diseñó, sin programar, la integración de los mapas por región y comuna de Chile (datos de la Biblioteca del Congreso Nacional): mapas coloreados en widgets e informes, selector de comuna por clic en formularios y detección offline de la comuna de unas coordenadas. El proyecto `geografia-chile` queda con requisitos, especificaciones, arquitectura y 193 tareas atómicas a la espera de aprobación.\n\n## Descripción\n\n### Contexto\n\nLa carpeta `1INTEGRAR/` traía los límites de comunas y regiones de Chile y un conjunto de algoritmos de mapas. El backoffice solo tenía mapas por coordenadas y los catálogos de regiones y comunas no guardan el código oficial (CUT) que permite cruzarlos con esos límites.\n\n### Porqué\n\nSe quiere ver ventas, clientes y flota por región o comuna, elegir la ubicación de un registro con un clic y saber en qué comuna cae una coordenada sin pagar ni depender de un servicio externo, sin hacer más pesadas las pantallas que no usan mapas.\n\n### Descripción\n\n- Proyecto `projects/geografia-chile/` con requisitos (incluida la lista de ideas de una segunda fase, sin tareas todavía), cinco especificaciones, arquitectura, 193 tareas ejecutables y un esqueleto de validación con los cinco fallos más probables sin prueba.\n- Dos decisiones de arquitectura propuestas: los recursos geográficos se descargan solo cuando una pantalla pide un mapa (nada en la cabecera global) y los cambios a los catálogos de ubicación viajan en un archivo de migración nuevo, aplicado de forma repetible por un módulo nuevo `geografia`, sin tocar el instalador inicial.\n- Se midieron los datos reales: 351 comunas en el sistema frente a 345 en el mapa oficial, 15 regiones frente a 16 (falta Ñuble) y los casos que hay que conciliar a mano.\n\n- Actualización del mismo día: los tres informes geográficos (catálogo, entidades por comuna y cobertura de flota) se agrupan en la categoría de permisos \"Geografía Chile\" bajo el módulo `geografia`; se descarta la exposición por MCP y se decide dotar de coordenadas a las máquinas (pendiente de planificar).\n\n- Aprobación: el usuario aceptó la especificación completa con los valores propuestos; las decisiones de diseño quedan firmes y las dos decisiones de arquitectura pasan a aceptadas. Además se planificó (17 tareas) dotar a las máquinas de ubicación con un mapa editable en su ficha.\n\n## Contenido del cambio\n\nNo hay cambios visibles todavía: es la especificación. Cuando se apruebe y se implemente, el administrador verá un nuevo catálogo geográfico, tres bloques con mapa en la pantalla principal, dos informes nuevos y un mapa en el informe de ventas, además de un selector de comuna en los formularios de contactos, usuarios y solicitantes.\n\n## Notas\n\nSin breaking changes ni acción requerida. Ya no quedan preguntas abiertas: el usuario aceptó todos los valores propuestos.\n"
+    },
+    {
+      "filename": "20261118-modulo-traductor.md",
+      "title": "\"Nuevo módulo Traductor: conversaciones traducidas en vivo con copiloto de IA configurable\"",
+      "excerpt": "El backoffice incorpora un traductor de conversación en tiempo real: dos personas hablan en idiomas distintos y la pantalla transcribe, traduce y guarda cada turno. Un copiloto de IA opcional, configu…",
+      "tags": [
+        "traductor",
+        "modulo",
+        "ia",
+        "sdd"
+      ],
+      "date": "2026-11-18",
+      "content": "# Nuevo módulo Traductor: conversaciones traducidas en vivo con copiloto de IA configurable\n\n## Resumen\n\nEl backoffice incorpora un traductor de conversación en tiempo real: dos personas hablan en idiomas distintos y la pantalla transcribe, traduce y guarda cada turno. Un copiloto de IA opcional, configurable por el administrador, puede sugerir respuestas o armar fichas y resúmenes mientras se habla.\n\n## Descripción\n\n### Contexto\n\nEl proyecto de código abierto «Elffuss Translator» (Apache-2.0) funcionaba como página independiente, con las skills conectadas a un servicio externo fijo. El backoffice no tenía nada equivalente.\n\n### Porqué\n\nSe quería usar el traductor dentro de la plataforma, guardar las conversaciones y poder conectar la IA que cada organización prefiera, sin depender de un proveedor concreto ni modificar el diseño general del panel.\n\n### Descripción\n\n- Nuevo módulo `traductor` con listado de conversaciones (crear, ver, editar título, borrar) y un botón para abrir el traductor.\n- La voz se reconoce y traduce en el propio navegador; el audio no sale del equipo. Cada turno traducido se guarda en el servidor, asociado al usuario.\n- Cuatro skills en vivo (ventas, ficha de cliente, facilitador de reunión, resumen). La IA se configura en un único bloque al inicio del controlador (proveedor, dirección, modelo, clave, tiempo máximo y los textos de cada skill); sin configurar, el panel avisa en lugar de fallar.\n- La clave nunca llega al navegador; hay límite de peticiones por usuario y registro de auditoría. La vista que propone la IA se muestra aislada y sin ejecutar scripts.\n- Antes de empezar se pide aceptar un aviso: el texto se guarda y, con una skill activa, se envía al proveedor de IA.\n- El módulo queda fuera del acceso por MCP y conserva el aviso de licencia Apache-2.0.\n\n## Contenido del cambio\n\nConversaciones traducidas en vivo, historial por usuario y asistencia de IA opcional con el proveedor que se elija.\n\n## Notas\n\n- Acción requerida: ejecutar «Actualizar Modulo» en Sistema para crear tablas, permisos y rutas, y configurar el copiloto si se quiere usar.\n- Requiere HTTPS o `localhost`, micrófono y, para la mejor experiencia, Chrome o Edge; la primera vez se descargan los modelos (una sola vez).\n- Sin breaking changes. Informe/Excel de conversaciones no incluido.\n"
+    },
+    {
+      "filename": "20261118-geografia-chile-correcciones-verificacion.md",
+      "title": "\"Correcciones de la verificación de geografía de Chile\"",
+      "excerpt": "Se corrigieron los hallazgos de la revisión de las fichas de entidad, los formularios con comuna y el informe de ventas por región. Falta ejecutar las suites y las pruebas manuales en el navegador.",
+      "tags": [
+        "geografia",
+        "entidades",
+        "informes"
+      ],
+      "date": "2026-11-18",
+      "content": "# Correcciones de la verificación de geografía de Chile\n\n## Resumen\n\nSe corrigieron los hallazgos de la revisión de las fichas de entidad, los formularios con comuna y el informe de ventas por región. Falta ejecutar las suites y las pruebas manuales en el navegador.\n\n## Descripción\n\n### Contexto\n\nLa revisión estática dejó cuatro problemas que impedían dar por terminada la integración del mapa y la comuna.\n\n### Porqué\n\nCada uno contradecía la especificación o rompía un flujo que ya funcionaba.\n\n### Detalle\n\n- La ficha de la entidad ahora siempre indica en qué comuna cae la coordenada y avisa cuando no coincide con la comuna registrada.\n- Contactos y solicitantes ya no rechazan guardar una región sin comuna: la verificación solo corre si se informan ambas, igual que en usuarios.\n- El informe de ventas responde error 400 si la región no es un número entre 1 y 15.\n- Se ajustaron dos conteos de la suite de entidades que no reflejaban la vista parcial de listas añadida antes.\n- Mediciones: la búsqueda de comuna por coordenadas tarda 41 ms la primera vez y 0,04 ms después; `install.sql` no cambió.\n\nRegistro técnico: `docs/history/2026-11-18_geografia-chile-cierre-verificaciones--developer.md`.\n"
+    },
+    {
+      "filename": "20261118-fusion-sii-functionexternaldata.md",
+      "title": "\"Indicadores del SII movidos a la clase functionExternalData\"",
+      "excerpt": "Los dos métodos de indicadores del SII se fusionaron en functionExternalData::getDataSIIindicadores(), que ya no recibe la URL.",
+      "tags": [
+        "refactor",
+        "sii"
+      ],
+      "date": "2026-11-18",
+      "content": "# Resumen\n\nLos dos métodos de indicadores del SII se fusionaron en `functionExternalData::getDataSIIindicadores()`, que ya no recibe la URL.\n\n## Descripción\n\n### Contexto\n\n`FunctionsServerWeb` tenía `getDataSIIindicadores($URL)` y `getDataSIIindicador($URL, $Indicador)`.\n\n### Porqué\n\nAgrupar los datos de fuentes externas en una clase propia y simplificar la llamada: la URL del RSS (`https://zeus.sii.cl/admin/rss/sii_ind_rss.xml`) queda interna.\n\n### Detalle\n\n- Nueva clase `functionExternalData` con `getDataSIIindicadores(string $Indicador = '')`: sin argumento lista todos; con texto devuelve el indicador coincidente.\n- `UIWidgetsIndicators` actualizado; métodos antiguos eliminados de `FunctionsServerWeb`.\n- Más robusto ante fallos del RSS (ya no itera si la descarga falló).\n\nDetalle técnico: `docs/history/2026-11-18_fusion-sii-functionexternaldata--developer.md`.\n"
+    },
+    {
+      "filename": "20261115-unificacion-modulos-features.md",
+      "title": "\"Un solo catálogo de módulos: qué hace cada uno, qué trae y de qué depende\"",
+      "excerpt": "FEATURES.md explicaba los módulos en dos bloques separados: uno funcional y otro técnico. Ahora hay un catálogo único que va del nombre que ve el usuario a la carpeta real, sus controladores y sus dep…",
+      "tags": [
+        "documentación",
+        "módulos",
+        "dependencias"
+      ],
+      "date": "2026-11-15",
+      "content": "# Un solo catálogo de módulos: qué hace cada uno, qué trae y de qué depende\n\n## Resumen\n\n`FEATURES.md` explicaba los módulos en dos bloques separados: uno funcional y otro técnico. Ahora hay un catálogo único que va del nombre que ve el usuario a la carpeta real, sus controladores y sus dependencias, con un mapa, un inventario técnico, un diagrama de dependencias y un orden de instalación sugerido.\n\n## Descripción\n\n### Contexto\n\nLa documentación de funcionalidades tenía dos tablas que hablaban de lo mismo sin hablarse entre sí. Una listaba los módulos por nombre funcional —\"Gestión Bodegas y Productos\", \"Gestión documentos mercantiles\"— y su carpeta. La otra listaba las 22 carpetas reales con sus controladores e indicadores de installer, testing, widgets y functions. Para responder \"¿de qué depende campañas?\" había que ir a un tercer bloque, y aun así la respuesta estaba incompleta.\n\n### Porqué\n\nQuien lee la documentación quiere resolver una pregunta concreta: qué módulo existe, qué hace, qué piezas trae y qué necesita para funcionar. Tener la respuesta repartida en tres tablas obliga a saltar y a cruzar datos a mano. Además, la tabla de dependencias había quedado atrás respecto al código: `campanas` depende también de `cotizaciones` y de `reservas_servicios`, y `terceros` de `servicios`.\n\n### Descripción\n\nEl documento se reorganizó en torno a una sección **Módulos** con tres niveles de lectura:\n\n| Nivel | Qué responde |\n|---|---|\n| Mapa funcional | Qué módulo ve el usuario, en qué carpeta vive, qué resuelve y de qué depende. |\n| Inventario real | Qué controladores, installer, testing, widgets y functions trae cada carpeta. |\n| Módulos fuera del inventario | Qué funcionalidades se documentaron en otras distribuciones y aquí no existen. |\n\nEl mapa separa los 13 módulos de negocio de los 7 módulos de soporte (principal, archivos, sistema, IA, instalador, maquetación y plataforma), para que no se mezcle lo que usa un cliente con lo que sostiene la aplicación.\n\nDespués, **Dependencias entre módulos** conserva la tabla declarada en los installers y añade tres ayudas: un diagrama Mermaid, un orden de instalación sugerido en cuatro pasos y las dependencias que no están declaradas formalmente (JOIN, rutas entre controladores y helpers transversales).\n\nLas dependencias se contrastaron contra los siete installers que declaran `ListDataModule()`; de ahí salieron las correcciones de `campanas` y `terceros`.\n\n## Contenido del cambio\n\nLa documentación de funcionalidades deja de ser un archivo que hay que estudiar y pasa a ser una ficha que se consulta. Un lector nuevo entiende en una tabla qué módulos existen y qué necesita cada uno; un desarrollador encuentra en la tabla técnica los controladores exactos de la carpeta que va a tocar; y quien instala la plataforma tiene un orden claro para no dejar dependencias a medias.\n\nTambién mejora la fiabilidad: la tabla de dependencias ya refleja lo que declaran los installers, no una versión anterior.\n\n## Notas\n\nSin breaking changes ni acción requerida. Se conservó el ancla `#inventario-real-de-módulos` que usa `README.md`. Queda pendiente sincronizar `docs/architecture/core/modules-inventory.md`, que mantiene la tabla antigua de dependencias y la referencia al helper `FunctionsReservaLimpieza` sustituido por ADR-0010.\n"
+    },
+    {
+      "filename": "20261114-csrf-sitios-publicos.md",
+      "title": "\"La protección CSRF de los sitios públicos ya no es decorativa\"",
+      "excerpt": "Tener las claves de CSRF en la configuración no protegía nada: faltaba ejecutar la comprobación. Ahora ControllerWeb valida el token antes de cada petición de escritura, los seis sitios arrancan la se…",
+      "tags": [
+        "seguridad",
+        "csrf",
+        "sitios",
+        "sesiones"
+      ],
+      "date": "2026-11-14",
+      "content": "# La protección CSRF de los sitios públicos ya no es decorativa\n\n## Resumen\n\nTener las claves de CSRF en la configuración no protegía nada: faltaba ejecutar la comprobación. Ahora `ControllerWeb` valida el token antes de cada petición de escritura, los seis sitios arrancan la sesión y los formularios de contacto y partidas envían el token.\n\n## Descripción\n\n### Contexto\n\nLos seis `ConfigAPP.php` de `sites_*` ya declaraban `csrfEnabled` y `N_MaxItems`. La revisión anterior dejó claro que ese era solo el primer paso: el código que debía leer y aplicar esa configuración no se ejecutaba.\n\nEn concreto:\n\n- `vendors/application/controller/ControllerWeb.php` no declaraba `beforeroute()`.\n- Cuatro bootstraps (`digitalCreations_web`, `enConstruccion`, `frucomex_legal`, `frucomex_web`) no cargaban `CsrfToken.php`, no iniciaban sesión y no publicaban `$CSRF_TOKEN`.\n- Los formularios de `digitalCreations_web` y `frucomex_web` no enviaban token.\n- `sites_frucomex_web/app/config/ConfigAPP.php` declaraba `N_MaxItems` dos veces (2500 y 10000).\n\n### Porqué\n\nEl usuario pidió cerrar los puntos 1 a 5 de la revisión de configuración de los sitios: que la validación CSRF fuera efectiva, que los bootstraps estuvieran completos, que los formularios enviaran el token, que `frucomex_web` no quedara con un fallo latente y que no hubiera claves duplicadas.\n\nLa motivación de fondo es que un token configurado pero no comprobado da una falsa sensación de seguridad. Y una sesión sin iniciar hace que el token no exista: el formulario enviaría el campo, pero la validación no tendría contra qué compararlo.\n\n### Descripción\n\n1. Validación central. Se añadió `ControllerWeb::beforeroute($f3 = null, $params = null)`, que llama a `CsrfToken::guard($f3)` con el mismo patrón que `ControllerBase`. Al ser la clase base de los controladores `main` de los sitios, la validación ocurre en un único punto y las llamadas internas entre controladores heredan el contexto ya validado, sin cambiar firmas.\n\n2. Arranque de sesión. En los cuatro bootstraps que faltaban se carga `CsrfToken.php`, se configura una cookie de sesión endurecida (`HttpOnly`, `SameSite=Lax` y `Secure` cuando la petición es HTTPS), se llama a `session_start()` y se publica `$f3->set('CSRF_TOKEN', CsrfToken::getToken($f3))`.\n\n3. Formularios y AJAX. En `digitalCreations_web` y `frucomex_web` se añadió `<meta name=\"csrf-token\">`, un campo oculto `_token` en los formularios de escritura y una cabecera `X-CSRF-Token` en `SendDataForms`. En `frucomex_web` se hizo también en `header_partida.php`, que es la plantilla que usa la página de partidas.\n\n4. Riesgo de `frucomex_web`. El POST `/partida/update` ya no puede fallar por falta de `CsrfToken`: el bootstrap carga la clase y la sesión existe antes de que se ejecute el controlador.\n\n5. `N_MaxItems` duplicado. Se dejó una sola declaración con valor 10000, que es el valor que PHP usaba de forma efectiva. Así se elimina la ambigüedad sin cambiar el comportamiento.\n\nComo efecto colateral necesario, se corrigieron los `.env` de `digitalCreations_web`, `enConstruccion` y `frucomex_legal`: `SOFTWARE_SLOGAN` tenía un valor con espacios sin comillas y phpdotenv abortaba el arranque.\n\nEvidencias:\n\n- `php -l` sin errores en todos los PHP modificados y `node --check` en los dos `functions.js`.\n- `POST` sin token en `csjpro_web`, `stepclean_web`, `digitalCreations_web` y `frucomex_web` devuelve el cuerpo `{\"status\":419,\"message\":\"Token de seguridad inválido o expirado...\"}`.\n\n## Contenido del cambio\n\nAntes, un formulario podía enviarse desde cualquier otro sitio en nombre del visitante y la aplicación lo aceptaba. Ahora, cada petición de escritura debe llevar el token que el servidor generó para esa sesión. Si falta o no coincide, la respuesta es 419 y no se ejecuta la acción.\n\nPara el visitante no cambia nada visible: el token viaja en un campo oculto o en una cabecera que pone el propio JavaScript de la página.\n\n## Notas\n\nSin breaking changes para el usuario final.\n\nAcción requerida para quien añada un sitio nuevo: su `public/index.php` debe cargar `CsrfToken.php`, iniciar sesión con cookie endurecida y publicar `$CSRF_TOKEN`; y sus formularios de escritura deben enviar `_token` o `X-CSRF-Token`. Si un controlador define su propio `beforeroute()`, debe llamar a `parent::beforeroute($f3, $params)`.\n\nPendiente fuera de este cambio (no autorizado en la sesión):\n\n- `sites_frucomex_web` sigue fallando en `POST /partida/update` por `ConfigAPP::APP['uploadFolder']` ausente (`LocalStorageDriver.php:29`). No es un problema de CSRF.\n- `sites_frucomex_aplication_admin` no arranca porque su `.env` conserva `SOFTWARE_SLOGAN=Software Modular` sin comillas.\n- El Apache local convierte los códigos HTTP 418 y 419 en 500. El cuerpo JSON sí conserva `status: 419`.\n"
+    },
+    {
+      "filename": "20261113-widgets-common-graphics-views.md",
+      "title": "\"Nuevos widgets de UI: countdown, progreso, carrusel, graficos y componentes\"",
+      "excerpt": "Se completan UIWidgetsCommon (cuenta regresiva, estado vacio, progreso, carrusel, copiar al portapapeles), UIWidgetsGraphics (multiserie, donut, radialBar, sparkline) y UIWidgetsViews (timeline, stepp…",
+      "tags": [
+        "widgets",
+        "php"
+      ],
+      "date": "2026-11-13",
+      "content": "# Nuevos widgets de UI: countdown, progreso, carrusel, graficos y componentes\n\n## Resumen\n\nSe completan `UIWidgetsCommon` (cuenta regresiva, estado vacio, progreso, carrusel, copiar al portapapeles), `UIWidgetsGraphics` (multiserie, donut, radialBar, sparkline) y `UIWidgetsViews` (timeline, stepper, avatarStack, table_v8 con fila expandible).\n\n## Descripción\n\n### Contexto\n\nExistian stubs que no cumplian la especificacion del proyecto `functions-vendors-expansion`.\n\n### Porqué\n\nImplementar TASK-012 y TASK-013 segun `specs/functional.md`.\n\n### Descripción\n\nSe reescribieron los widgets en `vendors/application/functions/UIWidgets{Common,Graphics,Views}.php`, con salida escapada, errores via `alertPostData` y los graficos delegando en `generateApexChart`. `php -l` OK.\n\n## Contenido del cambio\n\nLos widgets imprimen HTML Bootstrap listo para usar; los graficos devuelven el mismo tipo de salida que `generateApexChart`.\n\n## Notas\n\n`table_v8($arrData, ['header' => [...]])` imprime filas con detalle desplegable (`colspan`, JS inline, sin dependencias nuevas); las filas con clave `detalle` muestran boton ▸/▾. Los stubs previos de WC-*/GR-* cambian de contrato (nunca siguieron la spec).\n\n## Correcciones post-revision\n\nTras la revision de tester y reviewer se corrigieron (aprobado por el usuario): `sumarMeses`/`restarMeses` recortan a fin de mes (31-ene +1 mes = 29-feb-2024); `slugUrl` devuelve solo minusculas (`nandu-grande`); `validarFechaFutura` con `$IncluirHoy=true` acepta hoy; `generateApexChart` escapa el titulo con `json_encode(JSON_HEX_*)`/`ENT_QUOTES` y valida `$type`/`$height`; `tareasServer` rechaza `$Type` desconocido sin ejecutar shell; `_apexOverride` no emite `var ov = ;` si falla `json_encode`; `_widgetId` usa `random_bytes`; `stepper` castea `(string)$num`. Firmas publicas sin cambios. `php -l` OK.\n"
+    },
+    {
+      "filename": "20261113-skill-excel.md",
+      "title": "\"Skill excel para crear y verificar exportaciones .xlsx\"",
+      "excerpt": "Nueva skill skills/excel/SKILL.md que guía cómo crear una exportación a Excel y cómo verificar sus contratos, helpers, rutas y pruebas.",
+      "tags": [
+        "skills",
+        "excel"
+      ],
+      "date": "2026-11-13",
+      "content": "# Skill excel para crear y verificar exportaciones .xlsx\n\n## Resumen\n\nNueva skill `skills/excel/SKILL.md` que guía cómo crear una exportación a Excel y cómo verificar sus contratos, helpers, rutas y pruebas.\n\n## Descripción\n\n### Contexto\n\nEl patrón de exportación vivía solo en documentos de arquitectura.\n\n### Porqué\n\nPara que revisores y proyectos SDD futuros comprueben siempre el mismo contrato.\n\n### Descripción\n\nSkill con procedimiento de creación, comandos de verificación, criterios de fallo y checklist; enlazada desde el inventario de skills, el README, la skill de transacciones y la receta de informes.\n\n## Contenido del cambio\n\nVerificación repetible de cualquier exportación `exportExcel`.\n\n## Notas\n\nSin breaking changes ni acción requerida.\n"
+    },
+    {
+      "filename": "20261113-functions-vendors-expansion-cierre.md",
+      "title": "\"Cierre de la expansión de funciones de vendors: 59 métodos y desviaciones abiertas\"",
+      "excerpt": "Se cierra el proyecto functions-vendors-expansion con 59 métodos nuevos (cinco de los 64 previstos fueron descartados por decisión del usuario) y la validación documentada, con las desviaciones que si…",
+      "tags": [
+        "functions",
+        "documentacion"
+      ],
+      "date": "2026-11-13",
+      "content": "# Cierre de la expansión de funciones de vendors: 59 métodos y desviaciones abiertas\n\n## Resumen\n\nSe cierra el proyecto `functions-vendors-expansion` con 59 métodos nuevos (cinco de los 64 previstos fueron descartados por decisión del usuario) y la validación documentada, con las desviaciones que siguen abiertas.\n\n## Descripción\n\n### Contexto\n\nEl proyecto añadía métodos a `vendors/application/functions/`. Los widgets se cerraron en `docs/history/20261113-widgets-common-graphics-views.md`; faltaban la validación global y el cierre documental.\n\n### Porqué\n\nEl usuario decidió no implementar `validarTelefonoCL`, `distanciaRuta`, `passwordRehash`, `fuerzaPassword` y `getDeviceType`, y la documentación debía reflejar el código real.\n\n### Descripción\n\nSe ajustaron specs, requisitos, arquitectura y tasks al alcance de 59 métodos, se documentó el formato de datos de `table_v8` y se registró la evidencia: `php -l` 35/35 limpio, 59/59 métodos con PHPDoc completo, smoke CLI con 190 de 193 aserciones PASSED. Los 3 fallos corresponden a firmas distintas de la spec en `getLanguage`, `esBot` y `listarDirectorio`. Detalle en `docs/history/2026-11-13_functions-vendors-expansion-cierre--documentation.md`.\n\n## Contenido del cambio\n\nEl proyecto queda con 15 de 15 tasks hechas. Quedan abiertas desviaciones documentadas (firmas, secciones numeradas, paleta de GR-4, filtro de esquema de imagen) y no se probaron los widgets en navegador.\n\n## Notas\n\nSin breaking changes ni acción requerida: solo cambia documentación. Los stubs previos de widgets y gráficos cambiaron de contrato en el cambio anterior.\n"
+    },
+    {
+      "filename": "20261113-exportar-excel-real-vehiculos.md",
+      "title": "\"Exportar a Excel de verdad: los vehículos\"",
+      "excerpt": "El botón \"Exportar a Excel\" de los vehículos descarga ahora un .xlsx real generado en el servidor.",
+      "tags": [
+        "exportacion",
+        "excel",
+        "vehiculos"
+      ],
+      "date": "2026-11-13",
+      "content": "# Exportar a Excel de verdad: los vehículos\n\n## Resumen\n\nEl botón \"Exportar a Excel\" de los vehículos descarga ahora un .xlsx real generado en el servidor.\n\n## Descripción\n\n### Contexto\n\nEl botón bajaba una tabla HTML con extensión .xls.\n\n### Porqué\n\nEntregar un archivo auténtico (valores tipados, hoja \"Filtros\") con límites de uso, tope de 2.500 filas con aviso y auditoría de cada descarga.\n\n### Descripción\n\nEl servidor repite la consulta de la vista de exportación, escribe las columnas tipadas y descarga `Vehiculos.xlsx`. Solo con nivel 3 o superior. Para activarlo hay que ejecutar \"Actualizar Módulo\" de vehiculos.\n\n## Contenido del cambio\n\n- Nuevo método de exportación, ruta POST y botón en la vista.\n- Pruebas del módulo actualizadas.\n"
+    },
+    {
+      "filename": "20261113-exportar-excel-real-uso-anomalo-tokens.md",
+      "title": "\"Exportar a Excel de verdad: informe de uso anómalo de tokens\"",
+      "excerpt": "El botón \"Exportar a Excel\" del informe de uso anómalo de tokens descarga ahora un .xlsx real generado en el servidor, con los filtros aplicados.",
+      "tags": [
+        "exportacion",
+        "excel",
+        "tokens"
+      ],
+      "date": "2026-11-13",
+      "content": "# Exportar a Excel de verdad: informe de uso anómalo de tokens\n\n## Resumen\n\nEl botón \"Exportar a Excel\" del informe de uso anómalo de tokens descarga ahora un .xlsx real generado en el servidor, con los filtros aplicados.\n\n## Descripción\n\n### Contexto\n\nEl botón bajaba una tabla HTML oculta. Siguiendo el patrón del informe de reservas, ahora el servidor repite la consulta sobre el último resultado guardado y genera el archivo.\n\n### Detalle\n\nEl Excel incluye las 8 columnas de la tabla (la IP solo en los hallazgos de tipo \"IP nueva\"), una hoja \"Filtros\" con el token, el tipo, la fecha de la última ejecución y el usuario, y avisa si se alcanza el tope de 2500 filas. No recalcula nada: el botón Recalcular sigue exigiendo nivel 2. Tras actualizar el módulo en la plataforma, la ruta queda disponible para cualquier usuario con acceso al informe.\n"
+    },
+    {
+      "filename": "20261113-exportar-excel-real-riesgo-cancelacion.md",
+      "title": "\"Exportar a Excel real: ya funciona el informe de riesgo de cancelación\"",
+      "excerpt": "El botón \"Exportar a Excel\" del informe de riesgo de cancelación descarga ahora un archivo .xlsx real con la última ejecución y los filtros aplicados.",
+      "tags": [
+        "exportacion",
+        "excel",
+        "reservas"
+      ],
+      "date": "2026-11-13",
+      "content": "# Exportar a Excel real: ya funciona el informe de riesgo de cancelación\n\n## Resumen\n\nEl botón \"Exportar a Excel\" del informe de riesgo de cancelación descarga ahora un archivo .xlsx real con la última ejecución y los filtros aplicados.\n\n## Descripción\n\n### Contexto\n\nAntes el botón bajaba una tabla HTML oculta con extensión .xls.\n\n### Porqué\n\nEntregar un archivo auténtico (fechas y porcentajes como números) con las mismas protecciones que el resto: una exportación a la vez por usuario, máximo 10 por minuto, tope de 2.500 filas con aviso y auditoría.\n\n### Descripción\n\nEl archivo `riesgo_cancelacion.xlsx` tiene la hoja \"Riesgo de cancelación\" y una hoja \"Filtros\" con los filtros usados y los datos de la ejecución (fecha, algoritmo, muestras). Sin ejecución el libro sale vacío. Para activarlo hay que ejecutar \"Actualizar Módulo\" de reservas de servicios.\n\n## Contenido del cambio\n\n- Controlador, instalador (ruta POST nivel 1), vista y suite del informe de riesgo de cancelación.\n- Detalle técnico: `docs/history/2026-11-13_exportar-excel-real-riesgo-cancelacion--developer.md`.\n"
+    },
+    {
+      "filename": "20261113-exportar-excel-real-piloto-informe-reservas-servicios.md",
+      "title": "\"Exportar a Excel de verdad: ya funciona el informe de reservas de servicios\"",
+      "excerpt": "El botón \"Exportar a Excel\" del informe de reservas de servicios ahora descarga un archivo .xlsx real, generado en el servidor y con los mismos filtros que el usuario aplicó.",
+      "tags": [
+        "exportacion",
+        "excel",
+        "reservas"
+      ],
+      "date": "2026-11-13",
+      "content": "# Exportar a Excel de verdad: ya funciona el informe de reservas de servicios\n\n## Resumen\n\nEl botón \"Exportar a Excel\" del informe de reservas de servicios ahora descarga un archivo .xlsx real, generado en el servidor y con los mismos filtros que el usuario aplicó.\n\n## Descripción\n\n### Contexto\n\nHasta ahora el botón bajaba una tabla HTML con extensión .xls que Excel abría con avisos. Este informe es el primero que se migra; los demás seguirán el mismo patrón.\n\n### Porqué\n\nPara entregar un archivo auténtico (fechas e importes como números, hoja con los filtros usados) y proteger el sistema: sólo una exportación a la vez por usuario, un máximo de 10 por minuto, tope de 2.500 filas con aviso y registro de auditoría de cada descarga.\n\n### Descripción\n\nEl servidor repite la misma consulta que la tabla visible, escribe el libro con columnas tipadas y una hoja \"Filtros\", neutraliza textos que empiecen por `=`, `+`, `-` o `@`, y lo descarga con el nombre `reservas_servicios.xlsx`. La tabla oculta que se usaba antes desapareció. Para que el botón funcione en la plataforma hay que ejecutar \"Actualizar Módulo\" de reservas de servicios.\n\n## Contenido del cambio\n\n- Nuevo método de exportación del informe, ruta POST y botón en la vista.\n- Pruebas del informe actualizadas (267 comprobaciones) y del componente común (90).\n- Límite de frecuencia/concurrencia y auditoría centralizados en el componente común.\n"
+    },
+    {
+      "filename": "20261113-exportar-excel-real-informe-reposicion.md",
+      "title": "\"Exportar a Excel de verdad: informe de reposición predictiva\"",
+      "excerpt": "El botón \"Exportar a Excel\" del informe de reposición predictiva descarga ahora un .xlsx real generado en el servidor, con los filtros aplicados.",
+      "tags": [
+        "exportacion",
+        "excel",
+        "bodegas"
+      ],
+      "date": "2026-11-13",
+      "content": "# Exportar a Excel de verdad: informe de reposición predictiva\n\n## Resumen\n\nEl botón \"Exportar a Excel\" del informe de reposición predictiva descarga ahora un .xlsx real generado en el servidor, con los filtros aplicados.\n\n## Descripción\n\n### Contexto\n\nEl botón bajaba una tabla HTML oculta con extensión .xls. El informe ya tenía su consulta de la última ejecución calculada.\n\n### Porqué\n\nEntregar un archivo auténtico (cantidades numéricas, hoja \"Filtros\") con límites de uso, tope de 2.500 filas con aviso y auditoría de cada descarga.\n\n### Descripción\n\nEl servidor repite la consulta de la tabla visible (última ejecución correcta, filtros de producto y alerta), escribe 10 columnas tipadas y descarga `reposicion_predictiva.xlsx`. La tabla oculta desapareció. Para activarlo hay que ejecutar \"Actualizar Módulo\" de bodegas.\n\n## Contenido del cambio\n\n- Nuevo método de exportación, ruta POST y botón en la vista.\n- Pruebas del informe actualizadas (152 comprobaciones).\n"
+    },
+    {
+      "filename": "20261113-exportar-excel-real-exportar-reservas.md",
+      "title": "\"Exportar a Excel real: ya funciona la exportación de reservas de espacios\"",
+      "excerpt": "El botón \"Exportar a Excel\" de Exportar Datos (reservas de espacios) descarga ahora un archivo .xlsx real con los filtros aplicados.",
+      "tags": [
+        "exportacion",
+        "excel",
+        "reservas"
+      ],
+      "date": "2026-11-13",
+      "content": "# Exportar a Excel real: ya funciona la exportación de reservas de espacios\n\n## Resumen\n\nEl botón \"Exportar a Excel\" de Exportar Datos (reservas de espacios) descarga ahora un archivo .xlsx real con los filtros aplicados.\n\n## Descripción\n\n### Contexto\n\nAntes el botón bajaba una tabla HTML oculta con extensión .xls.\n\n### Porqué\n\nEntregar un archivo auténtico (fechas y costos como números) con las mismas protecciones que el resto: una exportación a la vez por usuario, máximo 10 por minuto, tope de 2.500 filas con aviso y auditoría.\n\n### Descripción\n\nEl archivo `reservas.xlsx` tiene la hoja \"Reservas de espacios\" (14 columnas, con hora de inicio y de término separadas) y una hoja \"Filtros\" con los filtros usados. Para activarlo hay que ejecutar \"Actualizar Módulo\" de reservas de espacios.\n\n## Contenido del cambio\n\n- Controlador, instalador (ruta POST nivel 1 en lugar de la GET anterior), vista y suite de exportarReservas.\n- Detalle técnico: `docs/history/2026-11-13_exportar-excel-real-exportar-reservas--developer.md`.\n"
+    },
+    {
+      "filename": "20261113-exportar-excel-real-entidades.md",
+      "title": "\"Exportar a Excel de verdad: las entidades\"",
+      "excerpt": "El botón \"Exportar a Excel\" de las entidades descarga ahora un .xlsx real generado en el servidor.",
+      "tags": [
+        "exportacion",
+        "excel",
+        "entidades"
+      ],
+      "date": "2026-11-13",
+      "content": "# Exportar a Excel de verdad: las entidades\n\n## Resumen\n\nEl botón \"Exportar a Excel\" de las entidades descarga ahora un .xlsx real generado en el servidor.\n\n## Descripción\n\n### Contexto\n\nEl botón bajaba una tabla HTML con extensión .xls.\n\n### Porqué\n\nEntregar un archivo auténtico (valores tipados, hoja \"Filtros\") con límites de uso, tope de 2.500 filas con aviso y auditoría de cada descarga.\n\n### Descripción\n\nEl servidor repite la consulta de la vista de exportación, escribe las columnas tipadas y descarga `Entidades.xlsx`. Solo con nivel 3 o superior. Para activarlo hay que ejecutar \"Actualizar Módulo\" de entidades.\n\n## Contenido del cambio\n\n- Nuevo método de exportación, ruta POST y botón en la vista.\n- Pruebas del módulo actualizadas.\n"
+    },
+    {
+      "filename": "20261113-exportar-excel-real-eliminar-legado-js.md",
+      "title": "\"Eliminar exportTableToExcel\"",
+      "excerpt": "",
+      "tags": [
+        "frontend",
+        "excel"
+      ],
+      "date": "2026-11-13",
+      "content": "# Eliminar exportTableToExcel\n\n## Resumen\nSe elimina la función obsoleta `exportTableToExcel` de `functions_v2.js`.\n\n## Descripción\n\n### Contexto\nYa no queda ninguna vista que la use; todas exportan con `exportExcelServer`.\n\n### Porqué\nEvitar el `.xls` falso y código muerto.\n\n### Descripción\nBorrados la función, `window.exportTableToExcel` y su mención en la cabecera.\n\n## Contenido del cambio\nBreaking change solo para código externo que la llamara (no hay).\n\n## Notas\nVer `docs/history/2026-11-13_exportar-excel-real-eliminar-legado-js--frontend.md`.\n"
+    },
+    {
+      "filename": "20261113-exportar-excel-real-documentacion.md",
+      "title": "\"Documentación de la exportación a Excel real\"",
+      "excerpt": "La documentación técnica ya describe la nueva exportación a Excel: archivos .xlsx reales generados por el servidor.",
+      "tags": [
+        "documentación",
+        "excel"
+      ],
+      "date": "2026-11-13",
+      "content": "# Documentación de la exportación a Excel real\n\n## Resumen\n\nLa documentación técnica ya describe la nueva exportación a Excel: archivos `.xlsx` reales generados por el servidor.\n\n## Descripción\n\n### Contexto\n\nLos documentos todavía explicaban el método anterior, que descargaba una tabla HTML con extensión `.xls`.\n\n### Qué cambia\n\nLas guías de informes, la receta de tareas, el mapa de arquitectura y los requisitos de PHP explican ahora cómo se pide, se limita y se audita una exportación, y qué extensiones necesita el servidor.\n\n### Qué aporta\n\nQuien cree o revise un informe tiene una guía fiel al código real, con un checklist para verificar la exportación.\n"
+    },
+    {
+      "filename": "20261113-exportar-excel-real-campanas.md",
+      "title": "\"Exportar a Excel de verdad: informes y resumen de campañas\"",
+      "excerpt": "Los informes de campañas y las cuatro pestañas del Resumen de campaña descargan ahora un .xlsx real generado en el servidor.",
+      "tags": [
+        "exportacion",
+        "excel",
+        "campanas"
+      ],
+      "date": "2026-11-13",
+      "content": "# Exportar a Excel de verdad: informes y resumen de campañas\n\n## Resumen\n\nLos informes de campañas y las cuatro pestañas del Resumen de campaña descargan ahora un .xlsx real generado en el servidor.\n\n## Descripción\n\n### Contexto\n\nLos botones \"Exportar a Excel\" bajaban una tabla HTML con extensión .xls y, en la exportación de partidas, el servidor no tenía método de exportación.\n\n### Porqué\n\nEntregar archivos auténticos (fechas e importes como números, hoja \"Filtros\", textos seguros) con límite de uso, tope de 2.500 filas con aviso y auditoría de cada descarga.\n\n### Descripción\n\nSe exporta lo que muestra cada pantalla con sus filtros: segmentación de clientes, ventas por cliente, detalle de campañas (una fila por campaña y producto más el total general), exportación de partidas y los costos, partidas, partidas finalizadas y pérdidas de cada campaña. En el camino se corrigió que la exportación de partidas mostrara la fecha y el beneficio de la partida en las columnas de la campaña. Para activarlo hay que ejecutar \"Actualizar Módulo\" de campañas.\n\n## Contenido del cambio\n\n- Nuevos métodos de exportación, 8 rutas POST y botones en las vistas.\n- Pruebas del módulo actualizadas.\n"
+    },
+    {
+      "filename": "20261113-docs-carga-incremental-plantillas.md",
+      "title": "\"Plantillas y guías con carga incremental\"",
+      "excerpt": "Las plantillas, checklists, recetas SDD y skills de revisión ya generan y verifican listados con carga incremental; hay una guía única en docs/architecture/patterns/incremental-load.md.",
+      "tags": [
+        "documentacion",
+        "plantillas"
+      ],
+      "date": "2026-11-13",
+      "content": "# Plantillas y guías con carga incremental\n\n## Resumen\n\nLas plantillas, checklists, recetas SDD y skills de revisión ya generan y verifican listados con carga incremental; hay una guía única en `docs/architecture/patterns/incremental-load.md`.\n\n## Descripción\n\n### Contexto\n\nLa función existía solo en el ADR y en una receta suelta; las plantillas seguían con `limit N_MaxItems`.\n\n### Porqué\n\nPara que las listas nuevas nazcan paginadas y los revisores comprueben el patrón.\n\n### Descripción\n\nGuía única, ADR ampliado (modo GET y exclusiones), plantillas CRUD Normal/Resumen/Informe, checklists, sufijo `-UpdateListRows`, variable `MAX_EXPORT_ROWS` y regla de pruebas.\n\n## Contenido del cambio\n\nSolo documentación y skills.\n\n## Notas\n\nSin breaking changes ni acción requerida.\n"
+    },
+    {
+      "filename": "20261113-carga-incremental-reservas-servicios.md",
+      "title": "\"Reservas de servicios: listas y Excel sin límite de filas (carga incremental)\"",
+      "excerpt": "Las listas del módulo reservasservicios (reservas, estados, tarifas, promociones, bloqueos, cobertura, solicitudes e informes y sus sublistas) ya no pierden datos al superar las 2500 filas: cargan por…",
+      "tags": [
+        "reservas_servicios",
+        "carga-incremental",
+        "excel",
+        "ADR-0022"
+      ],
+      "date": "2026-11-13",
+      "content": "# Reservas de servicios: listas y Excel sin límite de filas (carga incremental)\n\n## Resumen\n\nLas listas del módulo reservas_servicios (reservas, estados, tarifas, promociones, bloqueos, cobertura, solicitudes e informes y sus sublistas) ya no pierden datos al superar las 2500 filas: cargan por bloques con \"Cargar más / Cargar todo\". Los Excel de los dos informes leen por bloques hasta el tope de exportación y avisan si se truncan.\n\n## Descripción\n\n### Contexto\n\nCada lista cortaba en `N_MaxItems` (2500) filas sin avisar, y el plugin de tablas del cliente perdía funciones si se añadían filas a mano.\n\n### Porqué\n\nAplicar al módulo la receta de la ADR-0022 ya probada en el piloto de entidades.\n\n### Descripción\n\n- Controladores: `getPageParams()` + `sliceMore()`, orden determinista con la clave primaria al final y respuesta en fragmento (solo filas, con `X-Has-More`/`X-Next-Offset`).\n- Vistas: las filas pasan a un parcial `-UpdateListRows.php`; la tabla declara `data-more-url`, `data-has-more` y `data-next-offset` (sublistas por GET con `data-more-method=\"GET\"`).\n- Excel (`informeReservaServicio`, `informeRiesgoCancelacion`): lectura con `Base_GetListChunked` hasta `FunctionsExportExcel::maxRows()` y `truncated` solo si hay más filas que el tope.\n- Pruebas del módulo actualizadas a los nuevos contratos, con casos nuevos de carga incremental.\n\n## Contenido del cambio\n\nEl usuario ve todas sus reservas, tarifas o gestiones aunque haya miles, sin que la pantalla se bloquee, y los informes exportados indican con claridad cuándo se han recortado.\n\n## Notas\n\nSin breaking changes ni acción requerida. Agenda (calendario), widgets y catálogos de selects no se tocaron.\n"
+    },
+    {
+      "filename": "20261113-carga-incremental-plataforma-usuarios-terceros.md",
+      "title": "\"Carga incremental en plataforma, usuarios, tokens, terceros y entidades\"",
+      "excerpt": "Las listas de estos módulos ya no pierden filas por encima de 2500: se cargan por bloques con \"Cargar más / Cargar todo\" y el Excel de uso anómalo de tokens llega al tope de exportación.",
+      "tags": [
+        "root-plataforma",
+        "usuarios",
+        "tokens",
+        "terceros",
+        "entidades",
+        "carga-incremental",
+        "adr-0022"
+      ],
+      "date": "2026-11-13",
+      "content": "# Carga incremental en plataforma, usuarios, tokens, terceros y entidades\n\n## Resumen\n\nLas listas de estos módulos ya no pierden filas por encima de 2500: se cargan por bloques con \"Cargar más / Cargar todo\" y el Excel de uso anómalo de tokens llega al tope de exportación.\n\n## Descripción\n\n### Contexto\n\nCada lista leía como máximo `N_MaxItems` (2500) filas y el informe de uso anómalo de tokens truncaba su Excel a ese número. El mecanismo común (ADR-0022) y el piloto `entidadesListado` ya existían.\n\n### Porqué\n\nEvitar la pérdida silenciosa de datos sin romper el plugin de tablas del cliente (que pierde funciones si se añaden filas a mano).\n\n### Descripción\n\nSe migraron a bloques las listas de usuarios, bloqueos, categorías de permisos, crudNormal/crudResumen/crudInforme y observaciones (root_plataforma); usuarios y sus observaciones; tokens, clientes OAuth e informe de uso anómalo (con Excel por bloques); clientes de terceros con sus planes, usuarios y máquinas; y sectores, cargas, contactos, documentos y observaciones de entidades. Las filas viven ahora en parciales `*-UpdateListRows.php` y las tablas declaran `data-more-url`, `data-has-more` y `data-next-offset`. Las suites de pruebas se ajustaron a los nuevos conteos y estructura.\n\n## Contenido del cambio\n\nLas listas muestran el primer bloque y piden el resto bajo demanda; el filtro del servidor cubre toda la base. Las listas con agrupación por cabecera, sin plugin o con `GROUP BY` se dejaron como estaban y quedan reportadas.\n\n## Notas\n\nSin breaking changes ni acción requerida. Las suites `sistemaTesteos` deben ejecutarse desde la web con sesión.\n"
+    },
+    {
+      "filename": "20261113-carga-incremental-permisos-oauth.md",
+      "title": "\"Permisos, rutas y accesos OAuth con carga incremental\"",
+      "excerpt": "Los listados de permisos, de rutas de un permiso y las pestañas de clientes y accesos OAuth de un token cargan más filas al llegar a la última página, y ahora tienen búsqueda, orden y paginado.",
+      "tags": [
+        "listados",
+        "datatables",
+        "permisos"
+      ],
+      "date": "2026-11-13",
+      "content": "# Permisos, rutas y accesos OAuth con carga incremental\n\n## Resumen\n\nLos listados de permisos, de rutas de un permiso y las pestañas de clientes y accesos OAuth de un token cargan más filas al llegar a la última página, y ahora tienen búsqueda, orden y paginado.\n\n## Descripción\n\n### Contexto\n\nEstas listas seguían limitadas a 2500 filas: las dos de permisos agrupaban por categoría/controlador con filas de cabecera y las de OAuth no usaban el plugin de tablas.\n\n### Porqué\n\nCompletar la migración de carga incremental (ADR-0022) a las listas que se habían dejado fuera.\n\n### Descripción\n\nLas cabeceras de grupo pasan a ser una columna (\"Categoría\", \"Controlador\") que se puede ordenar y buscar. Las sub-listas OAuth y las rutas cargan por GET sobre su ruta `updateList`.\n\n## Contenido del cambio\n\nMisma barra \"Cargar más / Cargar todo\" y carga automática en la última página que el resto de listados.\n\n## Notas\n\nCambia la apariencia de los listados de permisos y rutas (sin filas de grupo). Sin cambios de rutas ni de installers.\n"
+    },
+    {
+      "filename": "20261113-carga-incremental-listas.md",
+      "title": "\"Listas y Excel sin el límite de 2500 filas\"",
+      "excerpt": "Los listados cargan más datos de forma asíncrona al llegar a la última página (o con \"Cargar más / Cargar todo\") sin perder búsqueda, orden ni paginado del plugin de tablas. El Excel puede superar 250…",
+      "tags": [
+        "listados",
+        "excel",
+        "datatables"
+      ],
+      "date": "2026-11-13",
+      "content": "# Listas y Excel sin el límite de 2500 filas\n\n## Resumen\n\nLos listados cargan más datos de forma asíncrona al llegar a la última página (o con \"Cargar más / Cargar todo\") sin perder búsqueda, orden ni paginado del plugin de tablas. El Excel puede superar 2500 filas con un tope configurable.\n\n## Descripción\n\n### Contexto\n\nToda consulta de lista se cortaba en `N_MaxItems` (2500) y el Excel truncaba a 2500.\n\n### Porqué\n\nTablas con más filas no se podían listar ni exportar completas, y añadir filas a mano rompía el plugin de tablas.\n\n### Descripción\n\nNuevos helpers en `ControllerBase` (`getPageParams`, `sliceMore`, `Base_GetListChunked`), carga incremental en `initDataTables()` y tope `N_MaxExportRows` en `FunctionsExportExcel`. Piloto: listado de entidades.\n\n## Contenido del cambio\n\nAl llegar a la última página se piden 2500 filas más. La búsqueda del plugin cubre solo lo cargado; \"Filtrar\" busca en toda la base. El Excel de entidades exporta hasta `MAX_EXPORT_ROWS` (20000 por defecto).\n\n## Notas\n\nSin breaking changes. Opcional: definir `MAX_EXPORT_ROWS` en el entorno. Las demás listas e informes migran con la receta de `docs/architecture/ui/js-functions.md`.\n"
+    },
+    {
+      "filename": "20261113-carga-incremental-kanban-maquinas-productos-servicios-cotizaciones-vehiculos.md",
+      "title": "\"Carga incremental en kanban, máquinas, productos, servicios, cotizaciones y vehículos\"",
+      "excerpt": "Las listas de estos seis módulos ya no pierden filas por encima de 2500: la tabla carga el primer bloque y ofrece \"Cargar más / Cargar todo\". La exportación a Excel de vehículos lee por bloques y avis…",
+      "tags": [
+        "rendimiento",
+        "listas",
+        "excel"
+      ],
+      "date": "2026-11-13",
+      "content": "# Carga incremental en kanban, máquinas, productos, servicios, cotizaciones y vehículos\n\n## Resumen\n\nLas listas de estos seis módulos ya no pierden filas por encima de 2500: la tabla carga el primer bloque y ofrece \"Cargar más / Cargar todo\". La exportación a Excel de vehículos lee por bloques y avisa si se alcanza el tope.\n\n## Descripción\n\n### Contexto\n\nCada lista cortaba en `N_MaxItems` (2500) sin avisar. El mecanismo central y el piloto de entidades (ADR-0022) ya existían.\n\n### Porqué\n\nCon más de 2500 registros el usuario veía datos incompletos sin saberlo, y añadir filas a mano rompe las funciones del plugin de tablas.\n\n### Descripción\n\nCada lista pide un bloque de `N_MaxItems` más una fila de control, ordena de forma determinista (clave primaria al final) y devuelve las filas en un parcial `-UpdateListRows.php`; la tabla lleva `data-more-url`, `data-has-more` y `data-next-offset`. Las sub-listas de documentos, observaciones e ítems de cotización usan GET con el id cifrado en la URL. En vehículos, `exportExcel` usa `Base_GetListChunked` hasta `FunctionsExportExcel::maxRows()` y marca `truncated` si hay más. Se ajustaron las suites de pruebas de los módulos.\n\n## Contenido del cambio\n\nMigradas: tableros y trabajos de kanban; máquinas (listado, grupos de sensores, observaciones y documentos); productos y servicios (listado, tipos/categorías, observaciones, documentos); cotizaciones (listado, informe, ítems, productos, servicios); vehículos (listado, observaciones, documentos y Excel). Quedan sin migrar los subgrupos de sensores y las listas de tareas de kanban (agrupan filas en PHP, paginar las partiría).\n\n## Notas\n\nSin breaking changes ni acción requerida. Conviene ejecutar las suites `sistemaTesteos` de los módulos en el navegador (requieren sesión web).\n"
+    },
+    {
+      "filename": "20261113-carga-incremental-facturacion.md",
+      "title": "\"Carga incremental en las listas de facturación\"",
+      "excerpt": "Las listas de documentos, el informe de documentos y las sub-listas de items, productos, servicios, pagos y guías cargan ahora por bloques en lugar de cortarse a 2500 filas.",
+      "tags": [
+        "facturacion",
+        "carga-incremental",
+        "adr-0022"
+      ],
+      "date": "2026-11-13",
+      "content": "# Carga incremental en las listas de facturación\n\n## Resumen\n\nLas listas de documentos, el informe de documentos y las sub-listas de items, productos, servicios, pagos y guías cargan ahora por bloques en lugar de cortarse a 2500 filas.\n\n## Descripción\n\n### Contexto\n\nCada lista del módulo facturacion estaba acotada por `N_MaxItems` y perdía filas por encima del tope.\n\n### Porqué\n\nAplicar el ADR-0022 (carga incremental) ya probado en el piloto de entidades.\n\n### Descripción\n\nLos controladores piden bloques de `N_MaxItems` filas (más una para detectar si hay más) con orden determinista y responden fragmentos de filas con `X-Has-More` / `X-Next-Offset`. Las vistas separan las filas en `*-UpdateListRows.php` y declaran `data-more-url`, `data-has-more` y `data-next-offset`. Las sub-listas (solo GET) usan `data-more-method=\"GET\"`. Las suites del módulo se ajustaron a los nuevos conteos.\n\n## Contenido del cambio\n\nEl usuario ve el botón \"Cargar más / Cargar todo\" en las tablas con más filas que el bloque, sin perder datos.\n\n## Notas\n\nSin breaking changes ni acción requerida. El módulo no tiene exportación Excel.\n"
+    },
+    {
+      "filename": "20261113-carga-incremental-espacios-bodegas.md",
+      "title": "\"Reservas de espacios y Bodegas cargan sus listas por bloques y exportan sin el tope de 2500 filas\"",
+      "excerpt": "Las tablas de reservas, espacios, solicitantes, catálogos, movimientos, stock y reposición ya no se cortan en 2500 filas: se cargan por bloques (\"Cargar más / Cargar todo\") y los dos Excel leen hasta…",
+      "tags": [
+        "carga-incremental",
+        "reservas_espacios",
+        "bodegas",
+        "excel"
+      ],
+      "date": "2026-11-13",
+      "content": "# Reservas de espacios y Bodegas cargan sus listas por bloques y exportan sin el tope de 2500 filas\n\n## Resumen\n\nLas tablas de reservas, espacios, solicitantes, catálogos, movimientos, stock y reposición ya no se cortan en 2500 filas: se cargan por bloques (\"Cargar más / Cargar todo\") y los dos Excel leen hasta el tope de exportación configurado.\n\n## Descripción\n\n### Contexto\n\nEstos módulos limitaban cada lista a `N_MaxItems` (2500) y el aviso de Excel truncado saltaba con ese mismo número. El mecanismo común de carga incremental (ADR-0022) y el piloto de entidades ya estaban hechos.\n\n### Porqué\n\nCon más de 2500 registros se perdían datos en pantalla y en la exportación, y añadir filas a mano rompía el plugin de tablas.\n\n### Descripción\n\n- 18 listas migradas (13 con `/search`, incluidos 2 informes, y 5 sub-listas por id) con el mismo patrón del piloto: primer bloque, orden determinista con la clave primaria al final y filas servidas como fragmento (`*-UpdateListRows.php`).\n- `exportarReservas` e `informeReposicion` exportan con `Base_GetListChunked` hasta `N_MaxExportRows` y avisan de truncado solo al superarlo.\n- Pruebas de los dos módulos actualizadas a los nuevos conteos y aserciones (no ejecutables fuera de la sesión web).\n- Quedan sin migrar `informeReservas` (sus totales dependen de todas las filas), pasillos y racks (tablas sin plugin), distribución 3D y widgets.\n\n## Contenido del cambio\n\nQuien trabaje con muchas reservas, solicitantes, movimientos o productos ve la primera tanda de filas al instante y puede pedir más o todas; el Excel ya no se corta en 2500.\n\n## Notas\n\nSin breaking changes ni acción requerida. Pendiente validar las suites desde `sistemaTesteos` y probar en navegador con volúmenes grandes. Detalle técnico: `docs/history/20261113-carga-incremental-espacios-bodegas.md`.\n"
+    },
+    {
+      "filename": "20261113-carga-incremental-campanas.md",
+      "title": "\"Campañas: listas y Excel sin el tope de 2500 filas\"",
+      "excerpt": "Las listas de campañas, pagos, exportación, ventas por cliente y segmentación cargan más filas al llegar a la última página, y los Excel del módulo exportan hasta el tope configurable (MAXEXPORTROWS,…",
+      "tags": [
+        "campanas",
+        "listados",
+        "excel"
+      ],
+      "date": "2026-11-13",
+      "content": "# Campañas: listas y Excel sin el tope de 2500 filas\n\n## Resumen\n\nLas listas de campañas, pagos, exportación, ventas por cliente y segmentación cargan más filas al llegar a la última página, y los Excel del módulo exportan hasta el tope configurable (`MAX_EXPORT_ROWS`, 20000 por defecto).\n\n## Descripción\n\n### Contexto\n\nLas listas y exportaciones de `campanas` se cortaban en 2500 filas.\n\n### Porqué\n\nAplicar la carga incremental (ADR-0022) ya disponible en el piloto de entidades.\n\n### Descripción\n\nSe migraron 5 listas (gestionCampanas, pagosCampanas, exportarCampanas, informeVentas, informeSegmentacionClientes) con parcial de filas y atributos `data-more-*`, y 8 exportaciones Excel (informeVentas, segmentación, exportar, detalle, costos, pérdidas, partidas y partidas finalizadas) con lectura por bloques. Las listas con totales, agrupaciones en PHP o agregados se dejaron sin migrar. Detalle en `docs/history/20261113-carga-incremental-campanas.md`.\n\n## Contenido del cambio\n\nEl usuario ve el resto de filas con \"Cargar más / Cargar todo\" sin perder búsqueda ni paginado. La búsqueda del plugin cubre solo lo cargado; \"Filtrar\" consulta toda la base. Los Excel avisan si superan el tope.\n\n## Notas\n\nRequiere que `ControllerBase::Base_GetListChunked()` exista (hoy falta en el archivo compartido): sin él los Excel migrados fallan. Sin otros breaking changes.\n"
+    },
+    {
+      "filename": "20261113-actualizar-libs-office-composer.md",
+      "title": "\"Librerías Office actualizadas a versiones estables\"",
+      "excerpt": "PhpSpreadsheet 5.11.0, PHPWord 1.4.0 y PHPPresentation 1.2.0 sustituyen a las copias sin etiqueta, con dependencias bloqueadas.",
+      "tags": [
+        "vendors",
+        "seguridad",
+        "exportacion"
+      ],
+      "date": "2026-11-13",
+      "content": "# Librerías Office actualizadas a versiones estables\n\n## Resumen\n\nPhpSpreadsheet 5.11.0, PHPWord 1.4.0 y PHPPresentation 1.2.0 sustituyen a las copias sin etiqueta, con dependencias bloqueadas.\n\n## Descripción\n\n### Contexto\n\nPhpSpreadsheet venía de `master` (sin versión) y las otras dos solo tenían el código fuente.\n\n### Porqué\n\nPoder acreditar qué versión corre en producción y recibir correcciones de seguridad (hallazgo H-05).\n\n### Descripción\n\nSe reinstalaron con Composer (sin paquetes dev), cada una con su `vendor/autoload.php` y `composer.lock`. La exportación a Excel sigue funcionando: la suite del helper pasa 103/103. Requisitos de PHP y extensiones en `docs/architecture/core/stack.md`.\n\n## Contenido del cambio\n\nDetalle técnico: `docs/history/2026-11-13_actualizar-libs-office-composer--developer.md`.\n"
+    },
+    {
+      "filename": "20261112-tokens-permisos-dependencias-modulos.md",
+      "title": "\"Tokens: dependencias entre módulos en el tab Permisos\"",
+      "excerpt": "El tab Permisos de un token ahora muestra, bajo cada módulo, de qué otros módulos depende (por ejemplo, Bodegas depende de Usuarios y Productos).",
+      "tags": [
+        "tokens",
+        "permisos",
+        "modulos"
+      ],
+      "date": "2026-11-12",
+      "content": "# Tokens: dependencias entre módulos en el tab Permisos\n\n## Resumen\n\nEl tab Permisos de un token ahora muestra, bajo cada módulo, de qué otros módulos depende (por ejemplo, Bodegas depende de Usuarios y Productos).\n\n## Descripción\n\n### Contexto\n\nEl listado de módulos solo mostraba nombre, descripción y un switch.\n\n### Porqué\n\nPara saber qué módulos hacen falta junto a otro al asignar permisos.\n\n### Descripción\n\nSe reutiliza la información de dependencias que ya declaran los instaladores de módulos (`ListDataModule()`), mediante `InternalFunctionsTokensModulos::getDependencias()`, y se muestra en la vista del listado.\n\n## Contenido del cambio\n\nCada fila con dependencias muestra \"Depende de: ...\". Es solo informativo.\n\n## Notas\n\nSin breaking changes ni acción requerida.\n"
+    },
+    {
+      "filename": "20261112-robots-txt-unificado-bots-ia.md",
+      "title": "\"robots.txt unificado y bloqueo de bots de IA\"",
+      "excerpt": "Los 8 robots.txt del proyecto son ahora idénticos y bloquean a los robots de IA (ChatGPT, Gemini, Claude, Perplexity y otros).",
+      "tags": [
+        "seguridad",
+        "seo"
+      ],
+      "date": "2026-11-12",
+      "content": "# robots.txt unificado y bloqueo de bots de IA\n\n## Resumen\n\nLos 8 robots.txt del proyecto son ahora idénticos y bloquean a los robots de IA (ChatGPT, Gemini, Claude, Perplexity y otros).\n\n## Descripción\n\n### Contexto\n\nHabía dos variantes distintas entre el admin y los sitios web.\n\n### Porqué\n\nMantener una sola política de robots en todos los sitios y evitar el uso del contenido por crawlers de IA.\n\n### Descripción\n\nSe tomó la versión más completa (admin) y se añadió un grupo con `Disallow: /` para unos 38 User-Agent de IA.\n\n## Contenido del cambio\n\nTodos los sitios comparten ahora las mismas reglas.\n\n## Notas\n\nrobots.txt es una indicación voluntaria; para bloquear bots que la ignoren hace falta filtrar por User-Agent en el servidor. Sin breaking changes.\n"
+    },
+    {
+      "filename": "20261112-libreria-php-ml.md",
+      "title": "\"Librería php-ml incorporada\"",
+      "excerpt": "Se añadió php-ml 0.10.0 en vendors/libs/php-ml con su propio autoloader.",
+      "tags": [
+        "librerias",
+        "machine-learning"
+      ],
+      "date": "2026-11-12",
+      "content": "# Librería php-ml incorporada\n\n## Resumen\n\nSe añadió php-ml 0.10.0 en `vendors/libs/php-ml` con su propio autoloader.\n\n## Descripción\n\n### Contexto\n\nNo había librería de machine learning disponible.\n\n### Porqué\n\nPermitir clasificación, regresión y clustering (por ejemplo, detección de fraudes) desde PHP.\n\n### Descripción\n\nSe copió el código fuente de la librería y se creó `autoload.php` (PSR-4, sin Composer).\n\n## Contenido del cambio\n\nUso: `require_once 'vendors/libs/php-ml/autoload.php';` y namespace `Phpml\\`.\n\n## Notas\n\nSVC/SVR no funcionan (no se incluyen los binarios libsvm). Sin breaking changes.\n"
+    },
+    {
+      "filename": "20261112-informes-predictivos-tokens-informe.md",
+      "title": "\"Informe de uso anómalo de tokens con z-score\"",
+      "excerpt": "Nuevo informe informeUsoAnomalo en tokenslistado: detecta volumen, ráfagas, IPs nuevas, errores y refresh anómalos por token con z-score. El botón \"Recalcular\" (nivel 2) guarda el resultado y la panta…",
+      "tags": [
+        "tokens",
+        "informes",
+        "prediccion"
+      ],
+      "date": "2026-11-12",
+      "content": "# Informe de uso anómalo de tokens con z-score\n\n## Resumen\n\nNuevo informe `informeUsoAnomalo` en `tokens_listado`: detecta volumen, ráfagas, IPs nuevas, errores y refresh anómalos por token con z-score. El botón \"Recalcular\" (nivel 2) guarda el resultado y la pantalla solo lee el último.\n\n## Descripción\n\n### Contexto\n\nEl módulo de tokens solo permitía administrar tokens y clientes OAuth, sin análisis del uso de la API.\n\n### Porqué\n\nProyecto `informes-predictivos-phpml` (ADR-0020): informes predictivos sobre datos agregados en SQL.\n\n### Descripción\n\nEl installer añade permiso, rutas y tablas `tokens_pred_ejecuciones` / `tokens_pred_hallazgos`; el controlador agrega por token y hora, calcula z-score con el helper `FunctionsMachineLearning` y guarda hasta 3 ejecuciones. Nunca se lee el contenido de las llamadas ni el valor secreto del token.\n\n## Contenido del cambio\n\nFiltro por token y tipo de hallazgo, panel de la última ejecución, tabla exportable a Excel y botón Recalcular con confirmación, solo para quien tenga nivel 2.\n\n## Notas\n\nSin breaking changes. Acción requerida: ejecutar \"Actualizar Modulo\" de tokens para crear las tablas y el permiso, y asignar el permiso a los roles. Pendiente validar en una BD de desarrollo y confirmar los valores de `tokens_mcp_log.Resultado`.\n"
+    },
+    {
+      "filename": "20261112-informes-predictivos-phpml-reservas-riesgo-cancelacion.md",
+      "title": "\"Nuevo informe predictivo: riesgo de cancelación de reservas\"",
+      "excerpt": "Reservas de servicios incorpora el informe \"Riesgo de Cancelación\": calcula con php-ml la probabilidad de cancelación de cada reserva abierta y la clasifica en riesgo bajo, medio o alto. Un botón Reca…",
+      "tags": [
+        "reservas_servicios",
+        "php-ml",
+        "informe"
+      ],
+      "date": "2026-11-12",
+      "content": "# Nuevo informe predictivo: riesgo de cancelación de reservas\n\n## Resumen\n\nReservas de servicios incorpora el informe \"Riesgo de Cancelación\": calcula con php-ml la probabilidad de cancelación de cada reserva abierta y la clasifica en riesgo bajo, medio o alto. Un botón Recalcular (nivel Editar) actualiza la predicción.\n\n## Descripción\n\n### Contexto\n\nEl módulo no tenía ningún informe predictivo. El helper de aprendizaje automático ya estaba disponible (proyecto informes-predictivos-phpml).\n\n### Porqué\n\nPermitir priorizar la gestión de reservas con más probabilidad de cancelarse.\n\n### Descripción\n\nSe amplió el instalador del módulo (permiso, rutas, dos tablas de resultados y sus índices), se creó el controlador `informeRiesgoCancelacion` con sus vistas y una suite de pruebas. El modelo es un RandomForest con línea base NaiveBayes; las tasas históricas de cancelación por canal, origen y comuna se calculan en SQL solo con reservas de entrenamiento para evitar fuga de datos.\n\n## Contenido del cambio\n\nEl informe muestra la última ejecución (fecha, muestras, duración y métricas), una tabla filtrable por estado, canal y nivel de riesgo, y exportación a Excel. Recalcular solo está disponible con nivel 2 y registra cada ejecución.\n\n## Notas\n\nRequiere \"Actualizar Modulo\" para crear las tablas y el permiso. Los estados 13 (completada) y 14 (cancelada) son un supuesto aprobado aún no verificado en la base de datos. Sin breaking changes.\n"
+    },
+    {
+      "filename": "20261112-informes-predictivos-phpml-campanas-segmentacion-clientes.md",
+      "title": "\"Segmentación RFM de clientes con KMeans en el módulo de campañas\"",
+      "excerpt": "Nuevo informe informeSegmentacionClientes en campañas: agrupa a los clientes por recencia, frecuencia y monto con KMeans. El cálculo solo corre al pulsar \"Recalcular\"; el informe lee el último resulta…",
+      "tags": [
+        "campanas",
+        "informes",
+        "php-ml",
+        "segmentacion"
+      ],
+      "date": "2026-11-12",
+      "content": "# Segmentación RFM de clientes con KMeans en el módulo de campañas\n\n## Resumen\n\nNuevo informe `informeSegmentacionClientes` en campañas: agrupa a los clientes por recencia, frecuencia y monto con KMeans. El cálculo solo corre al pulsar \"Recalcular\"; el informe lee el último resultado guardado.\n\n## Descripción\n\n### Contexto\n\nEl proyecto de informes predictivos ya tenía el helper `FunctionsMachineLearning`. El módulo de campañas no tenía permiso, rutas ni tablas para este informe.\n\n### Porqué\n\nDar a los usuarios con nivel de edición una segmentación de clientes (Campeones, Leales, En riesgo, Dormidos, Otros) sin penalizar el rendimiento: SQL agrega los datos y php-ml solo recibe una fila por cliente.\n\n### Descripción\n\n- El instalador de campañas crea tres tablas `campanas_pred_*`, sus índices, el permiso y las rutas `listAll`, `search` y `recalcular`.\n- `Recalcular` valida método, nivel y parámetros (meses 6-36, segmentos 2-8), abre una ejecución, calcula y guarda en una transacción, y conserva las 3 últimas ejecuciones.\n- Las cotizaciones solo afectan a la recencia y se muestran como columna informativa; con más de 10.000 clientes se toman los de mayor monto.\n\n## Contenido del cambio\n\nPantalla con filtro por segmento, panel de la última ejecución, resumen por segmento, tabla de clientes y exportación a Excel. El botón Recalcular solo aparece con nivel 2 o superior.\n\n## Notas\n\nHay que ejecutar \"Actualizar Módulo\" de campañas para crear tablas, permiso y rutas (requiere los módulos de cotizaciones y reservas de servicios instalados). Sin breaking changes.\n"
+    },
+    {
+      "filename": "20261112-informe-reposicion-predictiva-bodegas.md",
+      "title": "\"Informe de reposición predictiva en bodegas\"",
+      "excerpt": "Nuevo informe \"Reposición Predictiva\" en bodegas: predice la demanda semanal por producto con regresión lineal y avisa de los productos cuyo stock no la cubre. El botón Recalcular (nivel Editar) entre…",
+      "tags": [
+        "bodegas",
+        "php-ml",
+        "informes"
+      ],
+      "date": "2026-11-12",
+      "content": "# Informe de reposición predictiva en bodegas\n\n## Resumen\n\nNuevo informe \"Reposición Predictiva\" en `bodegas`: predice la demanda semanal por producto con regresión lineal y avisa de los productos cuyo stock no la cubre. El botón Recalcular (nivel Editar) entrena y guarda el resultado.\n\n## Descripción\n\n### Contexto\nPrimer informe del proyecto `informes-predictivos-phpml`, sobre el helper `FunctionsMachineLearning` ya existente.\n\n### Porqué\nAnticipar la reposición comparando la demanda semanal predicha con el stock actual y el stock límite de cada producto.\n\n### Descripción\nEl installer de bodegas registra el permiso, 3 rutas, 2 tablas `bodegas_pred_*` con sus índices y el mapeo de columnas. El controlador `informeReposicion` agrega la demanda en SQL (egresos sin traspasos), calcula la tendencia por producto, clasifica la alerta (OK, bajo límite, bajo demanda predicha) y sugiere la cantidad a reponer. Las vistas muestran filtro, panel de la última ejecución (MAE/RMSE frente a la media) y tabla exportable a Excel.\n\n## Contenido del cambio\n\nSolo se lee el último resultado guardado; el entrenamiento ocurre únicamente al pulsar Recalcular (POST, CSRF, una ejecución activa por informe, intervalo mínimo de 60 s, retención de 3 ejecuciones).\n\n## Notas\n\nRequiere \"Actualizar Módulo\" en bodegas. El criterio de demanda (egreso real sin traspasos) está aprobado pero pendiente de verificar con datos reales. Sin breaking changes.\n"
+    },
+    {
+      "filename": "20261112-helper-aprendizaje-automatico-informes-predictivos.md",
+      "title": "\"Base técnica para los informes predictivos\"",
+      "excerpt": "Se aprobó la decisión de arquitectura de los futuros informes predictivos (reposición de bodegas, riesgo de cancelación de reservas, segmentación de clientes y uso anómalo de tokens) y se construyó la…",
+      "tags": [
+        "informes",
+        "predicciones",
+        "php-ml"
+      ],
+      "date": "2026-11-12",
+      "content": "# Base técnica para los informes predictivos\n\n## Descripción\n\nSe aprobó la decisión de arquitectura de los futuros informes predictivos (reposición de bodegas, riesgo de cancelación de reservas, segmentación de clientes y uso anómalo de tokens) y se construyó la pieza común que usarán los cuatro: un helper de aprendizaje automático que carga la librería, limita las muestras, controla tiempo y memoria y calcula métricas y modelos.\n\nTambién se fijaron criterios de datos: en el riesgo de cancelación, canal, origen y comuna se miden por su tasa histórica de cancelación calculada solo con datos de entrenamiento, para no filtrar información del futuro al modelo; las cotizaciones solo influyen en la recencia de cada cliente.\n\nEl helper trae su propia batería de pruebas (72 comprobaciones). Los informes aún no están visibles: quedan las confirmaciones de datos en la base de desarrollo y la implementación de cada módulo.\n"
+    },
+    {
+      "filename": "20261112-fix-subida-doble-extension.md",
+      "title": "\"Subida de archivos: bloqueo de doble extensión\"",
+      "excerpt": "Los nombres de archivo subidos ya no conservan puntos intermedios: archivo.php.jpg se guarda como archivophp.jpg.",
+      "tags": [
+        "seguridad",
+        "archivos"
+      ],
+      "date": "2026-11-12",
+      "content": "# Subida de archivos: bloqueo de doble extensión\n\n## Resumen\n\nLos nombres de archivo subidos ya no conservan puntos intermedios: `archivo.php.jpg` se guarda como `archivo_php.jpg`.\n\n## Descripción\n\n### Contexto\n\nSolo se validaba la última extensión; el nombre base del cliente se conservaba.\n\n### Porqué\n\nReducir riesgo de ejecución remota si un servidor interpreta una extensión intermedia.\n\n### Descripción\n\n`FileUploader::buildFileName()` reemplaza los puntos del nombre base por `_`.\n\n## Contenido del cambio\n\nNombres como `informe.v2.pdf` quedan `informe_v2.pdf`.\n\n## Notas\n\nSin breaking changes; los archivos existentes no se modifican.\n"
+    },
+    {
+      "filename": "20261112-correcciones-helper-docs.md",
+      "title": "\"Correcciones del helper ML y documentación de informes predictivos\"",
+      "excerpt": "FunctionsMachineLearning ya no aborta por avisos Deprecated de php-ml en PHP 8.3, el presupuesto vigila también la memoria y se retira la falsa reproducibilidad; docs y specs alineadas.",
+      "tags": [
+        "php-ml",
+        "informes-predictivos",
+        "fix"
+      ],
+      "date": "2026-11-12",
+      "content": "# Correcciones del helper ML y documentación de informes predictivos\n\n## Resumen\n\n`FunctionsMachineLearning` ya no aborta por avisos Deprecated de php-ml en PHP 8.3, el presupuesto vigila también la memoria y se retira la falsa reproducibilidad; docs y specs alineadas.\n\n## Descripción\n\n### Contexto\nHallazgos H-1, M-1, A-8, S-7, A-12 y TASK-011.4 de `projects/informes-predictivos-phpml/validation/`.\n\n### Porqué\nLos avisos de php-ml pasaban por el manejador de F3 y devolvían 500.\n\n### Qué cambió\n`runPhpMl`, precarga en `loadPhpMl`, `trainForest`, `checkBudget` con memoria, sin `mt_srand`; prueba `sinAvisosDeprecatedTest`; excepción ADR-0020 en `methods.md` y `checklist.md`; specs corregidas.\n\n### Impacto\nLos controladores deben usar `runPhpMl`/`trainForest`. Límite residual: php-ml no es interrumpible.\n\n### Cómo validar\n`php -l` y script CLI con manejador estricto bajo E_ALL (OK). Detalle: `docs/history/20261112-correcciones-helper-docs.md`.\n"
+    },
+    {
+      "filename": "20261112-correcciones-campanas-tokens.md",
+      "title": "2026-11-12 — correcciones-campanas-tokens",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-11-12",
+      "content": "# 2026-11-12 — correcciones-campanas-tokens\n\n- `admin/app/modules/tokens_listado/controller/informeUsoAnomalo.php`: Tipo 5 = ráfaga de refresh (B1), topes con orden y aviso, `getTotalHoras`, `getAhora`, `idToken > 0`, rollback en `failRun`.\n- `admin/app/modules/tokens_listado/testing/informeUsoAnomaloTesting.php`: casos nuevos y ajustados.\n- `admin/app/modules/campanas/controller/informeSegmentacionClientes.php`: `showError(1)` en listAll, `getIntParam` estricto.\n- `admin/app/modules/campanas/testing/informeSegmentacionClientesTesting.php`: casos nuevos.\n- `projects/informes-predictivos-phpml/specs/{database,functional,security}.md` y tasks 008.*, 010.* (evidencia).\n"
+    },
+    {
+      "filename": "20261112-correcciones-bodegas-reservas.md",
+      "title": "\"Correcciones de los informes predictivos de reposicion y riesgo de cancelacion\"",
+      "excerpt": "Se corrigen los hallazgos de review y auditoria de los informes de reposicion (bodegas) y riesgo de cancelacion (reservas): truncados con aviso, alertas falsas, hora de la BD, validacion de arrays y f…",
+      "tags": [
+        "bodegas",
+        "reservas_servicios",
+        "informes-predictivos"
+      ],
+      "date": "2026-11-12",
+      "content": "# Correcciones de los informes predictivos de reposicion y riesgo de cancelacion\n\n## Resumen\n\nSe corrigen los hallazgos de review y auditoria de los informes de reposicion (bodegas) y riesgo de cancelacion (reservas): truncados con aviso, alertas falsas, hora de la BD, validacion de arrays y fuga de etiqueta en las tasas.\n\n## Descripción\n\n### Contexto\n\nLos informes se implementaron con defectos detectados en `validation/review.md` y `validation/security-audit.md`.\n\n### Porqué\n\nEvitar datos truncados en silencio, alertas de reposicion falsas, errores 500 por parametros array y metricas sesgadas.\n\n### Descripción\n\nVer `docs/history/20261112-correcciones-bodegas-reservas.md`.\n\n## Contenido del cambio\n\nReposicion acota el top de productos segun las semanas, lee stock solo de los productos analizados y no alerta sin dato de stock. Riesgo calcula las tasas con leave-one-out, cuenta solo gestiones previas al cierre y muestra el total real de muestras.\n\n## Notas\n\nSin breaking changes ni acción requerida (sin cambios de esquema).\n"
+    },
+    {
+      "filename": "20261112-auditoria-seguridad-informes-predictivos-phpml.md",
+      "title": "\"Auditoría de seguridad de los informes predictivos con php-ml\"",
+      "excerpt": "Se auditó la implementación de los cuatro informes predictivos y del helper de aprendizaje automático. Sin hallazgos críticos; el principal es que los avisos Deprecated de php-ml en PHP 8.3 abortan do…",
+      "tags": [
+        "seguridad",
+        "php-ml",
+        "auditoria"
+      ],
+      "date": "2026-11-12",
+      "content": "# Auditoría de seguridad de los informes predictivos con php-ml\n\n## Resumen\n\nSe auditó la implementación de los cuatro informes predictivos y del helper de aprendizaje automático. Sin hallazgos críticos; el principal es que los avisos Deprecated de php-ml en PHP 8.3 abortan dos de los recálculos.\n\n## Descripción\n\n### Contexto\n\nLos informes de reposición, riesgo de cancelación, segmentación de clientes y uso anómalo de tokens guardan resultados en tablas `*_pred_*` mediante un POST protegido.\n\n### Porqué\n\nCerrar TASK-011.2 con evidencia sobre CSRF, permisos, SQL, XSS, datos personales, límites de recursos y exposición MCP.\n\n### Descripción\n\nRevisión de solo lectura del código y una prueba CLI de php-ml; informe en `projects/informes-predictivos-phpml/validation/security-audit.md`.\n\n## Contenido del cambio\n\nLos controles de CSRF, método, nivel, SQL parametrizado, escape en vistas, ausencia de `unserialize` y protección de `Argumentos`/`Token` son conformes. Se detectaron riesgos de disponibilidad (avisos Deprecated, topes de recursos) y truncados silenciosos en la detección de tokens.\n\n## Notas\n\nSin breaking changes ni acción requerida; correcciones propuestas en el informe.\n"
+    },
+    {
+      "filename": "20261110-tokens-testing-rutas-permisos.md",
+      "title": "\"Pruebas de tokens alineadas con las rutas de permisos\"",
+      "excerpt": "La suite de pruebas del módulo tokens ya contempla las 10 rutas del instalador: las 8 del listado y las 2 nuevas de la matriz de permisos del token (tokensListadoPermisos).",
+      "tags": [
+        "tokens",
+        "testing"
+      ],
+      "date": "2026-11-10",
+      "content": "# Pruebas de tokens alineadas con las rutas de permisos\n\n## Resumen\n\nLa suite de pruebas del módulo `tokens` ya contempla las 10 rutas del instalador: las 8 del listado y las 2 nuevas de la matriz de permisos del token (`tokensListadoPermisos`).\n\n## Descripción\n\n### Contexto\n\nEl instalador de `tokens` declara ahora dos rutas más, ambas con nivel 2: GET `permisos/updateList/@id` y POST `permisos/update`, del subcontrolador `tokensListadoPermisos`. La suite `tokensListadoTesting` esperaba 8 rutas de un único controlador, así que fallaba en el conteo y en la comprobación de handlers.\n\n### Porqué\n\nUna suite en rojo por una suposición caducada de la prueba oculta los fallos reales. Había que reflejar el inventario real de rutas sin tocar el código del módulo.\n\n### Descripción\n\nCambios en `admin/app/modules/tokens/testing/tokensListadoTesting.php` (`controladorRutasTest`):\n\n- Espera 10 rutas en total: 8 de `tokensListado` y 2 de `tokensListadoPermisos`.\n- Comprueba qué controladores aparecen y en qué orden.\n- Comprueba que el handler de cada ruta pertenece al controlador declarado.\n- Comprueba las 2 rutas nuevas: verbo, ruta, handler, nivel y controlador.\n- Comprueba que `RutaController()` incluye `tokensListadoPermisos`.\n- La comprobación de que existen los métodos se limita a `tokensListado`. El subcontrolador tendrá su propia suite.\n\nResultado en el contenedor `lamp-php80`: `controladorRutasTest` pasa de 15 a 22 casos, todos OK. En toda la suite quedan 6 FALLO que este cambio no causa: falta de sesión en CLI y una divergencia entre las vistas y sus aserciones, registrada como pendiente. Detalle en `docs/history/2026-11-10_tokens-testing-rutas-permisos--tester.md`.\n\n## Contenido del cambio\n\nLas pruebas vuelven a describir fielmente qué rutas instala el módulo `tokens`. Si alguien añade, quita o cambia de nivel una ruta de la matriz de permisos, la suite lo detecta.\n\n## Notas\n\nSin breaking changes. Queda pendiente decidir si los cambios recientes en las vistas de tokens son intencionados, para actualizar sus aserciones o corregir las vistas.\n"
+    },
+    {
+      "filename": "20261110-tokens-campo-nombre.md",
+      "title": "\"Campo Nombre en los tokens\"",
+      "excerpt": "Cada token tiene ahora un Nombre obligatorio, de 3 a 255 caracteres, que se informa al crear y puede editarse.",
+      "tags": [
+        "tokens",
+        "modulos"
+      ],
+      "date": "2026-11-10",
+      "content": "# Campo Nombre en los tokens\n\n## Resumen\n\nCada token tiene ahora un `Nombre` obligatorio, de 3 a 255 caracteres, que se informa al crear y puede editarse.\n\n## Descripción\n\n### Contexto\nLos tokens solo se distinguían por su valor hexadecimal.\n\n### Porqué\nUn nombre descriptivo permite identificar para qué sirve cada token.\n\n### Detalle\n- Formularios de alta y edición piden Nombre; el listado, el detalle y el filtro de búsqueda lo incluyen.\n- Se valida con la misma regla que otros módulos (mínimo 3, máximo 255, sin palabras censuradas).\n- Al re-ejecutar la instalación del módulo, las tablas existentes reciben la columna `Nombre`; los tokens previos quedan sin nombre hasta que se editen.\n\nRegistro técnico: `docs/history/2026-11-10_tokens-campo-nombre--developer.md`.\n"
+    },
+    {
+      "filename": "20261110-modulo-administracion-tokens.md",
+      "title": "\"Nuevo módulo de administración de tokens\"",
+      "excerpt": "Se añade el módulo tokens: un CRUD para crear, consultar, editar y borrar tokens de acceso que otros proyectos podrán consumir. El token lo genera el servidor.",
+      "tags": [
+        "tokens",
+        "modulos",
+        "crud"
+      ],
+      "date": "2026-11-10",
+      "content": "# Nuevo módulo de administración de tokens\n\n## Resumen\n\nSe añade el módulo `tokens`: un CRUD para crear, consultar, editar y borrar tokens de acceso que otros proyectos podrán consumir. El token lo genera el servidor.\n\n## Descripción\n\n### Contexto\nLa plataforma solo tenía tokens internos (sesión, CSRF, reseteo de contraseña). No había dónde administrar tokens de acceso para terceros.\n\n### Porqué\nOtros proyectos necesitan tokens administrados desde el backoffice, con estado y fecha de caducidad visibles.\n\n### Descripción\nMenú Administración > \"Tokens - Listado\" (`administracion/tokens/listado`). Al crear, solo se elige el estado y, opcionalmente, una fecha de caducidad: el sistema genera un token de 64 caracteres hexadecimales, y registra fecha de creación y creador (el usuario en sesión). El token se muestra en texto plano en listado, detalle y edición. Se puede filtrar por token, estado y creador. Editar permite cambiar solo estado y caducidad.\n\n## Contenido del cambio\n\n- Permisos por nivel: Ver, Editar, Crear y Borrar.\n- La caducidad es informativa: los tokens vencidos se marcan \"Caducado\", sin cambiar su estado ni bloquearlos. Una vez fijada, la fecha puede cambiarse pero no borrarse desde el formulario.\n- Tabla nueva `tokens_listado` con token único e índices por estado, creador y caducidad.\n- Incluye suite de pruebas `tokensListadoTesting`.\n\n## Notas\n\nAcción requerida: instalar el módulo desde la pantalla de instalación y otorgar el permiso solo a administradores (quien tiene nivel Ver ve todos los tokens en claro). No incluye aún un endpoint para validar tokens desde otros proyectos.\n"
+    },
+    {
+      "filename": "20261110-mcp-servidor-config-jsonrpc.md",
+      "title": "\"Servidor MCP: configuración y utilidades JSON-RPC\"",
+      "excerpt": "",
+      "tags": [
+        "mcp",
+        "sdd"
+      ],
+      "date": "2026-11-10",
+      "content": "# Servidor MCP: configuración y utilidades JSON-RPC\n\n## Descripción\n\n### Contexto\nEl servidor MCP de coreEngine tenía solo su estructura de directorios y el arranque.\n\n### Porqué\nHacen falta la configuración central y el manejo del protocolo antes de añadir transporte y herramientas.\n\n### Detalle\nSe añadieron `McpConfig` (protocolo, límites, cuotas, listas negras de tablas y columnas, columnas de datos personales, orígenes permitidos y límites reducibles por entorno), `McpException` y `JsonRpc` (lectura, validación y codificación de mensajes JSON-RPC 2.0). Verificado con pruebas en CLI.\n"
+    },
+    {
+      "filename": "20261110-mcp-servidor-acceso-por-modulo.md",
+      "title": "\"MCP servidor: acceso por módulo y usuarios con nombre\"",
+      "excerpt": "El servidor MCP deja de exigir un permiso propietario por tabla: cualquier permiso de un módulo da acceso a todas sus tablas expuestas. Las tablas de entidades y solicitantes pasan a ser consultables…",
+      "tags": [
+        "mcp",
+        "seguridad",
+        "sdd"
+      ],
+      "date": "2026-11-10",
+      "content": "# MCP servidor: acceso por módulo y usuarios con nombre\n\n## Resumen\n\nEl servidor MCP deja de exigir un permiso propietario por tabla: cualquier permiso de un módulo da acceso a todas sus tablas expuestas. Las tablas de entidades y solicitantes pasan a ser consultables sin contraseña ni datos del representante legal, y los registros muestran el nombre del usuario junto a las columnas `idUsuario*`.\n\n## Descripción\n\n### Contexto\n\nLa regla de permiso propietario (D-11) dejaba fuera unas 30 tablas principales y su ampliación (ADR-0014) la complicaba más. Las tablas con columna de contraseña se ocultaban enteras.\n\n### Porqué\n\nEl usuario pidió mostrar las tablas que declara el instalador salvo las sensibles, de modo que quien tenga acceso a un módulo vea sus tablas, mostrando de los usuarios solo el nombre.\n\n### Descripción\n\nSe actualizan requisitos, specs, arquitectura, validación y el árbol de tasks del proyecto `mcp-servidor`; se crea el ADR-0015 que sustituye al 0014; se cancelan 5 tasks y se añaden 21 nuevas. No se ha implementado código.\n\n## Contenido del cambio\n\n- Acceso por módulo (cualquier controlador del módulo en el alcance del token); el manifiesto `mcp.php` solo puede restringir.\n- Se ocultan columnas de contraseña, no tablas; `entidades_listado` y `solicitantes_listado` muestran contacto y datos de red, nunca `password*` ni `RepLegal*`.\n- Lista `HIDDEN_TABLES` para enlaces y cuentas de terceros; `core_*` ya no se oculta por prefijo salvo `core_permisos_*`.\n- `<columna>_nombre` junto a `idUsuario`, `idUsuarioEdicion`, `idUsuarioCreador` e `idUsuarioResponsable`, con una consulta por página y `GRANT` por columnas.\n\n- Confirmado por el usuario: solo `Nombre`; 5 tablas de enlace visibles; estado `cancelada` local. Cambio: sin el `GRANT` (o si falla la consulta) el MCP degrada, registros sin `<columna>_nombre` y `error_log`, sin `-32603`.\n\n## Notas\n\nAcción requerida del operador al implementarse: `GRANT SELECT (idUsuario, Nombre) ON usuarios_listado` para la cuenta `MySQL_MCP` y regenerar la caché del catálogo. Sin el `GRANT` el MCP sigue funcionando sin nombres de usuario. Sin breaking changes para los módulos.\n"
+    },
+    {
+      "filename": "20261110-mcp-pii-por-columna-y-cache-endurecida.md",
+      "title": "\"MCP: excepciones de PII por columna, Direccion_img oculta y cache endurecida\"",
+      "excerpt": "El MCP muestra mas datos de contacto por decision del usuario, oculta siempre Direccionimg y revalida mejor su cache.",
+      "tags": [
+        "mcp",
+        "seguridad",
+        "sdd"
+      ],
+      "date": "2026-11-10",
+      "content": "# MCP: excepciones de PII por columna, Direccion_img oculta y cache endurecida\n\n## Resumen\n\nEl MCP muestra mas datos de contacto por decision del usuario, oculta siempre `Direccion_img` y revalida mejor su cache.\n\n## Descripcion\n\n### Contexto\n\nEl MCP da acceso por modulo (ADR-0015) y oculta por defecto los datos personales, con excepciones por tabla completa.\n\n### Porque\n\nTras verificar el catalogo real, el usuario pidio mostrar los datos de contacto de `entidades_listado_contactos` y `solicitantes_listado_contactos`, las coordenadas de `vehiculos_listado` y `FNacimiento` de `entidades_listado_cargas`, ocultar siempre `Direccion_img` y endurecer la lectura de la cache del catalogo.\n\n### Detalle\n\n- `PII_EXEMPT` admite excepciones por tabla o por columna.\n- Nueva lista `HIDDEN_COLUMNS` con `Direccion_img`, oculta en todas las tablas.\n- `loadCache` comprobara que cada tabla pertenece al installer de su modulo, que los permisos son un subconjunto de los controladores reales y reaplicara el manifiesto.\n- Nuevo ADR-0016, decisiones D-32 y D-33 y ocho tasks nuevas en `projects/mcp-servidor`. Aun no hay codigo: lo implementara el developer.\n"
+    },
+    {
+      "filename": "20261110-mcp-mcpserver-index-transporte.md",
+      "title": "\"MCP: McpServer y arranque del transporte HTTP\"",
+      "excerpt": "",
+      "tags": [
+        "mcp"
+      ],
+      "date": "2026-11-10",
+      "content": "# MCP: McpServer y arranque del transporte HTTP\n\n## Descripción\n\n### Contexto\nEl servidor MCP de solo lectura (`admin/MCP/`) ya tenía configuración y utilidades JSON-RPC.\n\n### Porqué\nSeguir el plan de `projects/mcp-servidor`: despacho de métodos y entrada HTTP.\n\n### Detalle\n- Nueva clase `McpServer` con `handle`, `initialize` y `ping`; errores internos devuelven `-32603` sin detalle.\n- Nuevo `public/index.php` con el envío de respuestas (cabeceras de seguridad, CORS de origen exacto) y la gestión de `OPTIONS` y métodos no permitidos (405).\n- Quedan pendientes tools, resources, autenticación, límites y despacho, que dependen de otras épicas.\n"
+    },
+    {
+      "filename": "20261110-mcp-estructura-y-bootstrap.md",
+      "title": "\"MCP: estructura protegida y bootstrap\"",
+      "excerpt": "Se crea admin/MCP/ con .htaccess por carpeta (solo public/ accesible) y bootstrap.php de arranque sin sesión.",
+      "tags": [
+        "mcp",
+        "seguridad"
+      ],
+      "date": "2026-11-10",
+      "content": "# MCP: estructura protegida y bootstrap\n\n## Resumen\n\nSe crea `admin/MCP/` con `.htaccess` por carpeta (solo `public/` accesible) y `bootstrap.php` de arranque sin sesión.\n\n## Descripción\n\n### Contexto\n\nEl servidor MCP del proyecto `mcp-servidor` aún no tenía código.\n\n### Porqué\n\nProteger desde el inicio el código interno (H-12) y garantizar que los errores no filtren rutas (H-2, H-9).\n\n### Descripción\n\nSiete `.htaccess` (raíz, public, src, config, bin, cache, docs) y `bootstrap.php`. Verificado con curl contra Apache: 403 en archivos internos, 413 sobre 1 MiB, cabecera `Authorization` propagada; un aviso PHP forzado responde `-32603 Internal error`.\n\n## Contenido del cambio\n\nBase lista para las clases del servidor MCP.\n\n## Notas\n\nSin breaking changes ni acción requerida.\n"
+    },
+    {
+      "filename": "20261110-mcp-cache-htaccess-y-readme-tokens.md",
+      "title": "\"Protección web de la caché del MCP y README de tokens actualizado\"",
+      "excerpt": "Se añade un .htaccess a admin/MCP/cache/ que deniega todo acceso web, como el resto de carpetas internas, y se actualiza el README del módulo tokens, que seguía diciendo que el servidor MCP estaba en…",
+      "tags": [
+        "mcp",
+        "seguridad",
+        "documentacion",
+        "tokens"
+      ],
+      "date": "2026-11-10",
+      "content": "# Protección web de la caché del MCP y README de tokens actualizado\n\n## Resumen\n\nSe añade un `.htaccess` a `admin/MCP/cache/` que deniega todo acceso web, como el resto de carpetas internas, y se actualiza el README del módulo `tokens`, que seguía diciendo que el servidor MCP estaba en construcción.\n\n## Descripción\n\n### Contexto\n\n`specs/technical.md` §1 pide `Require all denied` en todo `admin/MCP/` salvo `public/`. `cache/` solo estaba protegida por la regla `*.json` del `.htaccess` de la raíz. El README de `tokens` describía el servidor como pendiente.\n\n### Porqué\n\nCerrar la diferencia entre spec y código (decidida por el usuario) y evitar documentación desfasada.\n\n### Descripción\n\n- `admin/MCP/cache/.htaccess`: copia del de `src/` (protege el propio `.htaccess`, `Options -Indexes`, `Require all denied`).\n- `admin/app/modules/tokens/README.md`: el escritor de `tokens_mcp_log` es `McpAuditLog.php` (redacta 32 o más hex) y la regla de bloqueo del ADR-0012 y el alcance por módulo del ADR-0015 los implementan `TokenAuthenticator.php` y `TokenScope.php`.\n\n## Contenido del cambio\n\nLa caché del catálogo no se puede descargar por web. PHP la sigue leyendo con normalidad.\n\n## Notas\n\nSin breaking changes ni acción requerida.\n"
+    },
+    {
       "filename": "20261110-exportar-excel-cliente-informe-reservas.md",
       "title": "\"Exportar a Excel: patrón del cliente y documentación\"",
       "excerpt": "El Informe de reservas exporta a Excel desde el navegador, como el resto del sistema, y el patrón quedó documentado.",
@@ -11,6 +651,29 @@
       ],
       "date": "2026-11-10",
       "content": "# Exportar a Excel: patrón del cliente y documentación\n\n## Resumen\n\nEl Informe de reservas exporta a Excel desde el navegador, como el resto del sistema, y el patrón quedó documentado.\n\n## Descripción\n\n### Contexto\nEl informe tenía una descarga generada en el servidor, distinta a la forma habitual de exportar.\n\n### Porqué\nMantener una sola manera de exportar, sin dependencias de servidor, y dejar una guía para futuras pantallas.\n\n### Descripción\nEl botón Exportar a Excel descarga todas las filas del filtro, no solo la página visible de la tabla. Se quitó la ruta de exportación del servidor. La guía está en `docs/architecture/ui/export-excel.md`.\n\n## Contenido del cambio\n\nEl archivo descargado es un `.xls` en formato HTML; Excel puede avisar del formato al abrirlo.\n"
+    },
+    {
+      "filename": "20261110-administracion-tokens-especificacion.md",
+      "title": "\"Administración de tokens: especificación del nuevo módulo\"",
+      "excerpt": "Se especificó el módulo tokens, un CRUD para administrar tokens de acceso que otros proyectos consumirán. Aún no hay código: la spec espera aprobación.",
+      "tags": [
+        "tokens",
+        "sdd",
+        "especificacion"
+      ],
+      "date": "2026-11-10",
+      "content": "# Administración de tokens: especificación del nuevo módulo\n\n## Resumen\n\nSe especificó el módulo `tokens`, un CRUD para administrar tokens de acceso que otros proyectos consumirán. Aún no hay código: la spec espera aprobación.\n\n## Descripción\n\n### Contexto\ncoreEngine no tenía una pantalla para administrar tokens de acceso.\n\n### Porqué\nLos proyectos que consumen coreEngine necesitan tokens que un administrador pueda crear, activar, desactivar y borrar.\n\n### Descripción\nSe creó el proyecto `projects/administracion-tokens/` con requisitos, especificaciones, arquitectura y un árbol de 41 tareas. El token se genera en el servidor, se guarda y se muestra en texto plano, y registra creador, fecha de creación, estado y caducidad informativa. El riesgo de guardar el token en claro quedó documentado y aceptado.\n\n## Contenido del cambio\n\nLos administradores con permiso podrán crear, listar, ver, editar (estado y caducidad) y borrar tokens. El listado marcará como \"Caducado\" los vencidos, sin cambiar su estado.\n\n## Notas\n\nSin breaking changes ni acción requerida. Pendiente de aprobar la spec y cinco decisiones menores listadas en `projects/administracion-tokens/requirements/requirements.md`.\n"
+    },
+    {
+      "filename": "20261109-widgets-reserva-servicios-clase.md",
+      "title": "\"Widgets de Reserva Servicios: clase y bloque\"",
+      "excerpt": "El dashboard ya declara el bloque Reserva Servicios con sus ocho widgets.",
+      "tags": [
+        "widgets",
+        "reservas"
+      ],
+      "date": "2026-11-09",
+      "content": "# Widgets de Reserva Servicios: clase y bloque\n\n## Resumen\n\nEl dashboard ya declara el bloque Reserva Servicios con sus ocho widgets.\n\n## Descripción\n\n### Contexto\nLa clase de widgets conservaba el nombre antiguo de Limpieza.\n\n### Porqué\nPreparar los ocho widgets del dashboard con el permiso del Listado.\n\n### Descripción\nSe renombró la clase y se declararon los widgets Solicitudes Nuevas, Reservas Confirmadas, Sin Trabajador, Trabajos Hoy, en Ejecución, Pagos Pendientes, Ventas Día y Ventas Mes. Aparecerán cuando se creen sus contenedores.\n\n## Contenido del cambio\nVer `docs/history/2026-11-09_task-017-1-2-widgets-reserva-servicios--developer.md`.\n"
     },
     {
       "filename": "20261107-detalles-campanas-tooltip-sin-prefijo.md",
