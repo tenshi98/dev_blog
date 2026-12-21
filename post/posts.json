@@ -2,6 +2,1228 @@
   "version": 1,
   "posts": [
     {
+      "filename": "20261214-sgd-task-060-helper-documental-respaldo.md",
+      "title": "\"Respaldos del módulo documental\"",
+      "excerpt": "FunctionsDocumentalCorreo::enviar rechazaba documentalrespaldolisto (faltaba en $casos), por lo que el aviso de FunctionsDocumentalRespaldo::procesar nunca salia. Corregido anadiendo el caso a $casos…",
+      "tags": [
+        "sistema-gestion-documental",
+        "documental",
+        "respaldos"
+      ],
+      "date": "2026-12-14",
+      "content": "# Respaldos del módulo documental\n\n## Resumen\nEl módulo documental ya tiene el componente que genera respaldos: vuelca la base, junta los archivos cifrados del periodo en un ZIP con un manifiesto de verificación y gestiona las solicitudes de los usuarios.\n\n## Descripción\n\n### Contexto\nLa tabla de respaldos y los ajustes de carpeta y retención existían, pero nada creaba los respaldos.\n\n### Porqué\nEl pliego exige un respaldo diario y la posibilidad de pedir uno por periodo y descargarlo, sin exponer claves ni abrir los archivos cifrados.\n\n### Descripción\n`FunctionsDocumentalRespaldo` resuelve una carpeta de respaldos protegida (la configurada si es válida o la de defecto), vuelca las tablas del sistema sin dejar la clave de la base en el listado de procesos, empaqueta el volcado y los archivos cifrados con un manifiesto SHA-256, registra solicitudes (una por usuario, máximo 366 días), las procesa dejando hash y fecha de caducidad, y borra los vencidos. Detalle técnico en `docs/history/2026-12-14_sgd-task-060-helper-documental-respaldo--developer.md`.\n\n## Contenido del cambio\nUna suite de 140 casos cubre el comportamiento, incluida la restauración del volcado en una base vacía. El aviso por correo de \"respaldo listo\" aún no sale: requiere habilitar ese caso en el helper de correo (tarea siguiente). Las pantallas y los procesos programados llegan en las tareas siguientes.\n\n## Nota posterior (2026-12-14): caso `documental_respaldo_listo` en FunctionsDocumentalCorreo\n\n`FunctionsDocumentalCorreo::enviar` rechazaba `documental_respaldo_listo` (faltaba en `$casos`), por lo que el aviso de `FunctionsDocumentalRespaldo::procesar` nunca salia. Corregido anadiendo el caso a `$casos` (plantilla y configuracion de TASK-093 ya existian). Se ajusto `enviar_caso_aviso_en_lista` de `FunctionsDocumentalCorreoTesting` (ahora acepta el caso y rechaza `ciudadano_activacion`). Validacion por CLI (lamp-php84, www-data; no desde la UI de sistemaTesteos): Correo 46 casos y Respaldo 140 casos, 0 fallos; BD sin rastros.\n"
+    },
+    {
+      "filename": "20261214-sgd-task-059-helper-documental-indice.md",
+      "title": "\"Índice de búsqueda del módulo documental\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "documental",
+        "busqueda"
+      ],
+      "date": "2026-12-14",
+      "content": "# Índice de búsqueda del módulo documental\n\n## Resumen\nEl módulo documental ya tiene el componente que mantiene el índice de búsqueda y consulta documentos por palabras o frase exacta con filtros, respetando quién puede ver cada documento.\n\n## Descripción\n\n### Contexto\nLa tabla del índice existía desde la ampliación del instalador, pero nada la llenaba ni la consultaba.\n\n### Porqué\nEl pliego exige buscar por asunto, contenido, remitente y destinatario, con frase exacta y filtros, sin que nadie vea documentos ajenos.\n\n### Descripción\n`FunctionsDocumentalIndice` normaliza el texto (sin acentos ni mayúsculas), indexa cada documento (el cuerpo solo si el contenido está activo y el documento no es confidencial), lo quita al anular o eliminar, busca con paginación incremental y reconstruye el índice por lotes reanudables. Detalle técnico en `docs/history/2026-12-14_sgd-task-059-helper-documental-indice--developer.md`.\n\n## Contenido del cambio\nUna suite de 169 casos cubre el comportamiento, incluida la frase exacta literal y el aislamiento entre usuarios. Las pantallas y el cron de reconstrucción llegan en las tareas siguientes.\n"
+    },
+    {
+      "filename": "20261214-sgd-task-058-ampliar-installer-fase-3.md",
+      "title": "\"Installer documental ampliado para la Fase 3\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "installer",
+        "documental"
+      ],
+      "date": "2026-12-14",
+      "content": "# Installer documental ampliado para la Fase 3\n\n## Resumen\nEl módulo documental ya puede instalar el esquema, los permisos y las rutas de tareas, cuadro de clasificación, descriptores, expedientes, búsqueda, reportes y respaldos.\n\n## Descripción\n`documentalInstaller` pasa de 12 a 24 tablas y de 8 a 16 permisos, con 77 rutas nuevas, 11 controladores más registrados para la desinstalación, los índices (incluido el FULLTEXT del índice de búsqueda) y la semilla de los 4 estados de tarea. La instalación sigue siendo repetible: dos ejecuciones seguidas dejan los mismos conteos, y la desinstalación retira todo lo propio del módulo. Detalle técnico en `docs/history/2026-12-14_sgd-task-058-ampliar-installer-fase-3--developer.md`. Los controladores y vistas de la Fase 3 llegan en las tareas siguientes.\n\n## Nota de documentación\nEl README del módulo documental refleja ya las 24 tablas, 16 permisos y 161 rutas del installer.\n"
+    },
+    {
+      "filename": "20261214-modo-ejecucion-sdd-pequeno-frontera.md",
+      "title": "\"SDD con modo de ejecución: IA pequeña o de frontera\"",
+      "excerpt": "Al planear un proyecto SDD se pregunta si las tasks las ejecutará una IA pequeña (2B-4B) o una de frontera como Claude. Con Claude, las tasks son por entregable en lugar de hojas atómicas.",
+      "tags": [
+        "sdd",
+        "architect",
+        "tasks"
+      ],
+      "date": "2026-12-14",
+      "content": "# SDD con modo de ejecución: IA pequeña o de frontera\n\n## Resumen\n\nAl planear un proyecto SDD se pregunta si las tasks las ejecutará una IA pequeña (2B-4B) o una de frontera como Claude. Con Claude, las tasks son por entregable en lugar de hojas atómicas.\n\n## Descripción\n\n### Contexto\n\nLas tasks SDD se descomponían siempre hasta hojas atómicas (ADR-0006), pensadas para modelos pequeños.\n\n### Porqué\n\nCon Claude, tantas hojas aumentan el coste sin mejorar el resultado.\n\n### Descripción\n\nNuevo ADR-0044 y campo `Modo de ejecución: pequeño | frontera` en cada proyecto. `frontera`: una task por controlador/instalador/widget/informe con `Archivos`, `Valores` y criterios enumerados. `pequeño`: sin cambios. La verificación y el registro siguen por entregable y la Revisión general al cierre.\n\n## Contenido del cambio\n\nSkill `sdd`, `projects/README.md`, `task-rules.md`, recetas, `verification.md` y agents architect/developer/triage actualizados.\n\n## Notas\n\nSin breaking changes: los proyectos existentes quedan en modo `pequeño`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-097-limites-firma-externa-configurables.md",
+      "title": "\"Límites de la firma externa configurables\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma",
+        "configuracion"
+      ],
+      "date": "2026-12-11",
+      "content": "# Límites de la firma externa configurables\n\n## Resumen\nLa Configuración del módulo documental tiene una sección «Firma Externa» para ajustar los límites de la firma por enlace, con los valores actuales como defecto.\n\n## Descripción\nSe pueden configurar los fallos de firma antes de invalidar el enlace (5), los reenvíos por firmante (3) y por usuario (20) con su ventana (60 min), las visitas a la página de firma (30), los rechazos (5), los intentos de firma (5) y las peticiones por IP por minuto (40), con una ventana común de 15 minutos para visitas, rechazos e intentos. Todos admiten de 1 hasta un máximo (nunca se desactivan con 0) y, si falta el valor, se usa el defecto, por lo que el comportamiento no cambia mientras no se editen. Además, un error de servidor al firmar ya no cuenta como firma fallida: solo cuentan la clave o el certificado inválidos y la identificación que no coincide. Requiere reinstalar `documental` (`InstallModule`, idempotente) para añadir las 9 columnas. Detalle: `docs/history/2026-12-11_sgd-task-097-limites-firma-externa-configurables--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-096-endurecimiento-firma-externa.md",
+      "title": "\"Firma externa más segura y avisos al creador\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma",
+        "seguridad"
+      ],
+      "date": "2026-12-11",
+      "content": "# Firma externa más segura y avisos al creador\n\n## Resumen\nEl enlace de firma externa limita las visitas, los rechazos y los reenvíos, se invalida tras 5 firmas fallidas y avisa al creador del flujo cuando caduca o se invalida.\n\n## Descripción\nLa página del firmante admite hasta 30 visitas y 5 rechazos por enlace cada 15 minutos; a la quinta firma fallida el enlace deja de servir y el creador recibe un aviso en su bandeja y por correo (caso nuevo `documental_firma_externa_aviso`, sin el enlace). Cuando un enlace vence, el firmante pasa a «Expirado», el creador recibe el aviso y puede generar un enlace nuevo, limitado a 3 reenvíos por firmante y 20 por usuario por hora. El envío en físico avisa por correo a Para y Con copia después de confirmarse, el aviso rechaza enlaces que no sean http(s) y las claves de prueba de la PoC de firma se excluyen del control de versiones y del despliegue. Requiere reinstalar `firmaElectronica` (`InstallModule`, idempotente) para añadir la columna `FallosFirma`. Detalle: `docs/history/2026-12-11_sgd-task-096-endurecimiento-firma-externa--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-095-ajustes-fase-2.md",
+      "title": "\"Firma de anexos, documento rechazado y ajustes de la Fase 2\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma",
+        "documental"
+      ],
+      "date": "2026-12-11",
+      "content": "# Firma de anexos, documento rechazado y ajustes de la Fase 2\n\n## Resumen\nYa se pueden firmar anexos PDF desde la lista de adjuntos y devolver a elaboración un documento rechazado.\n\n## Descripción\nUn firmante habilitado puede firmar un anexo PDF con su certificado y su clave; el anexo firmado reemplaza al original en la lista de adjuntos con la insignia «Firmado» y solo se puede ver y descargar. El creador o responsable de un documento rechazado puede devolverlo a elaboración con un botón en la pestaña de firma: el PDF vigente se anula (hay que regenerarlo), el flujo rechazado queda como historial y el flujo nuevo parte de cero. Se retiraron dos métodos sin uso, se corrigió la documentación de la ruta pública de firma externa y se dejó escrito que la validación de identificación del firmante está desactivada por defecto, con la duda sobre el campo del RUT del certificado aún abierta. Las dos rutas nuevas se instalaron en la base de desarrollo; quien ya tenga la sesión abierta debe volver a entrar para verlas. Detalle en `docs/history/2026-12-11_sgd-task-095-ajustes-fase-2--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-093-casos-correo-documental.md",
+      "title": "\"Nuevos correos del sistema documental en las plantillas de correo\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "correo",
+        "plantillas"
+      ],
+      "date": "2026-12-11",
+      "content": "# Nuevos correos del sistema documental en las plantillas de correo\n\n## Resumen\nEl catálogo de plantillas de correo suma seis casos para el módulo documental y el portal de ciudadanos.\n\n## Descripción\nSe agregan recepción de documento, documento informado, firma pendiente, firma externa, respaldo listo y activación de cuenta de ciudadano. Cada uno trae su texto base, se puede editar en Plataforma > Plantillas de Correo y tiene su propio interruptor, motor y copia en Editar Configuración. Los cuatro casos anteriores no cambian. Detalle técnico en `docs/history/2026-12-11_sgd-task-093-casos-correo-documental--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-057-documentar-cerrar-firma.md",
+      "title": "\"Documentación y cierre de la firma electrónica (Fase 2)\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma-electronica",
+        "documentacion"
+      ],
+      "date": "2026-12-11",
+      "content": "# Documentación y cierre de la firma electrónica (Fase 2)\n\n## Resumen\nSe documentó el módulo de firma electrónica, se añadió al inventario de módulos y se verificó el recorrido de firma con tres firmantes.\n\n## Descripción\nSe comprobó con `pdfsig` que el documento final tiene las tres firmas válidas, firmando en secuencial y en paralelo. La Fase 2 queda cerrada sin tareas pendientes; falta revisarla en un navegador. Detalle en `docs/history/2026-12-11_sgd-task-057-documentar-cerrar-firma--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-056-firma-redaccion.md",
+      "title": "\"Panel de firma del documento y firma de anexos PDF\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma-electronica"
+      ],
+      "date": "2026-12-11",
+      "content": "# Panel de firma del documento y firma de anexos PDF\n\n## Resumen\nSe creó el panel para crear, iniciar, firmar, rechazar y verificar el flujo de firma desde la ficha del documento, y la lógica para firmar anexos PDF cargados.\n\n## Descripción\nEl panel todavía no está conectado a la ficha del documento y los anexos firmados aún no se listan con los adjuntos. Detalle y pendientes en `docs/history/2026-12-11_sgd-task-056-firma-redaccion--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-056-3-cableado-panel-firma.md",
+      "title": "\"Panel de firma conectado a la ficha del documento\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma-electronica"
+      ],
+      "date": "2026-12-11",
+      "content": "# Panel de firma conectado a la ficha del documento\n\n## Resumen\nLa ficha del documento muestra ahora la pestaña «Firma» para crear, iniciar, firmar, rechazar y verificar el flujo de firma, según los permisos del usuario.\n\n## Descripción\nNo se añadió firma de anexos desde la pantalla ni se muestran los anexos firmados en los adjuntos. Probado por CLI; falta revisarlo en un navegador. Detalle en `docs/history/2026-12-11_sgd-task-056-3-cableado-panel-firma--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-055-envio-fisico.md",
+      "title": "\"Envío en físico de documentos como alternativa a la firma electrónica\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "envio-fisico",
+        "documental"
+      ],
+      "date": "2026-12-11",
+      "content": "# Envío en físico de documentos como alternativa a la firma electrónica\n\n## Resumen\nCuando no se puede firmar electrónicamente, un documento en elaboración se puede enviar en físico indicando un motivo.\n\n## Descripción\nLa ficha del documento muestra el botón «Enviar en físico» a quien puede enviar. Pide un motivo de al menos 10 caracteres y confirma. El documento se numera, pasa a Enviado en modo físico, llega a las bandejas y se guarda un PDF para imprimir con la leyenda «Enviado en físico» y sin firma. El recorrido queda con la acción Envío físico y el motivo. No se puede repetir. Las pruebas de fuente pasan; el envío completo contra la base de datos queda por probar con el módulo instalado. Detalle en `docs/history/2026-12-11_sgd-task-055-envio-fisico--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-054-avisos-correo-acciones.md",
+      "title": "\"Avisos por correo al enviar, informar y firmar\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "documental",
+        "correo"
+      ],
+      "date": "2026-12-11",
+      "content": "# Avisos por correo al enviar, informar y firmar\n\n## Resumen\nAl enviar un documento se avisa por correo a quienes lo reciben (Para y Con copia) y al informar un documento a cada informado. Iniciar un flujo de firma avisa a los firmantes.\n\n## Descripción\nLos avisos salen después de confirmar la acción y un correo que falla nunca impide ni deshace el envío, el informado o el inicio de la firma. Detalle en `docs/history/2026-12-11_sgd-task-054-avisos-correo-acciones--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-053-helper-correo-documental.md",
+      "title": "\"Avisos por correo del módulo documental\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "correo"
+      ],
+      "date": "2026-12-11",
+      "content": "# Avisos por correo del módulo documental\n\n## Resumen\nEl módulo documental ya tiene su helper para avisar por correo.\n\n## Descripción\n`FunctionsDocumentalCorreo` prepara y envía los avisos de documento recibido, documento informado, firma pendiente y firma externa con las plantillas del sistema. Respeta el interruptor general del módulo y el de cada caso, no incluye el contenido de los documentos confidenciales y, si un envío falla, lo registra sin datos sensibles y sin bloquear la acción. Detalle técnico en `docs/history/2026-12-11_sgd-task-053-helper-correo-documental--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-052-firma-externa-enlace.md",
+      "title": "\"Las personas externas ya pueden firmar o rechazar un documento desde un enlace\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma-electronica",
+        "seguridad"
+      ],
+      "date": "2026-12-11",
+      "content": "# Las personas externas ya pueden firmar o rechazar un documento desde un enlace\n\n## Resumen\nQuien no tiene cuenta puede abrir su enlace personal, revisar el documento y firmarlo con su certificado o rechazarlo indicando el motivo.\n\n## Descripción\nSe creó una página pública independiente del sistema interno. El enlace sirve una sola vez y caduca; si es inválido, vencido o ya usado se muestra siempre el mismo mensaje. La clave y el certificado solo se usan en el momento de firmar y no se guardan; tras cinco intentos fallidos el enlace se bloquea un tiempo. Un proceso por hora limpia los enlaces vencidos. Incluye pruebas automáticas en verde y una comprobación real de las cuatro rutas. Detalle en `docs/history/2026-12-11_sgd-task-052-firma-externa-enlace--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-051-firmaelectronicafirmas.md",
+      "title": "\"Pantalla de firmas pendientes: firmar, rechazar y verificar\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma-electronica"
+      ],
+      "date": "2026-12-11",
+      "content": "# Pantalla de firmas pendientes: firmar, rechazar y verificar\n\n## Resumen\nCada usuario ve los documentos que le toca firmar y puede firmarlos con su certificado, rechazarlos indicando el motivo o verificar sus firmas.\n\n## Descripción\nPara firmar se elige un certificado propio y se escribe su clave, que no se guarda. Hay un máximo de 5 intentos por minuto. Detalle en `docs/history/2026-12-11_sgd-task-051-firmaelectronicafirmas--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-050-firmaelectronicaflujos.md",
+      "title": "\"Pantalla para crear y administrar flujos de firma\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma-electronica"
+      ],
+      "date": "2026-12-11",
+      "content": "# Pantalla para crear y administrar flujos de firma\n\n## Resumen\nEl creador de un documento puede definir quiénes lo firman, iniciar el flujo, cancelarlo y ver el avance.\n\n## Descripción\nAdmite firma secuencial o paralela, con firmantes internos y externos (estos reciben un enlace por correo, que se puede regenerar). Cada usuario ve solo sus flujos. Detalle en `docs/history/2026-12-11_sgd-task-050-firmaelectronicaflujos--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-049-firmaelectronicacertificados.md",
+      "title": "\"Pantalla para cargar y administrar certificados de firma\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma-electronica"
+      ],
+      "date": "2026-12-11",
+      "content": "# Pantalla para cargar y administrar certificados de firma\n\n## Resumen\nCada usuario puede cargar sus certificados de firma, verlos y darlos de baja desde el sistema.\n\n## Descripción\nSolo se muestran los certificados propios. Al cargar, se pide el archivo y su clave; la clave no se guarda. Detalle en `docs/history/2026-12-11_sgd-task-049-firmaelectronicacertificados--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-048-functionsfirmaflujo.md",
+      "title": "\"Ya se puede gestionar el flujo de firma de un documento\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma-electronica"
+      ],
+      "date": "2026-12-11",
+      "content": "# Ya se puede gestionar el flujo de firma de un documento\n\n## Resumen\nUn documento puede pasar por varios firmantes, uno tras otro o a la vez, y queda firmado cuando todos firman.\n\n## Descripción\nSe creó la pieza que define el flujo, avisa a los firmantes, aplica cada firma sobre el PDF sin perder las anteriores, permite rechazar con motivo y cancelar si nadie ha firmado. Incluye pruebas automáticas en verde. Detalle en `docs/history/2026-12-11_sgd-task-048-functionsfirmaflujo--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-047-functionsfirmaenlace.md",
+      "title": "\"Los enlaces de firma externa funcionan una sola vez\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma-electronica",
+        "seguridad"
+      ],
+      "date": "2026-12-11",
+      "content": "# Los enlaces de firma externa funcionan una sola vez\n\n## Resumen\nQuien deba firmar sin tener cuenta recibirá un enlace personal que sirve una única vez y caduca.\n\n## Descripción\nSe creó la pieza que genera, valida y consume esos enlaces. El enlace no revela ningún dato interno, solo se guarda una huella del código, cualquier fallo muestra el mismo mensaje y diez intentos fallidos seguidos desde una misma dirección la bloquean. Incluye pruebas automáticas en verde. Detalle en `docs/history/2026-12-11_sgd-task-047-functionsfirmaenlace--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-046-functionsfirmacertificados.md",
+      "title": "\"Cada usuario puede guardar su certificado de firma de forma segura\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma-electronica",
+        "seguridad"
+      ],
+      "date": "2026-12-11",
+      "content": "# Cada usuario puede guardar su certificado de firma de forma segura\n\n## Resumen\nYa existe la pieza que recibe el certificado de firma de un usuario, lo valida y lo guarda cifrado.\n\n## Descripción\nSe comprueba que la clave sea correcta, que el certificado esté vigente y que no esté repetido. La clave nunca se guarda: se usa solo en el momento. El usuario puede dar de baja sus certificados. Incluye pruebas automáticas en verde. Detalle en `docs/history/2026-12-11_sgd-task-046-functionsfirmacertificados--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-045-firmaelectronica-installer.md",
+      "title": "\"El módulo de firma electrónica ya se puede instalar\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma-electronica",
+        "instalador"
+      ],
+      "date": "2026-12-11",
+      "content": "# El módulo de firma electrónica ya se puede instalar\n\n## Resumen\nSe creó el instalador del módulo de firma electrónica: deja listas las tablas, los permisos y las rutas para los certificados, los flujos y las firmas.\n\n## Descripción\nEl instalador crea cinco tablas (certificados, flujos, firmantes, firmas y enlaces de firma externa), tres permisos y sus rutas, y se puede ejecutar varias veces sin duplicar nada. Depende de los módulos de usuarios y documental. Quedó instalado en el entorno de desarrollo. Detalle en `docs/history/2026-12-11_sgd-task-045-firmaelectronica-installer--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-044-documentos-pdf.md",
+      "title": "\"Generar, previsualizar y exportar el PDF de un documento\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "pdf",
+        "documental"
+      ],
+      "date": "2026-12-11",
+      "content": "# Generar, previsualizar y exportar el PDF de un documento\n\n## Resumen\nEl módulo documental tiene un controlador para generar el PDF institucional, verlo con marca de agua, descargar el PDF oficial y exportar el recorrido.\n\n## Descripción\n`documentalDocumentosPdf` genera y guarda el PDF cifrado de un documento en elaboración, muestra una vista previa con marca de agua del usuario sin guardarla, entrega el PDF oficial tal como se guardó (verificando su huella antes de enviarlo) y exporta el recorrido a PDF con el mismo control de cuota que la exportación a Excel. Todos exigen acceso al documento y responden igual si no existe o no se puede ver. Las pruebas de estructura, rutas y fuente pasan; las que usan la base de datos quedan por ejecutar con el módulo instalado. Detalle en `docs/history/2026-12-11_sgd-task-044-documentos-pdf--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-043-installer-pdf-envio-fisico.md",
+      "title": "\"El instalador del módulo documental registra las rutas del PDF y del envío en físico\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "installer",
+        "documental"
+      ],
+      "date": "2026-12-11",
+      "content": "# El instalador del módulo documental registra las rutas del PDF y del envío en físico\n\n## Resumen\nSe añadieron al permiso Documentos las rutas para generar, previsualizar y exportar el PDF, exportar el recorrido y enviar en físico.\n\n## Descripción\nEl instalador suma cinco rutas al permiso Documentos y registra el controlador del PDF entre los del módulo. Las lecturas son de nivel 1 y las escrituras de nivel 2. Quien ya tenga el módulo instalado debe reinstalarlo para obtenerlas. La verificación de instalar y desinstalar queda pendiente. Detalle en `docs/history/2026-12-11_sgd-task-043-installer-pdf-envio-fisico--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-042-pdf-institucional.md",
+      "title": "\"Los documentos ya se pueden generar como PDF institucional\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "pdf",
+        "documental"
+      ],
+      "date": "2026-12-11",
+      "content": "# Los documentos ya se pueden generar como PDF institucional\n\n## Resumen\nEl módulo documental tiene un helper que arma el PDF del documento con la identidad de la institución, la vista previa con marca de agua y el guardado cifrado.\n\n## Descripción\n`InternalFunctionsDocumentalPdf` toma los márgenes, la tipografía, los colores y los logos de la configuración, escribe la cabecera del documento (número, fecha, asunto, De, Para y Con copia), el cuerpo saneado y el cuadro Elaborado/Revisado/Aprobado con el usuario activo. La marca de agua de la vista previa se superpone sobre una copia temporal, de modo que el archivo oficial no cambia. Al guardar, el PDF se cifra y queda como archivo y versión nuevos con su recorrido y auditoría. Las pruebas de maquetación y marca de agua pasan; las que usan la base de datos quedan por ejecutar cuando el módulo esté instalado. Detalle técnico en `docs/history/2026-12-11_sgd-task-042-pdf-institucional--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-042-044-055-cierre-con-bd.md",
+      "title": "\"Cierre de las pruebas con base de datos del PDF institucional y el envío en físico\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "pdf",
+        "envio-fisico",
+        "documental"
+      ],
+      "date": "2026-12-11",
+      "content": "# Cierre de las pruebas con base de datos del PDF institucional y el envío en físico\n\n## Resumen\nSe verificó con la base de datos de desarrollo el PDF institucional, sus rutas y el envío en físico.\n\n## Descripción\nCon el módulo instalado, las pruebas del PDF, del envío en físico y del resto del módulo documental pasan sin fallos. La instalación se repite sin duplicar datos y la desinstalación deja la base como estaba antes. El módulo queda instalado. Solo se ajustó una prueba que trataba como error un aviso de obsolescencia de la librería PDF; el comportamiento del sistema no cambia.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-041-functions-pdf-sign.md",
+      "title": "\"Ya se puede firmar y verificar PDF con certificado propio\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma-electronica",
+        "pdf"
+      ],
+      "date": "2026-12-11",
+      "content": "# Ya se puede firmar y verificar PDF con certificado propio\n\n## Resumen\nLa plataforma cuenta con el componente que firma un PDF con el certificado `.p12` de la persona y que comprueba las firmas de un documento.\n\n## Descripción\nSe firma sin reescribir el documento original, se pueden añadir varias firmas sucesivas y cada una conserva su validez. Al verificar se informa el firmante, la entidad certificadora, la fecha, si la firma está íntegra y si hubo cambios posteriores a la última firma. Documentos cifrados o con formato de referencias comprimido se rechazan con un mensaje claro. La clave del certificado solo se usa en memoria. Detalle en `docs/history/2026-12-11_sgd-task-041-functions-pdf-sign--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-040-poc-firma-pdf.md",
+      "title": "\"La firma electrónica de PDF queda validada: GO para construirla\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma-electronica",
+        "pdf"
+      ],
+      "date": "2026-12-11",
+      "content": "# La firma electrónica de PDF queda validada: GO para construirla\n\n## Resumen\nLa prueba de concepto de firma PDF con certificados `.p12` funcionó, incluida la verificación en Adobe Acrobat Reader, y se habilita la construcción de los flujos de firma.\n\n## Descripción\nSe generó una cadena de certificados de prueba y se firmó un PDF una y dos veces con una actualización incremental propia; la primera firma sigue válida tras la segunda y una alteración posterior se detecta. Lo validaron `pdfsig`, `openssl` y, el 2026-12-11, Adobe Acrobat Reader (verificación del usuario). La decisión GO y los límites hallados quedan en el ADR-0036. Detalle en `docs/history/2026-12-11_sgd-task-040-poc-firma-pdf--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-039-exportacion-pdf.md",
+      "title": "\"La exportación de datos ya genera PDF\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "pdf",
+        "exportacion"
+      ],
+      "date": "2026-12-11",
+      "content": "# La exportación de datos ya genera PDF\n\n## Resumen\nEl helper de exportación del core ahora puede entregar los mismos listados en PDF, además de Excel.\n\n## Descripción\n`FunctionsExportData` suma la carga central de la librería PDF, la escritura de tablas con cabecera repetida en cada página, la construcción del PDF a partir de las mismas secciones que Excel y la descarga con cuota por usuario, auditoría (evento `export_pdf`) y el mismo tope de filas. El PDF se genera en memoria y no se guarda en disco. Se amplió la suite de pruebas del helper (135 casos en verde). Detalle técnico en `docs/history/2026-12-11_sgd-task-039-exportacion-pdf--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-task-038-libreria-pdf.md",
+      "title": "\"Instalada la librería PDF del core (TCPDF, FPDI y smalot/pdfparser)\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "pdf",
+        "vendors"
+      ],
+      "date": "2026-12-11",
+      "content": "# Instalada la librería PDF del core (TCPDF, FPDI y smalot/pdfparser)\n\n## Resumen\nEl core ya tiene una librería PDF aislada y protegida, lista para el PDF institucional, la firma y la búsqueda del sistema de gestión documental.\n\n## Descripción\nPrimera agrupadora de la Fase 2. En `vendors/libs/pdf/` se instalaron con Composer TCPDF (genera PDF), FPDI (importa y sella páginas) y smalot/pdfparser (extrae texto), solo producción y con versiones fijadas en `composer.lock`. La carpeta no es accesible por URL y no incluye los ejemplos de TCPDF. Se documentaron las licencias (LGPL-3.0 y MIT, uso por vinculación sin modificar) y se dejaron en un README la carga, la actualización y los límites (solo PDF con tabla xref clásica). Una prueba de humo (13 casos) genera un PDF, lo importa con FPDI y extrae su texto. Detalle técnico en `docs/history/2026-12-11_sgd-task-038-libreria-pdf--developer.md`.\n"
+    },
+    {
+      "filename": "20261211-sgd-limites-firma-externa-configurables-task-097.md",
+      "title": "\"Plan: límites de la firma externa configurables en el sistema documental\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma",
+        "configuracion",
+        "planificacion"
+      ],
+      "date": "2026-12-11",
+      "content": "# Plan: límites de la firma externa configurables en el sistema documental\n\n## Resumen\nQueda planificado que los límites de la firma externa se editen desde la pantalla de Configuración del módulo documental.\n\n## Descripción\nLos fallos de firma que invalidan el enlace, los reenvíos del enlace por firmante y por usuario, las visitas y los rechazos por enlace y sus ventanas de tiempo pasarán a una sección «Firma Externa» de la Configuración, con los mismos valores actuales por defecto. Además, un error interno del servidor al firmar dejará de contar como intento fallido del firmante.\n\n## Impacto\nSolo documentación del proyecto: sin cambios de código ni de base de datos hasta que se implemente.\n"
+    },
+    {
+      "filename": "20261211-sgd-limites-firma-externa-ampliacion-task-097.md",
+      "title": "\"Plan: dos límites más de la firma externa configurables\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma",
+        "configuracion",
+        "planificacion"
+      ],
+      "date": "2026-12-11",
+      "content": "# Plan: dos límites más de la firma externa configurables\n\n## Resumen\nSe amplía el plan de límites configurables de la firma externa con los intentos de firma por enlace y las peticiones por IP.\n\n## Descripción\nAdemás de los límites ya planificados, la sección «Firma Externa» de la Configuración del módulo documental permitirá editar cuántos intentos de firma admite cada enlace (5 por defecto, en la misma ventana de 15 minutos) y cuántas peticiones por minuto admite una misma IP (40 por defecto). Complementa el registro anterior `20261211-sgd-limites-firma-externa-configurables-task-097.md`.\n\n## Impacto\nSolo documentación del proyecto: sin cambios de código ni de base de datos hasta que se implemente.\n"
+    },
+    {
+      "filename": "20261211-sgd-fase-2-correcciones-revision-independiente.md",
+      "title": "\"Correcciones de seguridad en la firma electrónica\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma",
+        "seguridad"
+      ],
+      "date": "2026-12-11",
+      "content": "# Correcciones de seguridad en la firma electrónica\n\n## Resumen\nSe cerró un acceso indebido al detalle de flujos de firma ajenos y se escapó la salida de los certificados para evitar inyección de scripts.\n\n## Descripción\n\n### Contexto\nUna revisión independiente encontró que con el identificador de un flujo de otro usuario se veían los firmantes, y que los datos de los certificados se mostraban sin escapar.\n\n### Porqué\nProteger la información de terceros y evitar scripts maliciosos en nombres de certificados.\n\n### Descripción\nEl detalle de un flujo o certificado ajeno responde ahora «no encontrado»; las vistas escapan todo texto y los botones ya no incrustan el nombre en el código. Se añadieron pruebas y se comprobaron con mutaciones.\n\n## Contenido del cambio\nLos usuarios solo ven sus propios flujos y certificados, y los nombres con caracteres especiales se muestran de forma inofensiva.\n"
+    },
+    {
+      "filename": "20261211-sgd-endurecimiento-firma-externa-task-096.md",
+      "title": "\"Plan de endurecimiento de la firma externa del sistema documental\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma",
+        "seguridad",
+        "planificacion"
+      ],
+      "date": "2026-12-11",
+      "content": "# Plan de endurecimiento de la firma externa del sistema documental\n\n## Resumen\nQueda planificado cerrar los menores de la revisión de la Fase 2: más protección del enlace de firma externa, avisos al creador y limpieza de las claves de prueba.\n\n## Descripción\nSe planifica limitar el reenvío de enlaces de firma y las visitas y rechazos por enlace, invalidar el enlace tras 5 firmas fallidas y avisar al creador del flujo (bandeja, recorrido y correo). El cron marcará como expirado al firmante cuyo enlace caduca y avisará al creador, que podrá generar un enlace nuevo. El aviso de firma externa validará que la URL sea http(s), el envío en físico avisará por correo a los destinatarios y las claves de prueba de la PoC quedarán fuera del repositorio y del despliegue.\n\n## Impacto\nSolo documentación del proyecto: sin cambios de código ni de base de datos hasta que se implemente.\n"
+    },
+    {
+      "filename": "20261211-sgd-ajustes-fase-2-task-095.md",
+      "title": "\"Plan de ajustes de la Fase 2 del sistema documental\"",
+      "excerpt": "",
+      "tags": [
+        "sistema-gestion-documental",
+        "firma",
+        "planificacion"
+      ],
+      "date": "2026-12-11",
+      "content": "# Plan de ajustes de la Fase 2 del sistema documental\n\n## Resumen\nQueda planificado cerrar los pendientes de la firma electrónica detectados al terminar la Fase 2.\n\n## Descripción\nSe planifica poder firmar los anexos PDF desde la lista de adjuntos y ver el anexo firmado, y devolver a elaboración un documento rechazado (solo su creador o responsable; el flujo anterior queda en el historial y el nuevo parte de cero). También se retiran dos métodos sin uso, se corrige la ruta pública de la firma externa (`/firmar/@token`) y se documenta que la validación de identificación del firmante queda desactivada por defecto con la duda sobre el campo del RUT del certificado aún abierta. Aún no hay cambios en el sistema. Detalle en `docs/history/2026-12-11_sgd-ajustes-fase-2-task-095--architect.md`.\n"
+    },
+    {
+      "filename": "20261211-ahorro-tokens-flujo-sdd.md",
+      "title": "\"Menos tokens por task SDD\"",
+      "excerpt": "",
+      "tags": [
+        "docs",
+        "sdd"
+      ],
+      "date": "2026-12-11",
+      "content": "# Menos tokens por task SDD\n\n## Descripción\n\n### Contexto\nCada task SDD gastaba hasta ~300k tokens: tester, reviewer, documentation y triage se lanzaban por hoja y cada subagente releía el mismo bloque común.\n\n### Porqué\nReducir el coste sin perder control de calidad.\n\n### Detalle\nPor hoja ahora solo se hace `php -l`, `test -f` y la Evidencia de la task. Tester, reviewer y el registro doble pasan a la agrupadora de nivel 1, y todas las suites siguen ejecutándose una vez en la Revisión general. La regla de cadencia vive solo en `docs/architecture/sdd/verification.md`. Los subagentes ya no recargan AGENTS.md, caveman ni boost-prompt, el mapa se redujo a la mitad moviendo la tabla de ADR, y `Contexto mínimo` cita rangos de líneas. Registro técnico: `docs/history/2026-12-11_ahorro-tokens-flujo-sdd--documentation.md`.\n"
+    },
+    {
+      "filename": "20261210-sgd-task-094-dictamen-037-y-hojas-ajustes-fase1.md",
+      "title": "\"Dictamen de la Fase 1 documental y nuevas tareas para Ventanilla y Bandejas compartidas\"",
+      "excerpt": "",
+      "tags": [
+        "documental",
+        "sistema-gestion-documental",
+        "planificacion"
+      ],
+      "date": "2026-12-10",
+      "content": "# Dictamen de la Fase 1 documental y nuevas tareas para Ventanilla y Bandejas compartidas\n\n## Resumen\nSe valida que la Fase 1 tiene 9 ayudantes documentales (no 10), se aclara que «Abrir» sin auditoría es una decisión del usuario más que un requisito de la especificación, y se abren 25 tareas para tres mejoras.\n\n## Descripción\n\n### Contexto\nAl cerrar la Fase 1 se relajaron dos criterios. Además faltaban tres cosas: una búsqueda de destinatarios propia de Ventanilla, abrir el archivo digitalizado desde Ventanilla, y filtro y detalle en Bandejas compartidas.\n\n### Porqué\nQuien tiene Ventanilla sin Documentos no podía elegir destinatarios, no había forma de ver el digitalizado y las bandejas compartidas no se podían filtrar.\n\n### Detalle\n- Dictamen: 9 ayudantes es correcto; «Abrir» sin auditoría se acepta pero queda escrito como excepción; el paso de tres usuarios se omite y se declara no verificado.\n- Nueva agrupadora `TASK-094` con tres bloques (destinatarios, apertura del digitalizado con cifrado y auditoría, filtro y detalle) más README e integración. No se programó nada.\n"
+    },
+    {
+      "filename": "20261210-sgd-task-094-ajustes-fase1-ventanilla-bandejas.md",
+      "title": "\"Ventanilla abre su archivo digitalizado y las Bandejas compartidas se pueden filtrar y ver\"",
+      "excerpt": "",
+      "tags": [
+        "documental",
+        "sistema-gestion-documental",
+        "ventanilla",
+        "bandejas-compartidas"
+      ],
+      "date": "2026-12-10",
+      "content": "# Ventanilla abre su archivo digitalizado y las Bandejas compartidas se pueden filtrar y ver\n\n## Resumen\nQuien tiene solo el permiso de Ventanilla ya puede elegir destinatarios, el creador de un documento de ventanilla puede abrir o descargar su archivo digitalizado y las bandejas compartidas tienen filtro y detalle.\n\n## Descripción\n\n### Contexto\nAl cerrar la primera fase del sistema documental quedaron tres carencias en las pantallas de Ventanilla y de Bandejas compartidas.\n\n### Porqué\nSin permiso de Documentos no se podían buscar destinatarios, el archivo digitalizado solo se veía como nombre y tamaño, y las bandejas compartidas no se podían filtrar ni ver en detalle.\n\n### Detalle\n- Ventanilla tiene su propia búsqueda de destinatarios (solo en el alta) y dos enlaces, Ver y Descargar, en el detalle del documento. Solo el creador accede; cualquier otro usuario, documento ajeno o inexistente recibe «no encontrado». Cada lectura queda en la auditoría.\n- Bandejas compartidas permite filtrar por usuario, Recibidos, En elaboración y estado, y ver el detalle de cada fila; las filas de otros usuarios nunca aparecen.\n- Las tres rutas nuevas solo llegan al instalar el módulo: un entorno ya instalado debe reinstalarlo para tenerlas.\n- Probado por línea de comandos (402, 358 y 117 casos en las tres suites tocadas, sin fallos); no se probó en el navegador.\n"
+    },
+    {
+      "filename": "20261210-sgd-task-037-documentar-cerrar-fase1.md",
+      "title": "\"Documentado el módulo documental de la Fase 1 y detectados dos defectos al verificarlo\"",
+      "excerpt": "",
+      "tags": [
+        "documental",
+        "documentacion",
+        "sistema-gestion-documental"
+      ],
+      "date": "2026-12-10",
+      "content": "# Documentado el módulo documental de la Fase 1 y detectados dos defectos al verificarlo\n\n## Resumen\nEl módulo `documental` ya tiene README, fila en el inventario de módulos y entrada en el mapa de arquitectura. Al recorrerlo de punta a punta por CLI aparecieron dos defectos que las pruebas no veían, por lo que el cierre de la Fase 1 queda pendiente.\n\n## Descripción\n\n### Contexto\nLa Fase 1 del sistema de gestión documental (organización, base documental, cifrado, trazabilidad y bandejas) estaba implementada y probada módulo a módulo, pero sin documentación de conjunto ni verificación de extremo a extremo.\n\n### Porqué\nCerrar la fase exige que la documentación coincida con el código y que el flujo completo funcione.\n\n### Descripción\n- `admin/app/modules/documental/README.md`: estructura, 12 tablas, 8 permisos y 75 rutas de la categoría 7, bandejas, numeración, cifrado en reposo, auditoría y recorrido, zona horaria, helpers y limitaciones.\n- `docs/architecture/core/modules-inventory.md` y `docs/architecture/README.md`: alta del módulo y de sus tablas y helpers.\n- Recorrido por CLI con dos usuarios: redactar, adjuntar con cifrado, enviar con numeración, abrir, informar, reasignar, archivar, desarchivar, descargar el adjunto, ver recorrido y auditoría, y buscar documentos. Todo funcionó salvo la lista de bandejas, que siempre responde error 400 porque pide más filas de las que el helper acepta (2500 frente a 200). Además, la ficha de configuración omite una opción obligatoria de un selector y falla con el nivel de errores real del sistema.\n\n## Contenido del cambio\nEl módulo queda documentado y sus 22 suites pasan (6 280 casos), pero el recorrido real mostró que las suites no cubrían la combinación de configuración real y vistas. Los dos defectos se corrigen en una tarea aparte y después se repite la verificación de cierre.\n"
+    },
+    {
+      "filename": "20261210-sgd-task-037-cierre-fase1-correcciones.md",
+      "title": "\"Corregidas las bandejas y la ficha de configuración documental, y cerrada la Fase 1\"",
+      "excerpt": "",
+      "tags": [
+        "documental",
+        "bandejas",
+        "sistema-gestion-documental"
+      ],
+      "date": "2026-12-10",
+      "content": "# Corregidas las bandejas y la ficha de configuración documental, y cerrada la Fase 1\n\n## Resumen\nLa lista de bandejas del sistema documental ya carga, y la ficha de configuración deja de fallar con el nivel de errores real del sistema. Con esto se cierra la Fase 1.\n\n## Descripción\n\n### Contexto\nAl recorrer el módulo de punta a punta se vio que las bandejas devolvían siempre un error de filtro y que la ficha de configuración fallaba al mostrar la zona horaria.\n\n### Porqué\nLas bandejas pedían 2500 filas por bloque y la consulta solo admite 200. El selector de zona horaria omitía una opción obligatoria.\n\n### Descripción\n- Las bandejas piden como máximo 200 filas por bloque y siguen cargando el resto con la carga incremental.\n- El selector de zona horaria recibe su opción `BASE`.\n- Las suites de Bandejas y de Configuración ahora cubren ambos casos (la de Configuración valida con todos los avisos activos).\n- Se repitió el recorrido completo y las 22 suites del módulo: 6 283 casos, 0 fallos.\n- Los criterios de cierre se ajustaron a la especificación (9 helpers y `Abrir` sin auditoría); es una decisión del usuario pendiente de validación del Architect.\n\n## Contenido del cambio\nCambios en `documentalBandejas.php`, `documentalConfiguracion-Resumen.php` y sus dos suites. El paso del recorrido con tres usuarios no se pudo probar porque solo existen dos.\n"
+    },
+    {
+      "filename": "20261210-sgd-task-035-auditoria-documental.md",
+      "title": "\"Gestión Documental: auditoría\"",
+      "excerpt": "Se agrega la pantalla de Auditoría del sistema documental: un informe de solo lectura con los eventos registrados (quién, qué, sobre qué, con qué resultado y desde qué IP).",
+      "tags": [
+        "Gestión Documental",
+        "Auditoría"
+      ],
+      "date": "2026-12-10",
+      "content": "# Gestión Documental: auditoría\n\n## Descripción\n\nSe agrega la pantalla de **Auditoría** del sistema documental: un informe de solo lectura con los eventos registrados (quién, qué, sobre qué, con qué resultado y desde qué IP).\n\n**Consultar.** El filtro permite un rango de fechas (el día final se incluye completo), usuario, acción, entidad y resultado (éxito, rechazo o error). La tabla muestra fecha, actor, acción, entidad, identificador, resultado, IP y detalle, y carga más filas a medida que se avanza. Cada fila abre una ventana con el detalle completo, incluidos el agente de usuario y los valores antes y después del cambio.\n\n**Exportar.** *Exportar a Excel* descarga las filas del último filtro aplicado (con un tope de filas y un límite de frecuencia por usuario) con las mismas columnas de la tabla y una hoja con los filtros usados.\n\n**Limitaciones.** El Excel no incluye los valores antes y después ni el agente de usuario; se ven solo en el detalle. La auditoría es global: cualquier usuario con el permiso ve todos los eventos. No se probó en el navegador.\n\n**Estado.** Probado con 228 casos contra la base de datos.\n"
+    },
+    {
+      "filename": "20261210-sgd-task-034-ventanilla-documental.md",
+      "title": "\"Gestión Documental: ventanilla\"",
+      "excerpt": "Se agrega la pantalla de Ventanilla: un funcionario registra un documento que llegó en papel y adjunta su copia digitalizada.",
+      "tags": [
+        "Gestión Documental",
+        "Ventanilla"
+      ],
+      "date": "2026-12-10",
+      "content": "# Gestión Documental: ventanilla\n\n## Descripción\n\nSe agrega la pantalla de **Ventanilla**: un funcionario registra un documento que llegó en papel y adjunta su copia digitalizada.\n\n**Registrar.** *Registrar Documento* pide el tipo, el área de origen (una a la que pertenece), el remitente externo, el asunto, un resumen opcional, la categoría, los destinatarios (*Para*, al menos uno, y *Con copia*) y el archivo digitalizado (PDF, JPG o PNG).\n\n**Qué pasa al registrar.** El documento queda numerado y enviado, el archivo se guarda cifrado y cada destinatario lo recibe en su bandeja **Recibidos** con origen *Ventanilla*. Todo queda en el recorrido y en la auditoría.\n\n**Consultar.** Cada funcionario ve solo los documentos que él registró, con buscador por asunto, número, remitente, tipo, área y categoría, y una ventana de detalle. Un registro no se edita ni se borra.\n\n**Limitaciones.** El aviso por correo al destinatario aún no se envía. Para elegir destinatarios hace falta también el permiso de Documentos, y desde esta pantalla no se abre el archivo digitalizado. No se probó en el navegador.\n\n**Estado.** Probado con 344 casos contra la base de datos.\n"
+    },
+    {
+      "filename": "20261210-sgd-task-033-bandejas-compartidas-documental.md",
+      "title": "\"Gestión Documental: bandejas compartidas\"",
+      "excerpt": "Se agrega la pantalla de Bandejas compartidas: cada usuario elige con quién comparte sus bandejas Recibidos y En elaboración, sin pedir ayuda técnica.",
+      "tags": [
+        "Gestión Documental",
+        "Bandejas"
+      ],
+      "date": "2026-12-10",
+      "content": "# Gestión Documental: bandejas compartidas\n\n## Descripción\n\nSe agrega la pantalla de **Bandejas compartidas**: cada usuario elige con quién comparte sus bandejas **Recibidos** y **En elaboración**, sin pedir ayuda técnica.\n\n**Crear.** *Crear Nuevo* pide el usuario (solo activos, nunca uno mismo) y, para cada bandeja, si la comparte o no. Hay que compartir al menos una, y no se puede repetir el mismo usuario.\n\n**Editar y borrar.** Se puede cambiar con quién y qué se comparte, dejar la fila inactiva o borrarla para dejar de compartir.\n\n**Qué ve cada uno.** Cada usuario ve y modifica solo lo que él comparte; las filas de otros no aparecen ni se pueden tocar.\n\n**Efecto.** Las bandejas compartidas ya se muestran en *Bandejas* a quien las recibe (sin los documentos confidenciales).\n\n**Limitaciones.** No hay buscador ni ventana de detalle. No se probó en el navegador.\n\n**Estado.** Probado con 284 casos contra la base de datos.\n"
+    },
+    {
+      "filename": "20261210-sgd-task-032-bandejas-documental.md",
+      "title": "\"Gestión Documental: bandejas\"",
+      "excerpt": "Se agrega la pantalla de Bandejas: las seis bandejas del usuario (Recibidos, Enviados, Reasignados, Archivados, En elaboración e Informados) como pestañas, cada una con el total de documentos y cuánto…",
+      "tags": [
+        "Gestión Documental",
+        "Documentos"
+      ],
+      "date": "2026-12-10",
+      "content": "# Gestión Documental: bandejas\n\n## Descripción\n\nSe agrega la pantalla de **Bandejas**: las seis bandejas del usuario (Recibidos, Enviados, Reasignados, Archivados, En elaboración e Informados) como pestañas, cada una con el total de documentos y cuántos no se han leído. Al entrar se muestra Recibidos.\n\n**Buscar.** El botón *Buscar* permite filtrar la bandeja abierta por asunto o número, fechas de recepción, categoría y remitente. *Quitar filtro* vuelve a mostrar la bandeja completa.\n\n**Qué muestra cada documento.** Número, asunto, quién lo envía y cómo llegó, cuándo se recibió, el vencimiento con el semáforo (verde, amarillo, rojo o vencido), la categoría y el estado. Los no leídos aparecen en negrita con la marca «Nuevo»; los de una bandeja compartida, con la marca «Compartida».\n\n**Abrir.** *Ver* muestra el detalle en una ventana; *Abrir* marca el documento como leído y va a su ficha.\n\n**Quién ve qué.** Cada usuario ve su propia bandeja y las bandejas de Recibidos y En elaboración que otros le compartieron; de las compartidas no se ven los documentos confidenciales.\n\n**Carga por bloques.** La tabla carga los documentos por bloques y ofrece «Cargar más» y «Cargar todo».\n\n**Limitaciones.** No se probó en el navegador. Los contadores se actualizan al abrir la pantalla y al buscar.\n\n**Estado.** Probado con 159 casos contra la base de datos.\n"
+    },
+    {
+      "filename": "20261210-sgd-task-031-recorrido-documental.md",
+      "title": "\"Gestión Documental: recorrido del documento\"",
+      "excerpt": "Se agrega la pestaña Recorrido de la ficha del documento: la lista de todo lo que le ha pasado (creación, ediciones, firma, envío, apertura, reasignación, archivo, respuesta), de la más antigua a la m…",
+      "tags": [
+        "Gestión Documental",
+        "Documentos"
+      ],
+      "date": "2026-12-10",
+      "content": "# Gestión Documental: recorrido del documento\n\n## Descripción\n\nSe agrega la pestaña **Recorrido** de la ficha del documento: la lista de todo lo que le ha pasado (creación, ediciones, firma, envío, apertura, reasignación, archivo, respuesta), de la más antigua a la más reciente. Cada evento muestra la fecha, la acción, quién la hizo con el cargo que tenía en ese momento, el destinatario si lo hubo y el comentario.\n\n**Imprimir.** El botón *Imprimir recorrido* abre una pantalla lista para imprimir, con el número y el asunto del documento.\n\n**Quién lo ve.** Quien puede ver el documento, en cualquier estado. Quien no tiene acceso, o si el documento era un borrador eliminado, recibe «Registro inexistente».\n\n**Lo que no cambia.** El recorrido es de solo lectura: solo se agrega con las acciones del documento. Ver o imprimir no queda en la auditoría. Se muestran hasta el máximo de elementos configurado.\n\n**Limitaciones.** No se probó en el navegador. La descarga en PDF del recorrido llega en otra tarea.\n\n**Estado.** Probado con 106 casos contra la base de datos.\n"
+    },
+    {
+      "filename": "20261210-sgd-task-030-versiones-documental.md",
+      "title": "\"Gestión Documental: historial de versiones y reversión\"",
+      "excerpt": "Se agrega la pestaña Versiones del documento: lista cada versión (número, tipo, comentario, usuario y fecha), marca la vigente y permite ver el contenido de cada una.",
+      "tags": [
+        "Gestión Documental",
+        "Documentos"
+      ],
+      "date": "2026-12-10",
+      "content": "# Gestión Documental: historial de versiones y reversión\n\n## Descripción\n\nSe agrega la pestaña **Versiones** del documento: lista cada versión (número, tipo, comentario, usuario y fecha), marca la vigente y permite ver el contenido de cada una.\n\n**Revertir.** Quien edita el documento (el responsable, en elaboración) puede volver a una versión anterior con un comentario opcional. No se borra nada: se crea una versión nueva con el texto de la elegida, por lo que el historial queda completo. Solo se restaura el texto; el asunto sigue siendo el actual.\n\n**Qué no se puede revertir.** La versión vigente, las versiones de PDF o de firma y las que ya no tienen su archivo activo.\n\n**Seguridad.** Quien no puede ver el documento recibe «Registro inexistente». El texto se vuelve a depurar al mostrarlo y al revertir, y se muestra en un marco aislado. Si el archivo fue alterado no se muestra ni se revierte. Cada reversión queda en el recorrido y en la auditoría.\n\n**Limitaciones.** No se probó en el navegador ni con concurrencia.\n\n**Estado.** Probado con 152 casos contra la base de datos.\n"
+    },
+    {
+      "filename": "20261210-sgd-task-029-archivos-documental.md",
+      "title": "\"Gestión Documental: ver y descargar archivos\"",
+      "excerpt": "Se agrega la lectura de los archivos de un documento (adjuntos, PDF y anexos): Ver lo muestra en el navegador y Descargar lo baja. Con esto funcionan los botones de la pestaña Adjuntos.",
+      "tags": [
+        "Gestión Documental",
+        "Documentos"
+      ],
+      "date": "2026-12-10",
+      "content": "# Gestión Documental: ver y descargar archivos\n\n## Descripción\n\nSe agrega la lectura de los archivos de un documento (adjuntos, PDF y anexos): **Ver** lo muestra en el navegador y **Descargar** lo baja. Con esto funcionan los botones de la pestaña Adjuntos.\n\n**Quién puede leer.** Solo quien puede ver el documento. Si el archivo no existe, fue eliminado o el usuario no tiene acceso, la respuesta es siempre la misma («Registro inexistente»), para no revelar que el archivo existe.\n\n**Qué se muestra.** Ver abre en el navegador los PDF, las imágenes y el texto plano; cualquier otro tipo se descarga. El texto del documento (el cuerpo) no se entrega por esta vía. Los adjuntos eliminados tampoco.\n\n**Seguridad.** Los archivos están cifrados en disco y se descifran solo al entregarlos. Antes de enviar se comprueba que el contenido no haya sido alterado; si lo fue, no se entrega nada y se muestra un error genérico. El nombre del archivo lo fija el servidor y el navegador no guarda copia en caché.\n\n**Cambio de comportamiento a tener en cuenta.** Cada lectura queda en la auditoría (usuario, archivo y si fue ver o descargar). Si la auditoría no puede escribirse, el archivo no se entrega.\n\n**Limitaciones.** No se probó en el navegador ni con la entrega HTTP real; no se probaron archivos de varios MB.\n\n**Estado.** Probado con 117 casos contra la base de datos.\n"
+    },
+    {
+      "filename": "20261210-sgd-task-028-adjuntos-documental.md",
+      "title": "\"Gestión Documental: adjuntos del documento\"",
+      "excerpt": "Se agrega la pestaña Adjuntos de la ficha del documento: permite agregar, ver la lista, reemplazar y eliminar los archivos adjuntos de un documento.",
+      "tags": [
+        "Gestión Documental",
+        "Documentos"
+      ],
+      "date": "2026-12-10",
+      "content": "# Gestión Documental: adjuntos del documento\n\n## Descripción\n\nSe agrega la pestaña **Adjuntos** de la ficha del documento: permite agregar, ver la lista, reemplazar y eliminar los archivos adjuntos de un documento.\n\n**Agregar.** Se elige un archivo y se guarda cifrado. Se revisa el tamaño del archivo, el total del documento, la extensión permitida y que el contenido corresponda a su extensión; el formulario muestra los límites vigentes. En elaboración agrega quien puede editar el documento; con el documento en firma o firmado, solo su responsable. Si el documento ya está firmado, el adjunto queda marcado como **posterior a la firma**.\n\n**Lista.** Muestra el nombre, el tamaño, quién lo cargó, la fecha y si es anterior o posterior a la firma. Los adjuntos eliminados no se muestran.\n\n**Reemplazar y eliminar.** Solo con el documento en elaboración y por quien puede editarlo. Un adjunto posterior a la firma no se puede eliminar ni reemplazar. Al reemplazar, si el archivo nuevo no es válido el adjunto actual queda como estaba. La eliminación es lógica: el archivo cifrado se conserva.\n\n**Cambio de comportamiento a tener en cuenta.** Cada alta y baja queda en el recorrido y en la auditoría. Un nombre de archivo con ruta se guarda solo con su nombre base. Los botones Ver y Descargar de la lista funcionarán cuando se haga la lectura de archivos cifrados.\n\n**Limitaciones.** No se probó en el navegador ni con una subida real por la interfaz.\n\n**Estado.** Probado con 198 casos contra la base de datos.\n"
+    },
+    {
+      "filename": "20261210-sgd-task-027-acciones-documental.md",
+      "title": "\"Gestión Documental: acciones sobre el documento\"",
+      "excerpt": "Se agregan las acciones que permiten mover un documento una vez redactado: enviar, reasignar, informar, archivar, desarchivar, abrir, devolver, responder y reasignar en masa.",
+      "tags": [
+        "Gestión Documental",
+        "Documentos"
+      ],
+      "date": "2026-12-10",
+      "content": "# Gestión Documental: acciones sobre el documento\n\n## Descripción\n\nSe agregan las **acciones** que permiten mover un documento una vez redactado: enviar, reasignar, informar, archivar, desarchivar, abrir, devolver, responder y reasignar en masa.\n\n**Enviar.** Revisa que el documento tenga asunto, texto, al menos un destinatario en Para, destinatarios permitidos por la política del área y adjuntos dentro de los límites. Luego le asigna su número (según el formato del tipo), lo pasa a Enviado, lo deja en Enviados de cada remitente y en Recibidos de cada destinatario y de las copias, y anota el envío en el recorrido. Si el tipo exige firma y el documento aún no está firmado, el envío se rechaza.\n\n**Reasignar y devolver.** Quien tiene un documento en elaboración puede reasignarlo a otro usuario con un comentario; el destino pasa a ser el responsable y la copia del origen queda en Sumillados. Un documento recibido también se reasigna: el destino lo recibe y el origen lo conserva en Sumillados. El destinatario de una reasignación en elaboración puede devolverlo a quien se lo reasignó.\n\n**Informar.** Pone el documento en Informados de otros usuarios, sin responsabilidad (no firman ni responden). Quien ya lo recibe se omite.\n\n**Archivar y desarchivar.** Mueven el documento entre Recibidos y Archivados solo para el usuario que lo hace.\n\n**Abrir.** Marca el documento como leído la primera vez que el usuario lo abre y deja un único registro de apertura en el recorrido.\n\n**Responder.** Crea un borrador de respuesta con asunto «RE: …», con los remitentes del original como destinatarios y un texto inicial que cita el original; el documento original pasa a Respondido.\n\n**Reasignación masiva.** Para cuando un funcionario deja de estar activo: pasa a otro usuario sus pendientes de Recibidos y En elaboración, hasta 200 por vez, e indica cuántos quedan.\n\n**Cambio de comportamiento a tener en cuenta.** Cada acción queda en el recorrido del documento y en la auditoría. Los errores de la base de datos no se muestran al usuario.\n\n**Limitaciones.** Todavía no se envían avisos por correo ni se actualiza el índice de búsqueda al enviar o informar; se conectarán en tareas posteriores. No se probó en el navegador.\n\n**Estado.** Probado con 303 casos contra la base de datos.\n"
+    },
+    {
+      "filename": "20261210-sgd-revision-independiente-task-033-035-037.md",
+      "title": "\"Revisión independiente de ventanilla, bandejas compartidas, auditoría y cierre de la Fase 1\"",
+      "excerpt": "",
+      "tags": [
+        "documental",
+        "revision",
+        "sistema-gestion-documental"
+      ],
+      "date": "2026-12-10",
+      "content": "# Revisión independiente de ventanilla, bandejas compartidas, auditoría y cierre de la Fase 1\n\n## Resumen\nRevisión independiente de tres controladores del módulo documental y de los cambios de cierre. Sin bloqueantes; suites en verde y sondeos de seguridad correctos.\n\n## Descripción\n\n### Contexto\nLas verificaciones de cierre las había hecho el propio developer.\n\n### Porqué\nContrastar con el código la propiedad de las filas, el cifrado, la exportación y las rutas.\n\n### Descripción\nLectura del código, checklists, 5 suites por CLI (1 320 casos, 0 fallos) y sondeos por subproceso con la BD restaurada al final.\n\n## Contenido del cambio\nSolo documentación de la revisión; el código no se tocó.\n\n## Notas\nSin breaking changes ni acción requerida.\n"
+    },
+    {
+      "filename": "20261210-sgd-revision-028-030-correcciones.md",
+      "title": "\"Gestión Documental: correcciones de adjuntos y versiones\"",
+      "excerpt": "Tras una revisión independiente se corrigen varios detalles de adjuntos y versiones.",
+      "tags": [
+        "Gestión Documental",
+        "Documentos"
+      ],
+      "date": "2026-12-10",
+      "content": "# Gestión Documental: correcciones de adjuntos y versiones\n\n## Descripción\n\nTras una revisión independiente se corrigen varios detalles de adjuntos y versiones.\n\n**Doble clic.** Revertir una versión, eliminar un adjunto y reemplazarlo ya no se pueden enviar dos veces por un doble clic: mientras una operación está en curso, el reenvío se ignora. Antes un doble clic en Revertir creaba dos versiones.\n\n**Archivos cifrados.** Si falla algo justo después de cargar un adjunto y la operación se deshace, el archivo cifrado que se había guardado se borra también.\n\n**Versión con cuerpo dañado.** Al abrir una versión cuyo archivo está alterado o ausente, el aviso ahora dice «No se pudo recuperar el cuerpo de esta versión» en lugar de decir que no tiene cuerpo.\n\n**Lista de versiones.** Solo muestra versiones cuyo archivo pertenece al mismo documento.\n\n**Seguridad de acceso.** Las carpetas del módulo quedan bloqueadas para acceso directo desde la web.\n\n**Sin cambios.** Los PDF se siguen mostrando en el navegador con las mismas cabeceras de seguridad: se comprobó que el visor funciona.\n\n**Limitaciones.** No se probó en el navegador el doble clic ni otros navegadores además de Chromium.\n\n**Estado.** Probado con 507 casos entre las tres suites afectadas.\n"
+    },
+    {
+      "filename": "20261210-sgd-correcciones-revision-independiente-033-035-037.md",
+      "title": "\"Correcciones menores del módulo documental tras la revisión independiente\"",
+      "excerpt": "Memoria técnica: docs/history/2026-12-10sgd-correcciones-revision-independiente-033-035-037--developer.md.",
+      "tags": [
+        "documental",
+        "fix"
+      ],
+      "date": "2026-12-10",
+      "content": "# Correcciones menores del módulo documental tras la revisión independiente\n\n## Resumen\nSe editan bandejas compartidas con un usuario ya inactivo, el detalle de auditoría conserva el texto original del JSON, el tope de filas por bloque deja de estar duplicado y el README cita `digitalizados/`.\n\n## Descripción\n\n### Contexto\nLa revisión independiente de las tareas 033, 035 y 037 dejó cuatro puntos menores que se aprobaron corregir tal cual.\n\n### Porqué\nEl propietario no podía inactivar una bandeja compartida si el usuario compartido ya estaba inactivo; el detalle de auditoría mostraba `&lt;` literal como `<`; el límite de 200 filas estaba escrito en dos sitios; y el README omitía una carpeta de almacenamiento.\n\n### Detalle\n- Bandejas compartidas: el usuario compartido debe estar activo al crear la fila o al cambiarlo por otro; editar el resto de campos ya no lo exige.\n- Auditoría: el JSON Antes/Después se muestra con las entidades literales intactas y el HTML sigue neutralizado.\n- Bandejas: el helper expone `FunctionsDocumentalBandejas::limiteMaximo()` y el controlador lo usa; el comportamiento no cambia.\n- README del módulo: añadida la carpeta `digitalizados/` (Ventanilla).\n- Pruebas ajustadas y ampliadas; las cuatro suites afectadas pasan sin fallos.\n\nMemoria técnica: `docs/history/2026-12-10_sgd-correcciones-revision-independiente-033-035-037--developer.md`.\n"
+    },
+    {
+      "filename": "20261210-patron-escape-salida-vistas.md",
+      "title": "\"Patrón único de escape de salida en las vistas y método para clasificarlas\"",
+      "excerpt": "",
+      "tags": [
+        "frontend",
+        "docs",
+        "seguridad"
+      ],
+      "date": "2026-12-10",
+      "content": "# Patrón único de escape de salida en las vistas y método para clasificarlas\n\n## Resumen\nQueda documentado cuándo y cómo escapar un dato en una vista para no escapar dos veces ni abrir un XSS.\n\n## Descripción\n\n### Contexto\nFat-Free ya escapa todo lo que llega a la vista y muchas vistas lo volvían a escapar, con textos como `&lt;b&gt;` visibles. Se iba a corregir un barrido de cientos de vistas sin un criterio común.\n\n### Porqué\nHabía dudas sobre si `double_encode=false` perdía datos y qué hacer en atributos, `onclick`, JSON y HTML con formato.\n\n### Descripción\nCon pruebas de renderizado real se comprobó que `htmlspecialchars(..., ENT_QUOTES, 'UTF-8', false)` no pierde fidelidad ni abre XSS con datos que vienen de Fat-Free, y que sí pierde con datos ya decodificados en la vista. La nueva página `docs/architecture/ui/output-escaping.md` trae la tabla de decisión por caso (texto, atributo, `onclick`, JSON, HTML saneado, campos de formulario) y los contraejemplos probados. También se midió cuántas vistas necesitan el arreglo y se detectó que los campos de `Fnc_FormInputs` duplican el escape en los formularios de edición.\n\n## Contenido del cambio\nDocumentación: nueva página de escape de salida, enlace desde la skill de frontend, mapa de arquitectura y nota en la guía de datos sensibles. No hay cambios de código.\n\n## Notas\nFalta el ADR que lo convierta en norma (lo redacta el Architect) y decidir cómo corregir `Fnc_FormInputs`. Ver el registro técnico `2026-12-10_patron-escape-salida-vistas--debugger.md`.\n"
+    },
+    {
+      "filename": "20261210-nota-estado-adr-0042-forms-central.md",
+      "title": "\"ADR-0042: nota de estado sobre la corrección central de los formularios\"",
+      "excerpt": "",
+      "tags": [
+        "docs",
+        "frontend"
+      ],
+      "date": "2026-12-10",
+      "content": "# ADR-0042: nota de estado sobre la corrección central de los formularios\n\n## Descripción\n\n### Contexto\nEl ADR-0042 seguía diciendo que la corrección de los campos de formulario estaba «en implementación», cuando las plantillas ya se habían corregido.\n\n### Porqué\nLos ADR aceptados no se reescriben, así que el cambio de estado se anota al final, como las enmiendas.\n\n### Detalle\nSe añadió al ADR una nota de estado fechada el 2026-12-10: las 50 plantillas de `Forms/` escapan `Value` y `Placeholder` sin doble codificación y las 5 vistas de correos pasan el valor tal cual. La ampliación a la clase `UIFormInputs` consta como en curso. La decisión y su estado no cambian. Registro técnico: `docs/history/2026-12-10_nota-estado-adr-0042-forms-central--architect.md`.\n"
+    },
+    {
+      "filename": "20261210-fix-xss-evento-reservas-espacios.md",
+      "title": "Corregido el XSS almacenado en el historial de eventos de reservas",
+      "excerpt": "El historial de cambios de una reserva de espacios mostraba sin neutralizar el nombre de los recursos y el centro de costo, de modo que un usuario con permisos bajos podía guardar contenido activo que…",
+      "tags": [
+        "Seguridad",
+        "Reservas"
+      ],
+      "date": "2026-12-10",
+      "content": "# Corregido el XSS almacenado en el historial de eventos de reservas\n\n## Descripción\n\nEl historial de cambios de una reserva de espacios mostraba sin neutralizar el nombre de los recursos y el centro de costo, de modo que un usuario con permisos bajos podía guardar contenido activo que se ejecutaba al abrir la reserva. Ahora las dos vistas del historial escapan cada texto y solo conservan el salto de línea propio del sistema, lo que protege también los registros ya guardados; además el controlador escapa esos valores al construir el evento. Se actualizó la suite de pruebas del módulo con casos que reproducen los payloads del hallazgo. Quedan pendientes limpiar los registros históricos, añadir una política CSP y auditar otras vistas; el detalle técnico está en `docs/history/2026-12-10_fix-xss-evento-reservas-espacios--developer.md`.\n"
+    },
+    {
+      "filename": "20261210-fix-formselectdepend-installer-summary-casillas.md",
+      "title": "\"Listas dependientes, resumen del instalador y remitentes de casillas: tres correcciones de escape\"",
+      "excerpt": "",
+      "tags": [
+        "formularios",
+        "seguridad",
+        "fix"
+      ],
+      "date": "2026-12-10",
+      "content": "# Listas dependientes, resumen del instalador y remitentes de casillas: tres correcciones de escape\n\n## Resumen\nLas listas desplegables dependientes ya no pueden romper la página con textos raros, el resumen del instalador protege los datos que muestra y el campo \"Remitentes permitidos\" de las casillas de correo vuelve a mostrar su contenido.\n\n## Descripción\n\n### Contexto\nQuedaban tres defectos de la revisión anterior: los datos de las listas dependientes se escribían dentro de un script con muy poca protección, el resumen del instalador mostraba sin proteger los datos escritos por quien instala y el formulario de edición de casillas mostraba vacío el campo de remitentes permitidos (y el detalle decía \"Todos\" aunque hubiera remitentes).\n\n### Porqué\nUn texto con `</script>`, una barra invertida, un salto de línea o una comilla podía romper el script o ejecutar código; y un dato leído de forma incorrecta dejaba el campo de remitentes en blanco, con el riesgo de guardarlo así.\n\n### Descripción\nLas listas dependientes entregan sus datos como JSON seguro y muestran el texto original (antes mostraban `&lt;` o fallaban). El valor preseleccionado también se entrega de forma segura. El resumen del instalador escapa cada dato según donde se imprime. El formulario y el detalle de casillas decodifican el filtro de remitentes antes de leerlo y escapan lo que imprimen.\n\n## Contenido del cambio\n`UIFormInputs` y la plantilla `formSelectInputScript_1`, `installer-summary` y las dos vistas de casillas de `asistenteCorreos`; documentación de escape y de formularios.\n\n## Notas\nSin breaking changes. Con datos normales el select dependiente se comporta igual; con símbolos ahora muestra el texto correcto. Pendiente de revisión visual en navegador.\n"
+    },
+    {
+      "filename": "20261210-fix-doble-escape-vistas-ventanilla-informe-reservas.md",
+      "title": "\"Se corrige el texto con &lt; y &amp; mostrado literalmente en Ventanilla e Informe de reservas de servicios\"",
+      "excerpt": "",
+      "tags": [
+        "documental",
+        "reservas_servicios",
+        "fix"
+      ],
+      "date": "2026-12-10",
+      "content": "# Se corrige el texto con caracteres especiales en Ventanilla e Informe de reservas de servicios\n\n## Resumen\nLos datos con `<`, `\"` o `&` ya se muestran tal cual en Ventanilla y en el informe de reservas de servicios.\n\n## Descripción\n\n### Contexto\nUn asunto, cliente o comentario como `<b>\"a\"&c</b>` aparecía con entidades visibles (`&lt;b&gt;`) en lugar del texto original.\n\n### Porqué\nEl framework ya escapa los datos antes de entregarlos a la vista y las vistas los volvían a escapar.\n\n### Descripción\nLas llamadas a `htmlspecialchars` de esas vistas usan ahora `double_encode=false`, el mismo patrón de Auditoría documental y del asistente de correos.\n\n## Contenido del cambio\nVentanilla (listado, filas y detalle) e informe de reservas de servicios (listado, filas, detalle e impresión).\n\n## Notas\nSin breaking changes ni acción requerida. Otras pantallas pueden tener el mismo defecto (ver el seguimiento del registro técnico).\n"
+    },
+    {
+      "filename": "20261210-escape-clase-uiforminputs-y-checkdata.md",
+      "title": "\"Campos ocultos, ayudas y listas de los formularios ya no duplican ni dejan pasar símbolos\"",
+      "excerpt": "",
+      "tags": [
+        "formularios",
+        "seguridad",
+        "fix"
+      ],
+      "date": "2026-12-10",
+      "content": "# Campos ocultos, ayudas y listas de los formularios ya no duplican ni dejan pasar símbolos\n\n## Resumen\nLos campos ocultos, los textos de ayuda, los globos de información y las opciones de las listas desplegables muestran y reenvían los textos con `<`, comillas o `&` tal como se escribieron, y los avisos de configuración de los campos ya no pueden ejecutar código.\n\n## Descripción\n\n### Contexto\nTras arreglar las plantillas de los campos, quedaban cuatro restos en la clase que los genera: los campos ocultos, la ayuda y el globo de información volvían a escapar los datos (se veía `&lt;`), las opciones de las listas no se escapaban cuando el texto no venía del sistema, y los avisos de configuración imprimían el nombre del campo y el valor sin proteger. Además, una pantalla de pruebas de funciones daba \"Hay diferencias\" al comparar textos iguales con `<` o comillas.\n\n### Porqué\nEscapar una sola vez, según el origen del dato, evita ver código en pantalla y cierra una vía de inyección que hoy no se puede alcanzar con las pantallas actuales, pero sí con una pantalla futura que pasara un dato sin proteger.\n\n### Descripción\nLa clase de campos escapa una sola vez los textos de los campos ocultos, la ayuda, el globo de información y las opciones de las listas. Los avisos de configuración escapan el nombre del campo, el valor fallido y las etiquetas. Cinco pantallas de correo dejan de decodificar los valores, el instalador escapa sus datos de sesión antes de reenviarlos y la pantalla de pruebas de funciones compara ambos lados con el mismo criterio.\n\n## Contenido del cambio\n`UIFormInputs`, `FunctionsDataValidations`, cinco vistas de correo, dos del instalador y `testeos-funciones`.\n\n## Notas\nSin breaking changes. Las etiquetas de las opciones ya no interpretan HTML (no había ninguna que lo usara). Pendiente de revisión visual en navegador.\n"
+    },
+    {
+      "filename": "20261210-doble-escape-central-plantillas-forms.md",
+      "title": "\"Los formularios ya no muestran caracteres raros al editar textos con símbolos\"",
+      "excerpt": "",
+      "tags": [
+        "formularios",
+        "fix"
+      ],
+      "date": "2026-12-10",
+      "content": "# Los formularios ya no muestran caracteres raros al editar textos con símbolos\n\n## Resumen\nAl abrir un formulario de edición, los textos con `<`, comillas o `&` se mostraban como `&lt;`, `&quot;` o `&amp;`; ahora se ven tal como se escribieron.\n\n## Descripción\n\n### Contexto\nEl sistema protege los datos escapando los símbolos especiales, y los campos de formulario volvían a escapar el valor, de modo que se acumulaban dos protecciones y el usuario veía el código en vez del texto.\n\n### Porqué\nCorregirlo campo por campo en cientos de pantallas era frágil; se hizo una sola vez, en las plantillas comunes de los campos.\n\n### Descripción\nLas plantillas de campos de formulario escapan el valor y la etiqueta una sola vez. La protección contra código malicioso se mantiene: los símbolos peligrosos siguen escapándose en atributos y cuadros de texto. Cinco pantallas de correo (plantillas y reglas) que compensaban el problema decodificando el texto ahora lo entregan sin tocar.\n\n## Contenido del cambio\nPlantillas de `formInput`, `formTextarea`, editor de texto, listas, selectores, horas y demás campos, más cinco vistas de plantillas y reglas del asistente de correos. Los campos ocultos no cambian.\n\n## Notas\nSin breaking changes ni acción requerida. Pendiente de revisión visual en navegador.\n"
+    },
+    {
+      "filename": "20261210-cierre-nota-estado-adr-0042-y-rutas-documental.md",
+      "title": "\"ADR-0042: cierre del punto 9 y rutas del documental\"",
+      "excerpt": "",
+      "tags": [
+        "docs",
+        "seguridad"
+      ],
+      "date": "2026-12-10",
+      "content": "# ADR-0042: cierre del punto 9 y rutas del documental\n\n## Descripción\n\n### Contexto\nEl ADR-0042 seguía dando la ampliación a `UIFormInputs` como «en curso», y el inventario de módulos contaba 75 rutas para el documental cuando son 78.\n\n### Porqué\nLos ADR aceptados no se reescriben, así que el cierre se anota con una segunda nota de estado al final.\n\n### Detalle\nLa nota declara cerrada la implementación del punto 9 (plantillas, `UIFormInputs` y `checkData`, `formSelectDepend`, instalador y casillas, `Evento` de reservas, barridos de vistas) y lista lo pendiente: verificación en navegador, CSP del admin, datos históricos de `reservas_espacios` y los literales JS y etiquetas fijas sin escape. También se actualizaron la fila del índice de ADR, la página de escape de salida y el inventario. Registro técnico: `docs/history/2026-12-10_cierre-nota-estado-adr-0042-y-rutas-documental--documentation.md`.\n"
+    },
+    {
+      "filename": "20261210-barrido-doble-escape-tanda3-resto-de-modulos.md",
+      "title": "\"Corregido el doble escape de textos en las vistas de documental, organización, campañas, cron y otros módulos\"",
+      "excerpt": "",
+      "tags": [
+        "frontend",
+        "fix",
+        "documental",
+        "organizacion",
+        "campanas",
+        "cron"
+      ],
+      "date": "2026-12-10",
+      "content": "# Corregido el doble escape de textos en las vistas de documental, organización, campañas, cron y otros módulos\n\n## Resumen\nLos textos con `<`, `\"` o `&` en los módulos documental, organización, campañas, cron, plataforma, bodegas, geografía, sistema, principal, entidades y vehículos ya no se muestran con entidades visibles (`&lt;b&gt;`).\n\n## Descripción\n\n### Contexto\nEl framework escapa todo lo que llega a la vista y estas pantallas lo volvían a escapar, así que un asunto, un nombre o un título con esos caracteres salía deformado en listados, fichas y resúmenes.\n\n### Porqué\nTercera y última tanda del barrido decidido en `docs/architecture/ui/output-escaping.md`: escapar una sola vez sin perder la protección contra XSS.\n\n### Descripción\n70 vistas pasan a escapar los datos que vienen del framework sin recodificar entidades ya presentes. Se dejaron sin cambio los datos que la propia vista construye (URLs, números, fechas, constantes) y los casos de origen mixto. En documental, el cuerpo de documentos, versiones y plantillas dentro del recuadro aislado ahora se ve como documento y no como código. Se comprobó con renderizados reales antes y después y con 94 suites de los módulos, que quedaron igual que antes del cambio. Se reprodujo con una vista real que el historial de reservas de espacios no escapa el texto del evento (no corregido, pendiente de decisión).\n\n## Contenido del cambio\nVistas de `documental`, `organizacion`, `campanas`, `cron`, `root_plataforma`, `bodegas`, `geografia`, `sistema`, `main`, `entidades` y `vehiculos`.\n\n## Notas\nSiguen con doble escape los campos que pasan por `Fnc_FormInputs` (decisión pendiente) y dos casos de origen mixto (mensaje de ejecuciones de cron y pantalla de pruebas). El historial de `reservas_espacios` queda como posible XSS almacenado a decidir. Ver el registro técnico `2026-12-10_barrido-doble-escape-tanda3-resto-de-modulos--developer.md`.\n"
+    },
+    {
+      "filename": "20261210-barrido-doble-escape-tanda2-ia-correos-tokens-maquinas.md",
+      "title": "\"Corregido el doble escape de textos en las vistas de asistente IA, informes de correos, tokens y máquinas\"",
+      "excerpt": "",
+      "tags": [
+        "frontend",
+        "fix",
+        "asistenteIA",
+        "asistenteCorreos",
+        "tokens_listado",
+        "maquinas"
+      ],
+      "date": "2026-12-10",
+      "content": "# Corregido el doble escape de textos en las vistas de asistente IA, informes de correos, tokens y máquinas\n\n## Resumen\nLos textos con `<`, `\"` o `&` en los módulos de asistente IA, consulta IA, informes de correos, tokens y máquinas ya no se muestran con entidades visibles (`&lt;b&gt;`).\n\n## Descripción\n\n### Contexto\nEl framework escapa todo lo que llega a la vista y estas pantallas lo volvían a escapar, de modo que un título, un nombre o un texto con esos caracteres salía deformado en listados, fichas y resúmenes.\n\n### Porqué\nSegunda tanda del barrido decidido en `docs/architecture/ui/output-escaping.md`: escapar una sola vez sin perder la protección contra XSS.\n\n### Descripción\n49 vistas de cinco módulos pasan a escapar los datos que vienen del framework sin recodificar entidades ya presentes. Quedaron sin cambios los datos que la propia vista construye o decodifica (URLs, JSON, etiquetas fijas), la página pública de correos que trabaja sin escape automático y las vistas de correos que decodifican a propósito. Se comprobó con renderizados reales antes y después (un valor con HTML y otro con una entidad literal) y con las 64 suites de los módulos, que quedaron igual que antes del cambio tras ajustar una comprobación que leía el texto antiguo del código.\n\n## Contenido del cambio\nVistas de `asistenteIA`, `IA_module`, `asistenteCorreos` (seis informes), `tokens_listado` y `maquinas`, y un caso de la suite de actas de asistenteIA.\n\n## Notas\nSiguen con doble escape los campos que pasan por `Fnc_FormInputs` (decisión pendiente) y quedan por hacer las demás tandas. Ver el registro técnico `2026-12-10_barrido-doble-escape-tanda2-ia-correos-tokens-maquinas--developer.md`.\n"
+    },
+    {
+      "filename": "20261210-barrido-doble-escape-restos-a-mano.md",
+      "title": "\"Corregidos los últimos restos de doble escape en cron, pruebas del sistema y botones con nombre\"",
+      "excerpt": "",
+      "tags": [
+        "frontend",
+        "fix",
+        "cron",
+        "root_plataforma",
+        "documental"
+      ],
+      "date": "2026-12-10",
+      "content": "# Corregidos los últimos restos de doble escape en cron, pruebas del sistema y botones con nombre\n\n## Resumen\nEl mensaje de las ejecuciones de cron, la pantalla de pruebas de funciones y los botones que reciben un nombre (cron, adjuntos de documental, pruebas del sistema) ya muestran y envían el texto tal como se escribió.\n\n## Descripción\n\n### Contexto\nQuedaban cuatro vistas con texto mezclado u original ya escapado por el framework, y botones cuyo nombre llegaba a JavaScript con entidades (`&lt;`) o rompía el botón con una comilla simple.\n\n### Porqué\nCerrar el barrido de doble escape con el patrón de `docs/architecture/ui/output-escaping.md`, uno a uno y con renderizado real antes y después.\n\n### Descripción\nEl mensaje de las ejecuciones se recorta sobre el texto original (ya no puede cortar una entidad). En la pantalla de pruebas de funciones cada parte se escapa una sola vez. Los botones de cron, adjuntos y pruebas del sistema pasan el nombre original a JavaScript; en pruebas del sistema además se cerró una inyección con una comilla simple en el nombre. Las promociones de reservas de servicios no cambian: su valor es numérico y no puede llevar entidades. Evaluados los botones con Node (de 0 a 5 de 5 valores correctos en cron y adjuntos, de 2 a 10 de 10 en pruebas del sistema) y 26 suites de los módulos tocados, idénticas a antes.\n\n## Contenido del cambio\nCinco vistas de `cron`, `documental` y `root_plataforma`.\n\n## Notas\nSin probar en navegador. Queda pendiente `Fnc_FormInputs` (`Value`), `reservas_espacios` y la comparación de resultados de `testeos-funciones`, que da \"diferencias\" con valores que llevan `<` o `\"`. Ver `2026-12-10_barrido-doble-escape-restos-a-mano--developer.md`.\n"
+    },
+    {
+      "filename": "20261210-barrido-doble-escape-reservas-servicios.md",
+      "title": "\"Corregido el doble escape de textos en las vistas de reservas de servicios\"",
+      "excerpt": "",
+      "tags": [
+        "frontend",
+        "fix",
+        "reservas_servicios"
+      ],
+      "date": "2026-12-10",
+      "content": "# Corregido el doble escape de textos en las vistas de reservas de servicios\n\n## Resumen\nLos textos con `<`, `\"` o `&` en el módulo de reservas de servicios ya no se muestran con entidades visibles (`&lt;b&gt;`).\n\n## Descripción\n\n### Contexto\nEl framework ya escapa todo lo que llega a la vista y estas pantallas lo volvían a escapar, así que un nombre, una observación o un título con esos caracteres salía deformado en listados, fichas, resúmenes y la vista de impresión.\n\n### Porqué\nEs la primera tanda del barrido decidido en `docs/architecture/ui/output-escaping.md`: escapar una sola vez, sin perder la protección contra XSS.\n\n### Descripción\n41 vistas del módulo pasan a escapar los datos que vienen del framework sin recodificar entidades ya presentes. Las fechas y los valores calculados en la propia vista no se tocaron. Se comprobó con renderizados reales antes y después (dos valores de prueba, uno con HTML y otro con una entidad literal) y con las 15 suites del módulo, que quedaron igual que antes del cambio tras ajustar 16 comprobaciones que leían el texto antiguo del código.\n\n## Contenido del cambio\nVistas de `admin/app/modules/reservas_servicios/views` y cuatro suites de pruebas del mismo módulo. Efecto lateral: el enlace de WhatsApp de solicitudes deja de duplicar el `&`.\n\n## Notas\nSiguen con doble escape los campos que pasan por `Fnc_FormInputs` (decisión pendiente) y quedan por hacer las demás tandas. Ver el registro técnico `2026-12-10_barrido-doble-escape-reservas-servicios--developer.md`.\n"
+    },
+    {
+      "filename": "20261210-auditoria-xss-eventos-reservas-espacios.md",
+      "title": "Auditoria de seguridad del historial de eventos de reservas",
+      "excerpt": "Se reviso, sin modificar codigo, como el modulo de reservas de espacios muestra el historial de cambios de una reserva. Se confirmo que ciertos textos escritos por usuarios (el centro de costo y el no…",
+      "tags": [
+        "Seguridad",
+        "Reservas"
+      ],
+      "date": "2026-12-10",
+      "content": "# Auditoria de seguridad del historial de eventos de reservas\n\n## Descripción\n\nSe reviso, sin modificar codigo, como el modulo de reservas de espacios muestra el historial de cambios de una reserva. Se confirmo que ciertos textos escritos por usuarios (el centro de costo y el nombre de un recurso) se guardan en el historial sin neutralizar y se muestran tal cual, lo que permitiria a un usuario con permisos bajos insertar contenido activo que ejecute otro usuario al abrir la reserva. La correccion recomendada queda pendiente para el equipo de desarrollo; el detalle tecnico esta en la entrada de `docs/history/` del mismo dia.\n"
+    },
+    {
+      "filename": "20261210-adr-0042-escape-de-salida-en-vistas.md",
+      "title": "\"ADR-0042: norma de escape de salida en las vistas\"",
+      "excerpt": "",
+      "tags": [
+        "frontend",
+        "docs",
+        "seguridad"
+      ],
+      "date": "2026-12-10",
+      "content": "# ADR-0042: norma de escape de salida en las vistas\n\n## Descripción\n\n### Contexto\nTras documentar el patrón de escape y barrer 160 vistas para quitar el doble escape, la regla seguía marcada como pendiente de ADR.\n\n### Porqué\nEs una norma transversal que cita una skill, así que necesita ADR.\n\n### Detalle\nEl ADR-0042 fija que cada dato se escapa exactamente una vez según su origen: los datos de Fat-Free con `double_encode=false`, los derivados por defecto, `onclick` con `addslashes`, JSON en `script` con `JSON_HEX_*` y HTML permitido saneado. `ESCAPE=false` queda solo para `asistenteCorreosPublicoBase`, y se evita `substr` sobre texto ya escapado. Por decisión del usuario, los campos de formulario de `Fnc_FormInputs` se corregirán de forma central en las plantillas (decidido, en implementación). Registro técnico: `docs/history/2026-12-10_adr-0042-escape-de-salida-en-vistas--architect.md`.\n"
+    },
+    {
+      "filename": "20261209-sgd-task-026-documentos-documental.md",
+      "title": "\"Gestión Documental: redacción de documentos\"",
+      "excerpt": "Nueva pantalla de Documentos en el backoffice para redactar documentos en borrador antes de enviarlos.",
+      "tags": [
+        "Gestión Documental",
+        "Documentos"
+      ],
+      "date": "2026-12-09",
+      "content": "# Gestión Documental: redacción de documentos\n\n## Descripción\n\nNueva pantalla de **Documentos** en el backoffice para redactar documentos en borrador antes de enviarlos.\n\n**Qué hace.** Muestra un listado con filtros por asunto, número, tipo, área, categoría y estado, con lo que cada usuario puede ver. Desde el botón de redactar se crea un borrador indicando el tipo documental, el área de origen, el asunto, un resumen opcional, la categoría (normal, confidencial o urgente), una fecha de vencimiento opcional, los destinatarios (de, para y con copia) y el texto, escrito con un editor con formato. Se puede cargar una plantilla en el editor. Al crearlo se abre la ficha del documento, que tiene una pestaña de resumen y otra para editar los datos.\n\n**Destinatarios.** Se buscan escribiendo al menos 2 letras; solo aparecen los usuarios y listas a los que el usuario puede remitir según su área. Para guardar un borrador no hace falta indicar el destinatario; se exige al enviar.\n\n**Reglas.** Cada vez que se guarda el documento se crea una versión nueva; no hay guardado automático. El texto se limpia antes de guardarse (se quitan scripts, formularios y enlaces peligrosos) y se guarda cifrado. Solo el responsable del documento puede editarlo mientras está en elaboración, y quien no tiene acceso a un documento ve el mismo aviso que si no existiera. Un borrador puede eliminarlo solo su creador; un documento ya enviado no se puede eliminar. El número del documento no se asigna aquí, sino al enviarlo.\n\n**Cambio de comportamiento a confirmar.** Eliminar un borrador no borra la fila: queda anulado y oculto, porque su recorrido de acciones debe conservarse.\n\n**Limitaciones.** Las pestañas de adjuntos, versiones y recorrido aparecerán cuando se creen sus pantallas. No se probó en el navegador: el editor, el buscador de destinatarios y las ventanas emergentes se verificaron solo por el código que generan.\n\n**Estado.** Probado con 770 casos contra la base de datos.\n"
+    },
+    {
+      "filename": "20261209-sgd-task-025-plantillas-documental.md",
+      "title": "\"Gestión Documental: plantillas de documento\"",
+      "excerpt": "Nueva pantalla de Plantillas Documentales en el backoffice, para dejar preparados textos reutilizables que luego se usan al redactar un documento.",
+      "tags": [
+        "Gestión Documental",
+        "Plantillas"
+      ],
+      "date": "2026-12-09",
+      "content": "# Gestión Documental: plantillas de documento\n\n## Descripción\n\nNueva pantalla de **Plantillas Documentales** en el backoffice, para dejar preparados textos reutilizables que luego se usan al redactar un documento.\n\n**Qué hace.** Muestra un listado con filtros por nombre, tipo documental y estado, y permite crear, ver, editar y borrar plantillas. De cada plantilla se define el nombre, el tipo documental al que corresponde (opcional), el cuerpo del texto, escrito con un editor con formato, y si está activa o inactiva. El listado muestra además quién la creó y cuándo.\n\n**Reglas.** El nombre no se puede repetir y lleva de 3 a 120 caracteres. El cuerpo se limpia antes de guardarse: se quitan scripts, formularios, estilos y enlaces peligrosos, y solo se conserva el formato permitido (párrafos, listas, tablas, negrita, enlaces e imágenes incrustadas). Si el cuerpo queda vacío después de la limpieza, o pesa más de 5 MiB, no se guarda. El creador es siempre el usuario que inicia sesión y la fecha la pone el sistema. Una plantilla que es la plantilla por defecto de un tipo documental no se puede borrar: hay que dejarla inactiva.\n\n**Limitación.** No se probó en el navegador: el editor del cuerpo y las ventanas emergentes se verificaron solo por el código que generan.\n\n**Estado.** Probado con 594 casos contra la base de datos, incluidos 49 intentos de inyectar código en el cuerpo.\n"
+    },
+    {
+      "filename": "20261209-sgd-task-024-tipos-documental.md",
+      "title": "\"Gestión Documental: tipos de documento\"",
+      "excerpt": "Nueva pantalla de Tipos Documentales en el backoffice, para definir qué clases de documento maneja la institución (memorándum, circular, informe, resolución, oficio, entre otros).",
+      "tags": [
+        "Gestión Documental",
+        "Tipos de documento"
+      ],
+      "date": "2026-12-09",
+      "content": "# Gestión Documental: tipos de documento\n\n## Descripción\n\nNueva pantalla de **Tipos Documentales** en el backoffice, para definir qué clases de documento maneja la institución (memorándum, circular, informe, resolución, oficio, entre otros).\n\n**Qué hace.** Muestra un listado con filtros y permite crear, ver, editar y borrar tipos. De cada tipo se define el nombre, un prefijo corto que aparece en el número del documento, el formato de numeración (por ejemplo `{SIGLAS}-{TIPO}-{ANIO}-{SEQ4}`), si la numeración vuelve a 1 cada año, una plantilla por defecto, si requiere firma y en qué modo (uno tras otro o todos a la vez), si admite varios remitentes, si es un tipo especial (sin área) y los días de atención por defecto. Cada tipo puede estar activo o inactivo.\n\n**Reglas.** El nombre y el prefijo no se pueden repetir. El prefijo lleva de 2 a 10 letras mayúsculas. El formato de numeración debe llevar al menos la secuencia y el número resultante debe caber en el espacio previsto. La plantilla por defecto debe estar activa. Un tipo que ya tiene documentos, plantillas, numeración o formularios del portal asociados no se puede borrar: hay que dejarlo inactivo.\n\n**Limitación.** Los cambios de un tipo no quedan registrados en la auditoría del módulo.\n\n**Estado.** Probado con 636 casos contra la base de datos.\n"
+    },
+    {
+      "filename": "20261209-sgd-task-023-configuracion-documental.md",
+      "title": "\"Gestión Documental: configuración global\"",
+      "excerpt": "Nueva pantalla de Configuración Documental en el backoffice, que reúne en un solo registro los ajustes del módulo.",
+      "tags": [
+        "Gestión Documental",
+        "Configuración"
+      ],
+      "date": "2026-12-09",
+      "content": "# Gestión Documental: configuración global\n\n## Descripción\n\nNueva pantalla de **Configuración Documental** en el backoffice, que reúne en un solo registro los ajustes del módulo.\n\n**Qué hace.** Muestra la configuración vigente en un resumen por secciones: identidad visual (colores, tipografía y dos logos), formato del documento (márgenes, sangría, índice y textos de encabezado y pie), adjuntos (tamaño máximo, total por documento y extensiones), semáforo de vencimiento, marca de agua, correo y firma, y respaldos y zona horaria. Quien tiene permiso de edición puede cambiar los valores y subir o quitar los logos. No se puede crear ni borrar la configuración: es única.\n\n**Reglas.** Los valores se validan antes de guardar (colores, rangos, extensiones no ejecutables, zona horaria y direcciones https). Cada cambio queda en la auditoría con el valor anterior y el nuevo.\n\n**Limitación.** Un texto o dirección opcional que ya tiene valor no se puede dejar vacío desde esta pantalla.\n\n**Estado.** Probado con 302 casos contra la base de datos.\n"
+    },
+    {
+      "filename": "20261209-sgd-task-022-adjuntos-documental.md",
+      "title": "\"Gestión Documental: adjuntos de documentos\"",
+      "excerpt": "Nuevo helper FunctionsDocumentalAdjuntos, que valida, guarda y elimina los archivos adjuntos de un documento.",
+      "tags": [
+        "Gestión Documental",
+        "Adjuntos"
+      ],
+      "date": "2026-12-09",
+      "content": "# Gestión Documental: adjuntos de documentos\n\n## Descripción\n\nNuevo helper `FunctionsDocumentalAdjuntos`, que valida, guarda y elimina los archivos adjuntos de un documento.\n\n**Qué hace.** Comprueba que el archivo no pase el tamaño máximo, que la suma de adjuntos del documento no supere el total configurado, que la extensión esté permitida y no sea ejecutable, y que el contenido real corresponda a esa extensión. Guarda el archivo cifrado, con su huella y su clave protegida, y deja anotado en el recorrido y en la auditoría quién lo agregó o eliminó. Un adjunto agregado cuando el documento ya está firmado se marca como posterior a la firma y no se puede eliminar. Eliminar solo es posible mientras el documento está en elaboración, y es una baja lógica.\n\n**Estado.** Probado con 147 casos contra la base de datos.\n"
+    },
+    {
+      "filename": "20261209-sgd-task-021-acceso-documental.md",
+      "title": "\"Gestión Documental: acceso y confidencialidad de documentos\"",
+      "excerpt": "Nuevo helper FunctionsDocumentalAcceso, que decide quién puede ver y quién puede editar un documento.",
+      "tags": [
+        "Gestión Documental",
+        "Acceso"
+      ],
+      "date": "2026-12-09",
+      "content": "# Gestión Documental: acceso y confidencialidad de documentos\n\n## Descripción\n\nNuevo helper `FunctionsDocumentalAcceso`, que decide quién puede ver y quién puede editar un documento.\n\n**Qué hace.** Indica qué papel tiene un usuario en un documento (creador, responsable, remitente, destinatario, informado, bandeja compartida, jefe de área o autorizado expreso). Un documento confidencial solo lo ven su creador, quienes lo envían o reciben y quienes ya lo tienen en una bandeja; el jefe de área no. Mientras un documento no se ha enviado, sus destinatarios todavía no lo ven. Solo se edita un documento en elaboración, por su responsable o por quien tenga compartida la bandeja En elaboración. También arma la restricción de la búsqueda de documentos, personal o global.\n\n**Estado.** Probado con 170 casos contra la base de datos.\n"
+    },
+    {
+      "filename": "20261209-sgd-task-020-bandejas-documental.md",
+      "title": "\"Gestión Documental: bandejas de documentos\"",
+      "excerpt": "Nuevo helper FunctionsDocumentalBandejas, que maneja las seis bandejas de cada usuario: Recibidos, Enviados, Reasignados, Archivados, En elaboración e Informados.",
+      "tags": [
+        "Gestión Documental",
+        "Bandejas"
+      ],
+      "date": "2026-12-09",
+      "content": "# Gestión Documental: bandejas de documentos\n\n## Descripción\n\nNuevo helper `FunctionsDocumentalBandejas`, que maneja las seis bandejas de cada usuario: Recibidos, Enviados, Reasignados, Archivados, En elaboración e Informados.\n\n**Qué hace.** Coloca un documento en una bandeja sin duplicarlo aunque se pida dos veces, lo mueve de una bandeja a otra (por ejemplo archivar y desarchivar, que lo devuelve a Recibidos), calcula qué bandejas ajenas se ven por compartición (solo Recibidos y En elaboración), lista los documentos por bloques con buscador y filtros por fecha, categoría y remitente, con el semáforo de vencimiento, y cuenta cuántos hay, cuántos no se han leído, cuántos son urgentes y cuántos están vencidos.\n\n**Estado.** Probado con 223 casos contra la base de datos. De las bandejas compartidas no se muestran los documentos confidenciales.\n"
+    },
+    {
+      "filename": "20261209-sgd-task-019-destinatarios-documental.md",
+      "title": "\"Gestión Documental: destinatarios de los documentos\"",
+      "excerpt": "Nuevo helper FunctionsDocumentalDestinatarios, el resolutor único de quién recibe un documento.",
+      "tags": [
+        "Gestión Documental",
+        "Destinatarios",
+        "Listas de distribución"
+      ],
+      "date": "2026-12-09",
+      "content": "# Gestión Documental: destinatarios de los documentos\n\n## Descripción\n\nNuevo helper `FunctionsDocumentalDestinatarios`, el resolutor único de quién recibe un documento.\n\n**Contexto.** Al enviar un documento hay que saber exactamente quiénes son el remitente, los destinatarios (Para) y los que reciben copia, sin repetir personas y respetando la política de remisión de cada área y quién puede usar cada lista de distribución.\n\n**Qué hace.** Convierte lo que se elige en el autocomplete (usuarios y listas) en una lista de personas: expande las listas, comprueba que el remitente pueda usarlas y pueda escribir a cada persona, quita repetidos (quien aparece directo y por una lista queda una sola vez; quien está en Para no se repite en Con copia) y guarda de qué lista viene cada persona. Después valida que haya al menos un destinatario en Para y que el tipo de documento admita el número de remitentes elegido.\n\n**Estado.** Probado con 119 casos contra la base de datos, incluyendo listas restringidas, política de remisión y duplicados.\n"
+    },
+    {
+      "filename": "20261209-sgd-task-018-numeracion-documental.md",
+      "title": "\"Gestión Documental: numeración automática de documentos\"",
+      "excerpt": "Nuevo helper FunctionsDocumentalNumeracion, que asigna a cada documento enviado un número único y consecutivo, por ejemplo GER-MEM-2026-0007.",
+      "tags": [
+        "Gestión Documental",
+        "Numeración"
+      ],
+      "date": "2026-12-09",
+      "content": "# Gestión Documental: numeración automática de documentos\n\n## Descripción\n\nNuevo helper `FunctionsDocumentalNumeracion`, que asigna a cada documento enviado un número único y consecutivo, por ejemplo `GER-MEM-2026-0007`.\n\n**Contexto.** El sistema documental debe numerar los documentos al enviarlos, con un formato que el administrador define por tipo y sin repetir ni saltar números cuando varios usuarios envían a la vez.\n\n**Qué hace.** El formato admite los datos `{SIGLAS}` (siglas del área de origen), `{TIPO}` (prefijo del tipo), `{ANIO}` y `{SEQn}` (secuencia con n dígitos). El contador puede reiniciarse cada año o seguir sin reinicio, y los tipos especiales llevan un contador único sin área. Al pedir el siguiente número, la fila del contador se bloquea hasta que termine el envío, de modo que dos envíos simultáneos nunca reciben el mismo número.\n\n**Estado.** El cálculo del periodo y el formato están probados (74 casos). La asignación contra la base de datos real aún no se ha probado: queda pendiente la ejecución de esas pruebas.\n"
+    },
+    {
+      "filename": "20261209-sgd-task-018-cierre.md",
+      "title": "\"Gestión Documental: numeración de documentos verificada\"",
+      "excerpt": "Se completaron las pruebas del helper de numeración FunctionsDocumentalNumeracion contra la base de datos real (amplía 20261209-sgd-task-018-numeracion-documental).",
+      "tags": [
+        "Gestión Documental",
+        "Numeración"
+      ],
+      "date": "2026-12-09",
+      "content": "# Gestión Documental: numeración de documentos verificada\n\n## Descripción\n\nSe completaron las pruebas del helper de numeración `FunctionsDocumentalNumeracion` contra la base de datos real (amplía `20261209-sgd-task-018-numeracion-documental`).\n\n**Resultado.** Los números salen consecutivos y sin repetirse, el contador se reinicia cada año cuando el tipo lo pide, los tipos especiales usan un contador sin área y dos envíos simultáneos se esperan entre sí en lugar de recibir el mismo número. Las 117 pruebas pasan.\n\n**Pendiente.** Los tipos especiales deberían usar un formato sin siglas de área; hoy el tipo especial de fábrica produce un guion inicial (`-ESP-2026-0001`).\n"
+    },
+    {
+      "filename": "20261209-sgd-task-013-52-semilla-tipo-especial.md",
+      "title": "\"Gestión Documental: numeración del tipo especial sin siglas\"",
+      "excerpt": "El tipo documental especial «Asignación de números» (ESP) que trae el módulo de fábrica ya no usa las siglas del área en su número: ahora sale ESP-2026-0001 en vez de -ESP-2026-0001.",
+      "tags": [
+        "Gestión Documental",
+        "Numeración"
+      ],
+      "date": "2026-12-09",
+      "content": "# Gestión Documental: numeración del tipo especial sin siglas\n\n## Descripción\n\nEl tipo documental especial «Asignación de números» (ESP) que trae el módulo de fábrica ya no usa las siglas del área en su número: ahora sale `ESP-2026-0001` en vez de `-ESP-2026-0001`.\n\n**Por qué.** Los tipos especiales llevan un contador único, sin área, por lo que no tienen siglas que mostrar.\n\n**Detalle.** Solo afecta a instalaciones nuevas. Si el módulo ya estaba instalado, el administrador puede cambiar el formato del tipo desde la pantalla de tipos documentales.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-036-excluir-documental-del-mcp.md",
+      "title": "\"Gestión Documental: el sistema documental queda fuera del MCP y de los tokens\"",
+      "excerpt": "Los módulos ciudadanos y firmaElectronica aún no existen: solo se comprobó que están en la lista. Detalle técnico: docs/history/2026-12-07sgd-task-036-excluir-documental-del-mcp--tester.md.",
+      "tags": [
+        "Gestión Documental",
+        "MCP",
+        "Tokens"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: el sistema documental queda fuera del MCP y de los tokens\n\n## Resumen\nLos módulos de organización, documental, firma electrónica y ciudadanos, y sus tablas, ya no se ofrecen ni a los tokens ni al servidor MCP.\n\n## Descripción\n\n### Contexto\nEl sistema de gestión documental maneja documentos cifrados, firmas y datos de ciudadanos que no deben ser accesibles por una integración externa.\n\n### Porqué\nCumple RF-037 y RF-098 (ADR-0037 y ADR-0040): la exposición por token o por MCP quedaría fuera de la política de acceso del módulo.\n\n### Qué cambió\n- La lista de módulos excluidos de los tokens incluye ahora `ciudadanos`, `documental`, `firmaElectronica` y `organizacion`.\n- La lista negra de tablas del MCP bloquea las familias `organizacion_*`, `documental_*`, `firma_electronica_*` y `portal_*`.\n- Se comprobó por línea de comandos que la matriz de tokens y el descubrimiento del MCP no ofrecen esos módulos, que las 41 tablas de la especificación quedan bloqueadas y que las tres suites que leen esas listas siguen en verde (499 casos OK, 0 fallos).\n\nLos módulos `ciudadanos` y `firmaElectronica` aún no existen: solo se comprobó que están en la lista. Detalle técnico: `docs/history/2026-12-07_sgd-task-036-excluir-documental-del-mcp--tester.md`.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-017-html-documental.md",
+      "title": "\"Gestión Documental: saneado del HTML del cuerpo de los documentos\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Seguridad",
+        "Editor de texto"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: saneado del HTML del cuerpo de los documentos\n\n## Resumen\nNuevo helper `FunctionsDocumentalHtml`: limpia el texto con formato que escribe el usuario en el editor para que no pueda ejecutar código ni cargar contenido externo, obtiene su texto plano y calcula su huella para detectar cambios.\n\n## Descripción\n\n### Contexto\nEl cuerpo de un documento se escribe con un editor con formato, se muestra en pantalla y se convierte a PDF. Es contenido del usuario y debe tratarse como no confiable.\n\n### Porqué\nCumple RF-024, RF-026 y RF-088 y la regla de seguridad del módulo: el HTML del editor se sanea con lista blanca al guardar y al generar el PDF, y las imágenes solo se admiten incrustadas (PNG, JPEG o GIF).\n\n### Detalle\nSolo se conserva el formato permitido (párrafos, negrita, cursiva, subrayado y tachado, listas, tablas, títulos, citas, enlaces http, https y mailto, imágenes incrustadas y colores, tamaños, tipografías, alineación y sangrías). Todo lo demás desaparece: scripts, marcos, formularios, eventos, enlaces `javascript:` (también disfrazados), estilos con direcciones o expresiones y comentarios. Los enlaces se abren con `noopener noreferrer`. Aplicar el saneado dos veces da el mismo resultado, y dos textos equivalentes producen la misma huella. El helper rechaza con un error el contenido que supera 5 MiB, tiene más de 32 niveles de anidación o no es UTF-8. Las tildes, la eñe y los emojis se conservan. Se verificó con 514 casos de prueba, un corpus de ataques conocidos, 13 mutaciones deliberadas y una comprobación en un navegador sin interfaz.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-016-config-documental.md",
+      "title": "\"Gestión Documental: configuración global y hora de Chile\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Configuración",
+        "Zona horaria"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: configuración global y hora de Chile\n\n## Resumen\nNuevo helper `FunctionsDocumentalConfig`: lee la configuración global del módulo y ofrece la hora de negocio en horario de Chile, el semáforo de vencimiento y el formato de fechas chileno.\n\n## Descripción\n\n### Contexto\nEl módulo documental necesita una única fuente de la configuración (zona horaria, umbrales del semáforo) y de la fecha y hora actuales, sin depender de la zona global del servidor ni de la hora de MySQL.\n\n### Porqué\nCumple RF-023 y RF-094: la hora de negocio es siempre la de Chile (con su cambio de hora de verano resuelto por PHP) y las fechas se muestran como `dd-mm-aaaa HH:mm`.\n\n### Detalle\nLa configuración se lee una vez por petición y, si falta, el sistema falla en lugar de inventar valores. La zona horaria configurada solo se acepta si es un identificador válido; con cualquier otro valor se usa `America/Santiago`. El semáforo cuenta días de calendario hasta el vencimiento: verde desde 5 días, amarillo desde 2, rojo con 0 o 1 y vencido con días negativos (umbrales editables). Las horas que no existen o se repiten en los cambios de hora de 2026 (6 de septiembre 00:30 y 4 de abril 23:30) se muestran tal cual, sin error. Se verificó con 189 casos de prueba y 7 mutaciones deliberadas, y se contrastó con la base de zonas de PHP.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-015-trazabilidad-recorrer.md",
+      "title": "\"Gestión Documental: recorrido del documento y fechas del módulo\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Trazabilidad",
+        "Recorrido"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: recorrido del documento y fechas del módulo\n\n## Resumen\nEl helper de trazabilidad ya registra el recorrido de cada documento y usa la zona horaria configurada del módulo para todas sus fechas.\n\n## Descripción\n\n### Contexto\nLa primera parte del helper cubría la auditoría; faltaba el recorrido (quién hizo qué con el documento) y las fechas dependían de la zona del servidor.\n\n### Porqué\nEl recorrido debe conservar el nombre y el cargo de quien actuó aunque después cambien, y las fechas deben ser siempre las del módulo (RF-033, RF-060 a RF-062, RF-100).\n\n### Detalle\nCada evento del recorrido guarda el documento, el actor (con nombre y cargo copiados en ese instante), la acción de las 22 posibles, un comentario, el usuario destinatario y la fecha. Un evento inválido, un documento inexistente o un destinatario inexistente producen un error y no dejan nada escrito. Auditoría y recorrido comparten un único reloj, el de la configuración del módulo, y no dependen de la zona del servidor. Se verificó con 339 casos de prueba contra la base de datos real y mutaciones deliberadas, sin tocar usuarios.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-015-trazabilidad-parcial.md",
+      "title": "\"Gestión Documental: auditoría y contexto de trazabilidad\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Auditoría",
+        "Trazabilidad"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: auditoría y contexto de trazabilidad\n\n## Resumen\nPrimera parte del helper `FunctionsDocumentalTrazabilidad`: contexto del request, copia de nombre y cargo de quien actúa y registro de auditoría propia. El recorrido del documento queda para cuando exista la configuración del módulo.\n\n## Descripción\n\n### Contexto\nEl módulo documental necesita saber quién hizo qué, desde dónde y con qué cargo, y conservarlo aunque el usuario cambie después. Las tablas de auditoría y recorrido ya existían desde el instalador.\n\n### Porqué\nCumple los requisitos de trazabilidad y auditoría (RF-060, RF-061, RF-062, RF-100, ADR-0038) con tablas propias, sin mezclar eventos de otros módulos.\n\n### Detalle\nCada evento de auditoría guarda fecha, actor (con su nombre copiado), acción, entidad, resultado, IP, agente de usuario y los datos antes y después en JSON. La IP se toma solo de la conexión, nunca de cabeceras que el cliente pueda falsificar. Un evento que incluya claves como contraseña, clave, certificado o token se rechaza con un error, y los mensajes de error nunca muestran valores sensibles. Si la auditoría es obligatoria y no se puede escribir, se lanza un error para que quien la llamó revierta su transacción. Se verificó con 253 casos de prueba contra la base de datos real, sin tocar usuarios. El registro del recorrido del documento (`recorrer`) y el cierre de su suite quedan pendientes de la configuración del módulo.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-014-documental-crypto.md",
+      "title": "\"Gestión Documental: cifrado de archivos en reposo\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Seguridad",
+        "Cifrado"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: cifrado de archivos en reposo\n\n## Resumen\nNuevo helper `FunctionsDocumentalCrypto` que cifra y descifra los archivos del módulo documental con `sodium`, y su suite de pruebas.\n\n## Descripción\n\n### Contexto\nLos documentos no pueden guardarse en claro ni abrirse fuera del sistema. El módulo `documental` necesita una pieza común, usable también por cron y por la firma externa, que guarde cada archivo cifrado y lo devuelva solo a quien lo pide a través del sistema.\n\n### Porqué\nCumple el requisito de documentos cifrados en reposo (RF-098, ADR-0037) sin modificar el gestor de archivos existente y sin cargar archivos enteros en memoria.\n\n### Detalle\nCada archivo se cifra por bloques de 64 KiB con una clave propia, que a su vez se protege con una clave derivada de la clave maestra del sistema. Un archivo alterado, truncado, con bloques cambiados de orden o sin su marca final se rechaza con un error; ni las claves ni las rutas aparecen en los mensajes. Los archivos se guardan en `admin/app/modules/documental/storage/AAAA/MM/` con nombre aleatorio, fuera del acceso web (se comprobó que responde 403). La suite propia (261 casos, incluidos casos adversariales y mutaciones deliberadas) pasa por CLI.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-013-documental-installer.md",
+      "title": "\"Gestión Documental: instalador del módulo documental\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Installer",
+        "Documental"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: instalador del módulo documental\n\n## Resumen\nNuevo `documentalInstaller`: crea las doce tablas de la primera fase, registra ocho permisos con sus rutas y siembra la configuración global y los siete tipos documentales por defecto. Es repetible y se desinstala limpiamente.\n\n## Descripción\n\n### Contexto\nTras el módulo de organización (áreas y listas de distribución), el Sistema de Gestión Documental necesita su módulo central: configuración, tipos, plantillas, numeración, documentos, destinatarios, archivos, versiones, bandejas, recorrido y auditoría.\n\n### Porqué\nCumple los requisitos de instalación idempotente del módulo (RF-027, RF-044, RF-060, RF-094, RF-096) y deja listas las tablas y permisos sobre los que se implementarán los controladores.\n\n### Detalle\nEl installer (`admin/app/modules/documental/installer/documentalInstaller.php`) define doce tablas con claves foráneas hacia usuarios y áreas, índices únicos y no únicos, ocho permisos de la categoría «Gestión Documentación» y 104 rutas. Siembra una fila de configuración y siete tipos (Memorándum, Circular, Informe, Resolución, Oficio, Asignación de números y Documento recibido). Se probó por CLI en la base de desarrollo, con `organizacion` instalada: instalar dos veces no duplica nada y desinstalar deja la base como estaba. Varias rutas declaradas se ajustarán cuando se implemente cada controlador.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-013-documental-installer-ajuste-rutas.md",
+      "title": "\"Gestión Documental: ajuste de rutas del instalador documental\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Installer"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: ajuste de rutas del instalador documental\n\n## Resumen\nEl instalador del módulo documental pasa de 104 a 75 rutas: se quitan las que ningún controlador usará y se añaden las que sí necesitan.\n\n## Descripción\n\n### Contexto\nLa primera versión seguía las hojas al pie de la letra y declaraba rutas estándar para todos los sub-recursos.\n\n### Porqué\nEvitar rutas sin controlador y dejar declaradas las acciones previstas (buscar destinatarios, aplicar plantilla, reemplazar adjunto, revertir versión, imprimir recorrido y contadores de bandejas).\n\n### Detalle\nSe quitaron 35 rutas y se añadieron 6; el envío físico se instalará con la ampliación de la Fase 2. Se verificó por CLI que instalar dos veces no duplica nada y que desinstalar deja la base como estaba.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-012-organizacion-documentacion-verificacion.md",
+      "title": "\"Gestión Documental: documentación y verificación del módulo Organización\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Organización",
+        "Documentación"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: documentación y verificación del módulo Organización\n\n## Resumen\nEl módulo Organización (áreas, listas de distribución y política de remisión) ya tiene su documentación y su instalación quedó comprobada.\n\n## Descripción\n\n### Contexto\nEl módulo estaba construido, pero no tenía una guía propia ni figuraba en el inventario de módulos del sistema.\n\n### Porqué\nPara que cualquiera pueda entender qué hace, qué permisos necesita y cómo se instala o actualiza sin leer todo el código.\n\n### Detalle\nSe escribió el README del módulo, que explica sus cinco tablas, los dos permisos de la categoría «Gestión Documentación» con sus 35 rutas, las reglas de la política de remisión (misma área, área y subáreas, o cualquier área), el funcionamiento de las listas, sus miembros y autorizados, y los tres helpers compartidos. El inventario de módulos incorpora la fila de Organización y su dependencia de Usuarios. Quien ya tuviera el módulo instalado debe usar «Actualizar Modulo» para recibir los cambios de rutas, y si la columna de siglas existía con 10 caracteres hay que reinstalar o ajustarla a mano. La instalación se repitió dos veces sin duplicados, las ocho suites de pruebas del módulo pasaron y la base de desarrollo quedó como estaba. Todavía no se probó en un navegador ni se asignaron permisos a un usuario demo.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-011-organizacion-listas-autorizados.md",
+      "title": "\"Gestión Documental: usuarios autorizados de las listas de distribución\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Organización",
+        "Listas de distribución"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: usuarios autorizados de las listas de distribución\n\n## Resumen\nDesde la ficha de una lista restringida ya se puede indicar qué usuarios están autorizados a usarla, incluida la lista del sistema «Todos los usuarios».\n\n## Descripción\n\n### Contexto\nLas listas de distribución tenían su pestaña de autorizados, pero todavía no cargaba nada, y por eso nadie podía usar una lista restringida.\n\n### Porqué\nAlgunas listas, sobre todo «Todos los usuarios», no deben estar al alcance de cualquiera: solo pueden usarlas las personas que se autoricen expresamente.\n\n### Detalle\nEn la pestaña Autorizados se ve la tabla con el nombre, el correo y el estado de cada usuario autorizado. Para agregar a alguien se elige de una lista de usuarios activos que todavía no están autorizados en esa lista; para quitarle el permiso basta con borrarlo de la tabla. En una lista propia, esto lo hace su creador o un administrador de nivel 4; en la lista del sistema, solo un administrador de nivel 4. Solo las listas restringidas admiten autorizados, y no se puede autorizar dos veces al mismo usuario. Apenas un usuario queda autorizado, ya puede usar la lista restringida al preparar un documento; al quitarlo, deja de poder usarla. Un autorizado no se edita: se quita y se vuelve a agregar. El instalador del módulo conserva tres rutas sin uso de esta pestaña (queda reportado como pendiente).\n"
+    },
+    {
+      "filename": "20261207-sgd-task-011-organizacion-listas-autorizados-ajustes.md",
+      "title": "\"Gestión Documental: ajuste de rutas de los autorizados de listas\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Organización"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: ajuste de rutas de los autorizados de listas\n\n## Resumen\nSe retiraron del instalador tres rutas de autorizados que no tenían función.\n\n## Descripción\n\n### Contexto\nLa pestaña Autorizados de las listas ya funcionaba, pero el instalador registraba además rutas de ver, consultar y editar un autorizado.\n\n### Porqué\nUn autorizado no se ve ni se edita: se quita y se vuelve a agregar, así que esas rutas no llevaban a ningún lado.\n\n### Detalle\nEl módulo de organización registra ahora 35 rutas en lugar de 38. Quien ya lo tenga instalado debe usar «Actualizar Módulo» para limpiar las rutas retiradas. La funcionalidad de agregar y quitar autorizados no cambia.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-010-organizacion-listas-miembros.md",
+      "title": "\"Gestión Documental: miembros de las listas de distribución\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Organización",
+        "Listas de distribución"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: miembros de las listas de distribución\n\n## Resumen\nDesde la ficha de una lista ya se pueden agregar y quitar sus miembros: usuarios, áreas o áreas con todas sus subáreas.\n\n## Descripción\n\n### Contexto\nLas listas de distribución existían, pero su pestaña de miembros todavía no cargaba nada.\n\n### Porqué\nLos destinatarios de una lista se definen por personas o por estructura (un área completa), y los miembros reales se calculan cada vez que se envía un documento.\n\n### Detalle\nEn la pestaña Miembros se ve la tabla con el tipo, el nombre, el correo o las siglas y el estado de cada miembro. Solo el creador de la lista o un administrador de nivel 4 puede agregar o quitar miembros, y la lista del sistema «Todos los usuarios» no tiene miembros propios. Al agregar, se elige el tipo: un usuario (se busca escribiendo al menos 2 letras del nombre o del correo; solo aparecen usuarios activos) o un área o un área con sus subáreas (se marcan una o varias casillas de áreas activas). No se puede agregar dos veces el mismo usuario o la misma área con el mismo tipo. Un miembro no se edita: se quita y se vuelve a agregar. Para que el buscador de usuarios funcione en la aplicación real, el instalador del módulo necesita registrar la ruta de búsqueda (queda reportado como pendiente).\n"
+    },
+    {
+      "filename": "20261207-sgd-task-010-organizacion-listas-miembros-ajustes.md",
+      "title": "\"Gestión Documental: ajustes a los miembros de las listas\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Organización",
+        "Listas de distribución"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: ajustes a los miembros de las listas\n\n## Resumen\nEl buscador de usuarios de las listas ya está registrado en el instalador y solo responde a quien puede administrar la lista.\n\n## Descripción\n\n### Contexto\nLa entrega de miembros de lista dejó pendiente registrar las rutas de búsqueda en el instalador.\n\n### Porqué\nSin esas rutas el buscador no funcionaba, y abierto a cualquiera con permiso permitía listar nombres y correos de todos los usuarios activos.\n\n### Detalle\nEl módulo de organización registra ahora las rutas de búsqueda de usuarios y de árbol de áreas, y deja de registrar tres rutas sin uso. La búsqueda exige indicar la lista y que el usuario sea su creador o administrador de nivel 4. La documentación de la base de datos describe los tres tipos de miembro: usuario, área y área con subáreas. Las instalaciones existentes deben usar «Actualizar Módulo» para recibir las rutas nuevas.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-009-organizacion-listas.md",
+      "title": "\"Gestión Documental: listas de distribución\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Organización",
+        "Listas de distribución"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: listas de distribución\n\n## Resumen\nYa se pueden crear, ver, editar y eliminar listas de distribución desde la administración del sistema.\n\n## Descripción\n\n### Contexto\nEl módulo de organización tenía las áreas y sus usuarios, pero no las listas a las que se enviarán documentos.\n\n### Porqué\nLos usuarios necesitan agrupar destinatarios en listas que se mantienen sin intervención técnica.\n\n### Detalle\nCualquier usuario con permiso crea una lista con nombre (3 a 120 caracteres, sin repetirse), descripción opcional y la indicación de si es restringida (solo la usan su creador y los usuarios autorizados) o de uso libre. Solo el creador de la lista o un administrador de nivel 4 puede editarla o eliminarla. La lista del sistema «Todos los usuarios» no se puede editar ni eliminar. Al eliminar una lista se borran también sus miembros y sus autorizados; si ya se usó como origen de destinatarios de documentos no se podrá borrar y conviene inactivarla. La ficha de cada lista tendrá pestañas de miembros y de usuarios autorizados, que se activarán en las siguientes entregas.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-009-delfiles-listas.md",
+      "title": "\"Gestión Documental: ajuste de rutas de listas\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Organización",
+        "Listas de distribución"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: ajuste de rutas de listas\n\n## Resumen\nSe retiró una ruta de archivos que las listas de distribución no usan.\n\n## Descripción\n\n### Contexto\nEl módulo registraba una ruta para eliminar archivos de una lista.\n\n### Porqué\nLas listas no manejan archivos, por lo que la ruta no tenía función.\n\n### Detalle\nEl módulo de organización registra ahora 39 rutas en lugar de 40. No cambia nada visible en la pantalla de listas.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-008-organizacion-areas-usuarios.md",
+      "title": "\"Gestión Documental: usuarios de un área\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Organización",
+        "Áreas",
+        "Usuarios"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: usuarios de un área\n\n## Resumen\nLa ficha de cada área permite ahora asignar usuarios con su cargo, su rol y marcar cuál es su área principal.\n\n## Descripción\n\n### Contexto\nLa pestaña Usuarios de la ficha del área aún no tenía funcionamiento.\n\n### Porqué\nHay que saber qué personas pertenecen a cada área para repartir y remitir documentos.\n\n### Detalle\nSe puede agregar, ver, editar y quitar usuarios de un área. El cargo lleva de 3 a 120 caracteres, el rol puede ser Estándar, Asistente o Jefe de área, y la fecha de inicio se muestra como día-mes-año. Solo se pueden agregar usuarios activos y un usuario no puede repetirse en la misma área. Cada usuario tiene una sola área principal: al marcar otra, la anterior se desmarca; no se permite dejar a un usuario con áreas activas sin una principal.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-007-organizacion-areas-crud.md",
+      "title": "\"Gestión Documental: administración de áreas\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Organización",
+        "Áreas"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: administración de áreas\n\n## Resumen\nNueva pantalla de administración de áreas del organigrama: listado con filtros, ficha con pestañas, alta, edición, cambio de área padre y borrado, con su suite de pruebas.\n\n## Descripción\n\n### Contexto\nEl organigrama es la base de la política de remisión y de las listas de distribución. Hasta ahora existían las tablas y los helpers, pero no había forma de gestionar las áreas desde el backoffice.\n\n### Porqué\nPermite mantener la estructura de áreas sin tocar la base de datos: cada área tiene nombre, siglas, área padre, política de remisión (solo su área, su área y subáreas, o cualquier área) y estado.\n\n### Detalle\nControlador `organizacionAreas` con listado de carga incremental, ficha Resumen (datos, edición y pestaña de usuarios), alta, edición y borrado. El nivel se calcula en el servidor: las áreas raíz son nivel 1 y el máximo es 10. Al mover un área se recalculan los niveles de todo su subárbol; no se permite moverla bajo sí misma ni bajo sus descendientes, y un padre nuevo debe estar activo. Las siglas son de 2 a 10 caracteres en mayúsculas y dígitos, y el nombre no puede repetirse entre áreas hermanas. No se puede borrar un área con subáreas, usuarios asignados, listas ni documentos asociados: se pide inactivarla. Las acciones respetan el nivel de permiso (ver, editar, borrar, crear). La pestaña de usuarios de la ficha quedará operativa con la gestión de pertenencias (tarea siguiente).\n"
+    },
+    {
+      "filename": "20261207-sgd-task-007-organizacion-areas-ajustes.md",
+      "title": "\"Gestión Documental: ajustes de áreas\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Organización",
+        "Áreas"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: ajustes de áreas\n\n## Resumen\nLas siglas de un área pueden tener hasta 12 caracteres y la administración de áreas deja de registrar una ruta de archivos que no usa.\n\n## Descripción\n\n### Contexto\nTras revisar la administración de áreas se confirmaron sus reglas y se pidieron tres ajustes.\n\n### Porqué\nLas siglas largas forman parte de la numeración de documentos, y el área no maneja archivos, por lo que no necesita la ruta de eliminación de archivos.\n\n### Detalle\nLas siglas admiten de 2 a 12 caracteres en mayúsculas y dígitos (la columna se amplía a 12). Un área raíz tiene nivel 1. Se retira la ruta de eliminación de archivos de las áreas. Las instalaciones previas del módulo con la columna de 10 caracteres deben reinstalarse o ajustarse.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-006-organizacion-alcance-helper.md",
+      "title": "\"Gestión Documental: helper de alcance de remisión\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Organización",
+        "Helper"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: helper de alcance de remisión\n\n## Resumen\nNuevo helper `FunctionsOrganizacionAlcance` que decide a quién puede remitir un usuario según la política de su área, ofrece el autocomplete de destinatarios y responde si un usuario es jefe de otro, con su suite de pruebas.\n\n## Descripción\n\n### Contexto\nCada área define si sus usuarios remiten solo dentro de ella, a su estructura o a cualquier área, y los jefes tienen más alcance. Hacía falta una única fuente de esas reglas antes de construir el envío de documentos.\n\n### Porqué\nCumple las reglas de alcance por área: un usuario de un área restringida no puede remitir a otra, el autocomplete no muestra usuarios inactivos ni destinatarios prohibidos, y el jefe de un área padre ve a los usuarios de sus subáreas.\n\n### Detalle\n`FunctionsOrganizacionAlcance` (`vendors/application/functions_commons/`) ofrece `areasDelUsuario`, `puedeRemitir`, `buscarDestinatarios` y `jefeDe`. Reutiliza los helpers del árbol de áreas y de listas, y ante datos inválidos, usuarios sin área o políticas desconocidas responde de forma conservadora (falso o lista vacía). La suite `FunctionsOrganizacionAlcanceTesting` (5 pruebas, 144 casos) usa datos propios que borra al terminar y los usuarios existentes solo en lectura; se ejecutó por CLI sobre la base de desarrollo y salió en verde.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-005-puedeusar-lista-sistema.md",
+      "title": "\"Gestión Documental: listas de sistema solo para autorizados\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Organización",
+        "Helper"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: listas de sistema solo para autorizados\n\n## Resumen\n`FunctionsOrganizacionListas::puedeUsar` ya no permite al creador de una lista de sistema usarla si no consta como autorizado.\n\n## Descripción\n\n### Contexto\nLa lista «Todos los usuarios» se crea con el usuario 1 como creador, y la regla general dejaba a ese usuario usarla sin autorización.\n\n### Porqué\nLa lista de sistema debe ser usable solo por los autorizados, sin excepción para su creador.\n\n### Detalle\nEn listas de sistema la regla de creador no aplica; el resto de listas no cambia. La suite suma casos con una lista de sistema propia de prueba (creador, tercero y autorizado explícito) y quedó en verde con 81 casos.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-005-organizacion-listas-helper.md",
+      "title": "\"Gestión Documental: helper de listas de distribución\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Organización",
+        "Helper"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: helper de listas de distribución\n\n## Resumen\nNuevo helper `FunctionsOrganizacionListas` que calcula los miembros de una lista y decide quién puede usarla o administrarla, con su suite de pruebas.\n\n## Descripción\n\n### Contexto\nLas listas de distribución agrupan usuarios y áreas, y los miembros se calculan al enviar. Hacía falta una única fuente de esas reglas antes de construir el resolutor de destinatarios.\n\n### Porqué\nCumple las reglas de listas: la lista «Todos los usuarios» devuelve solo usuarios activos y solo la usan los autorizados, las demás son de uso libre, y solo el creador o un usuario con nivel 4 administra listas ajenas.\n\n### Detalle\n`FunctionsOrganizacionListas` (`vendors/application/functions_commons/`) ofrece `miembrosEfectivos`, `puedeUsar` y `puedeAdministrar`. Los miembros de tipo área y subáreas se resuelven con el helper del árbol de áreas, sin repetir usuarios y contando solo pertenencias y usuarios activos. Ante datos inválidos, listas inexistentes o fallos de consulta responde de forma conservadora (lista vacía o falso). La suite `FunctionsOrganizacionListasTesting` (4 pruebas, 74 casos) usa datos propios que borra al terminar y los usuarios existentes solo en lectura; se ejecutó por CLI sobre la base de desarrollo y salió en verde.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-004-organizacion-areas-helper.md",
+      "title": "\"Gestión Documental: helper del árbol de áreas\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Organización",
+        "Helper"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: helper del árbol de áreas\n\n## Resumen\nNuevo helper `FunctionsOrganizacionAreas` con el árbol de áreas, sus descendientes, la detección de ciclos y el recálculo de niveles, más su suite de pruebas.\n\n## Descripción\n\n### Contexto\nLas áreas institucionales forman un árbol por área padre. Los módulos que vienen después necesitan consultarlo y moverlo sin duplicar reglas.\n\n### Porqué\nCumple RF-078 y RF-079: sin ciclos, sin mover un área bajo su descendiente y con el nivel siempre coherente, con un tope de 10 niveles.\n\n### Detalle\n`FunctionsOrganizacionAreas` (`vendors/application/functions_commons/`) ofrece `arbol`, `descendientes`, `esDescendiente` y `recalcularNiveles`. Esta última se ejecuta dentro de la transacción de quien la llama, bloquea las filas afectadas y rechaza, sin escribir, los movimientos que superen los 10 niveles. La suite `FunctionsOrganizacionAreasTesting` (5 pruebas, 56 casos) corre con datos propios que borra al terminar; se ejecutó por CLI sobre la base de desarrollo y salió en verde.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-003-organizacion-installer.md",
+      "title": "\"Gestión Documental: instalador del módulo organización\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Installer",
+        "Organización"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: instalador del módulo organización\n\n## Resumen\nNuevo `organizacionInstaller`: crea las tablas de áreas y listas de distribución, registra sus permisos y rutas y siembra la lista «Todos los usuarios». Es repetible y se desinstala limpiamente.\n\n## Descripción\n\n### Contexto\nEl Sistema de Gestión Documental necesita un módulo de organización (áreas institucionales y listas de distribución) antes de los módulos documentales.\n\n### Porqué\nCumple RF-006 y RF-078: instalación idempotente del módulo, con permisos en la categoría «Gestión Documentación».\n\n### Detalle\nEl installer (`admin/app/modules/organizacion/installer/organizacionInstaller.php`) define cinco tablas con claves foráneas, índices únicos, dos permisos y 41 rutas. Se probó por CLI en la base de desarrollo: instalar dos veces no duplica nada y desinstalar deja la base como estaba. Las columnas que apuntan a usuarios usan `int(10) unsigned` para coincidir con `usuarios_listado`, y la desinstalación borra las tablas en orden inverso por las claves foráneas.\n"
+    },
+    {
+      "filename": "20261207-sgd-task-002-verificaciones-previas.md",
+      "title": "\"Gestión Documental: verificaciones previas de plataforma\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Verificación"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: verificaciones previas de plataforma\n\n## Resumen\nSe verificaron las extensiones PHP, las claves de cifrado, la categoría de permisos 7, el motor cron y la premisa sobre `usuarios_listado`. No hay bloqueos para empezar la Fase 1.\n\n## Descripción\n\n### Contexto\nEl plan exigía comprobar la plataforma antes de escribir código.\n\n### Porqué\nEvitar descubrir a mitad de la implementación que falta una extensión o una clave.\n\n### Detalle\nTodo presente en el contenedor `lamp-php84`. Dos salvedades: no se abrió phpinfo desde el vhost y la entrada de crontab de `admin/cron.php` debe confirmarse en el despliegue.\n"
+    },
+    {
+      "filename": "20261207-sgd-politica-remision-valores.md",
+      "title": "\"Gestión Documental: valores de la política de remisión\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Organización"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: valores de la política de remisión\n\n## Resumen\nCada área puede limitar a quién remiten sus usuarios: solo a su área, a su área y subáreas, o a cualquier área.\n\n## Descripción\n\n### Contexto\nLa spec describía solo dos valores y la implementación ya usaba tres.\n\n### Porqué\nUnificar los documentos con lo confirmado y lo implementado.\n\n### Detalle\nSe corrigieron la spec técnica, la de base de datos y el requisito RF-080.\n"
+    },
+    {
+      "filename": "20261207-sgd-correccion-spec-tipo-usuario-e-indices.md",
+      "title": "\"Gestión Documental: corrección del tipo de usuario y de los nombres de índice\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Base de datos"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: corrección del tipo de usuario y de los nombres de índice\n\n## Resumen\nLa spec ahora usa `int(10) unsigned` para las columnas de usuario y nombra los índices únicos con `uk_`.\n\n## Descripción\n\n### Contexto\nEl installer de organizacion reveló que la spec no coincidía con la base real.\n\n### Porqué\nUna clave foránea exige el mismo tipo y signo que la columna referenciada, y las convenciones de índices del proyecto separan únicos y normales.\n\n### Detalle\nSe corrigieron 26 columnas de `specs/database.md` y el criterio de 38 hojas de índices. Se confirmaron además los valores de `mapTables`, la semilla y las FK en cascada.\n"
+    },
+    {
+      "filename": "20261207-sgd-categoria-permisos-7.md",
+      "title": "\"Gestión Documental: los permisos usan la categoría 7 «Gestión Documentación»\"",
+      "excerpt": "",
+      "tags": [
+        "Gestión Documental",
+        "Permisos"
+      ],
+      "date": "2026-12-07",
+      "content": "# Gestión Documental: los permisos usan la categoría 7 «Gestión Documentación»\n\n## Resumen\nLos installers de organizacion, documental, firmaElectronica y ciudadanos colgarán sus permisos de la categoría 7, que ya existe en la base de datos, en vez de una categoría 18 nueva.\n\n## Descripción\n\n### Contexto\nEl plan sembraba una categoría 18 «Gestión Documental» desde el installer de organizacion.\n\n### Porqué\nEl usuario pidió usar la categoría existente 7 «Gestión Documentación».\n\n### Descripción\nLas rutas del módulo pasaron a `gestionDocumentacion/...` porque el menú exige que coincidan con la carpeta de la categoría. Se retiró la tarea que creaba la categoría 18 y las tareas de permisos pasaron a la 7. La verificación previa ahora comprueba que la 7 existe.\n\n## Contenido del cambio\nPlan más simple: ningún installer crea la categoría.\n\n## Notas\nSin breaking changes: aún no hay código de estos módulos. En una instalación nueva la fila 7 debe existir antes de instalar los módulos.\n"
+    },
+    {
       "filename": "20261204-verificacion-integracion-fase-0-exportacion.md",
       "title": "\"Verificada la integración del renombre del helper de exportación\"",
       "excerpt": "La revisión de la Fase 0 confirma que FunctionsExportData sustituye por completo a FunctionsExportExcel sin cambios de comportamiento ni hallazgos.",
