@@ -2,6 +2,1250 @@
   "version": 1,
   "posts": [
     {
+      "filename": "20261231-rrhh-turnos-feriados-personas.md",
+      "title": "\"Recursos Humanos: turnos, feriados y configuración de personas\"",
+      "excerpt": "Pantallas para definir turnos y feriados, asignar turnos y ajustar los parámetros de personas. Las pruebas automáticas están escritas y aún no se han ejecutado.",
+      "tags": [
+        "recursos-humanos",
+        "asistencia"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: turnos, feriados y configuración de personas\n\n## Resumen\n\nPantallas para definir turnos y feriados, asignar turnos y ajustar los parámetros de personas. Las pruebas automáticas están escritas y aún no se han ejecutado.\n\n## Descripción\n\n### Contexto\n\nSegunda fase del módulo de Recursos Humanos. El cálculo de asistencia ya existía, sin pantallas para sus datos.\n\n### Porqué\n\nEl cálculo necesita turnos, feriados y parámetros que se puedan mantener desde el backoffice.\n\n### Detalle\n\n- Turnos en Configuración, con ciclo de 1 a 56 días. Un turno en uso se copia.\n- Asignación individual o masiva, con vista previa.\n- Feriados generales o por sede.\n- Pestaña Personas con sus rangos validados.\n- Una salida suelta ya no deja incompleto un día con un par correcto.\n- Con medio día de permiso, la otra mitad sin marcas cuenta como media ausencia.\n"
+    },
+    {
+      "filename": "20261231-rrhh-turnos-cierre-pruebas.md",
+      "title": "2026-12-31 — RRHH: cierre de TASK-030",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: cierre de TASK-030\n\n- Corregidas 4 pruebas (turnos, feriados, personas y resumen de Configuración). Sin cambios en código productivo.\n- Suites del módulo en verde, salvo el rojo aceptado de rutas de fase 2.\n"
+    },
+    {
+      "filename": "20261231-rrhh-task-046-cierre-fase2.md",
+      "title": "2026-12-31 — Fase 2 de recursos humanos cerrada",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — Fase 2 de recursos humanos cerrada\n\n- TASK-046: revisión general, instalación y actualización, navegador; seis defectos corregidos.\n"
+    },
+    {
+      "filename": "20261231-rrhh-task-044-correcciones.md",
+      "title": "\"Denuncias: más reserva y control sobre quién las ve\"",
+      "excerpt": "Solo las personas designadas cambian la lista de designados, nadie puede quedarse solo con un caso al excluir y la denuncia del portal ya no guarda la hora.",
+      "tags": [
+        "recursos-humanos",
+        "seguridad"
+      ],
+      "date": "2026-12-31",
+      "content": "# Denuncias: más reserva y control sobre quién las ve\n\n## Resumen\n\nSolo las personas designadas cambian la lista de designados, nadie puede quedarse solo con un caso al excluir y la denuncia del portal ya no guarda la hora.\n\n## Descripción\n\n### Contexto\n\nUna auditoría de seguridad encontró formas de acceder a las denuncias o de identificar a quien las envía.\n\n### Porqué\n\nLas denuncias de acoso o violencia exigen reserva.\n\n### Descripción\n\nSe restringieron las designaciones y las exclusiones, se avisa por correo de cada cambio y de los casos sin destinatarios, se guarda solo el día de recepción, la auditoría no identifica casos y no se puede fijar un plazo de autoevaluación vencido.\n\n## Contenido del cambio\n\nQuien administra la configuración ya no puede designarse solo para leer denuncias cuando ya hay personas designadas.\n\n## Notas\n\nHay que instalar la actualización `20261231_07` desde el Actualizador de Base de Datos; quita la hora a las denuncias ya recibidas y no se puede deshacer.\n"
+    },
+    {
+      "filename": "20261231-rrhh-task-044-cierre.md",
+      "title": "2026-12-31 — TASK-044 cerrada",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — TASK-044 cerrada\n\n- Auditoría de seguridad de la fase 2 de recursos humanos cerrada; permisos MySQL del portal y la app comprobados en servidor desechable.\n"
+    },
+    {
+      "filename": "20261231-rrhh-task-043-denuncias.md",
+      "title": "\"Denuncias de acoso o violencia con acceso reservado\"",
+      "excerpt": "El portal recibe denuncias selladas y solo las personas designadas las abren. Cada lectura queda anotada.",
+      "tags": [
+        "recursos-humanos",
+        "seguridad"
+      ],
+      "date": "2026-12-31",
+      "content": "# Denuncias de acoso o violencia con acceso reservado\n\n## Resumen\n\nEl portal recibe denuncias selladas y solo las personas designadas las abren. Cada lectura queda anotada.\n\n## Descripción\n\n### Contexto\n\nRecursos Humanos tenía las tablas y rutas de denuncias, sin pantallas.\n\n### Porqué\n\nHace falta un canal reservado, que ni el superadministrador abra sin designación.\n\n### Descripción\n\nPortal (`/denuncias` y `/denuncias/estado`), pantallas del backoffice, pestaña de designados y plazos, y avisos sin contenido. Las pruebas están escritas y sin ejecutar.\n\n## Contenido del cambio\n\nQuien denuncia recibe un código que muestra solo el estado. El relato, la identidad, las notas y los archivos se guardan cerrados.\n\n## Notas\n\nAcción requerida: volver a aplicar `portal_trabajadores_usuario.sql` y designar personas en Configuración.\n"
+    },
+    {
+      "filename": "20261231-rrhh-task-043-denuncias-adjuntos.md",
+      "title": "2026-12-31 — RRHH: adjuntos en denuncias desde el backoffice",
+      "excerpt": "Las denuncias verbales o en papel no podían llevar archivos. Ahora las personas designadas y no excluidas adjuntan la denuncia escrita o pruebas al registrarla y mientras el caso no esté cerrado.",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: adjuntos en denuncias desde el backoffice\n\n## Descripción\n\nLas denuncias verbales o en papel no podían llevar archivos. Ahora las personas designadas y no excluidas adjuntan la denuncia escrita o pruebas al registrarla y mientras el caso no esté cerrado.\n\n- PDF, JPG o PNG de hasta 10 MB; 5 por denuncia.\n- Se guardan sellados, igual que los del portal, y cada lectura queda anotada.\n- No se pueden borrar ni reemplazar.\n- En instalaciones existentes hay que aplicar la actualización `20261231_06_recursosHumanos_denuncias_adjuntos.sql`.\n\nDetalle: `docs/history/2026-12-31_rrhh-task-043-denuncias-adjuntos--developer.md`.\n"
+    },
+    {
+      "filename": "20261231-rrhh-task-043-cierre.md",
+      "title": "2026-12-31 — RRHH: cierre de TASK-043",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: cierre de TASK-043\n\n- Canal de denuncias con la exclusión de la persona denunciada en todas las vías. Módulo sin pruebas en rojo.\n"
+    },
+    {
+      "filename": "20261231-rrhh-task-042-cierre.md",
+      "title": "2026-12-31 — RRHH: cierre de TASK-042",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: cierre de TASK-042\n\n- Entrega de protección con salida de bodega, con las suites del módulo en verde salvo el rojo aceptado.\n- Detectados 7 rojos en `bodegas`, sin corregir.\n"
+    },
+    {
+      "filename": "20261231-rrhh-task-041-cierre.md",
+      "title": "2026-12-31 — RRHH: cierre de TASK-041",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: cierre de TASK-041\n\n- Capacitaciones y enlace del aviso de vencimiento con las suites en verde, salvo el rojo aceptado.\n"
+    },
+    {
+      "filename": "20261231-rrhh-task-040-cierre.md",
+      "title": "2026-12-31 — RRHH: cierre de TASK-040",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: cierre de TASK-040\n\n- Documentos del trabajador y bloqueo de cambios en cartas emitidas, con las suites en verde salvo el rojo aceptado.\n"
+    },
+    {
+      "filename": "20261231-rrhh-task-039-cierre.md",
+      "title": "2026-12-31 — RRHH: cierre de TASK-039",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: cierre de TASK-039\n\n- Corregido el error 500 del listado de amonestaciones.\n- Suites en verde, salvo el rojo aceptado.\n"
+    },
+    {
+      "filename": "20261231-rrhh-task-038-cierre.md",
+      "title": "2026-12-31 — RRHH: cierre de TASK-038",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: cierre de TASK-038\n\n- Corregido el bucle al guardar plantillas de evaluación (constructor ausente).\n- Suites en verde, salvo el rojo aceptado.\n"
+    },
+    {
+      "filename": "20261231-rrhh-task-037-informe-asistencia.md",
+      "title": "2026-12-31 — RRHH: informe de asistencia y widget del día",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: informe de asistencia y widget del día\n\n## Descripción\n\n- **Contexto**: faltaba el informe de asistencia (RF-054). Además, una IP que había entrado una vez quedaba exenta del bloqueo global para siempre.\n- **Porqué**: ver horas, atrasos y ausencias, y limitar esa exención.\n- **Detalle**:\n  - Informe de asistencia con filtros y Excel; señala marcas por revisar y no verificadas.\n  - Widget con presentes, atrasados y ausentes del día.\n  - La exención por IP caduca a los 90 días sin ingresos y un cron borra las filas antiguas.\n  - Suites sin ejecutar.\n"
+    },
+    {
+      "filename": "20261231-rrhh-task-037-cierre.md",
+      "title": "2026-12-31 — RRHH: cierre de TASK-037",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: cierre de TASK-037\n\n- Informe de asistencia, widget del día y caducidad de IP conocidas con las suites en verde, salvo el rojo aceptado.\n"
+    },
+    {
+      "filename": "20261231-rrhh-task-036-decisiones.md",
+      "title": "2026-12-31 — RRHH: cierre de TASK-036",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: cierre de TASK-036\n\n- Aprobados los campos del portal; sin reenvío de correos anteriores.\n"
+    },
+    {
+      "filename": "20261231-rrhh-review-030-034.md",
+      "title": "\"Recursos Humanos: ajustes en turnos, vacaciones y correcciones de asistencia\"",
+      "excerpt": "Se corrigen los puntos detectados al revisar la segunda fase del módulo. Las pruebas automáticas de estos cambios todavía no se han ejecutado.",
+      "tags": [
+        "recursos-humanos",
+        "asistencia"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: ajustes en turnos, vacaciones y correcciones de asistencia\n\n## Resumen\n\nSe corrigen los puntos detectados al revisar la segunda fase del módulo. Las pruebas automáticas de estos cambios todavía no se han ejecutado.\n\n## Descripción\n\n- Un turno ya empezado no se puede borrar; solo las asignaciones futuras.\n- Las vacaciones se abonan solo a quien tiene su saldo inicial cargado, que puede ser cero.\n- Un abono atrasado de un mes ya cerrado se anota con la fecha del día.\n- Anular un permiso requiere que el mes en curso esté abierto.\n- Mientras el trabajador no pueda oponerse desde el portal, las correcciones de asistencia quedan propuestas y no se aplican.\n- Una marca agregada por error se puede reemplazar o dejar sin efecto.\n"
+    },
+    {
+      "filename": "20261231-rrhh-review-030-034-cierre.md",
+      "title": "2026-12-31 — RRHH: cierre del review de TASK-030 a 034",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: cierre del review de TASK-030 a 034\n\n- `.sql` de correcciones agregadas aplicado en desarrollo.\n- Quitada la variable de correo `plazo`, sin uso.\n- Suites en verde, salvo el rojo aceptado.\n"
+    },
+    {
+      "filename": "20261231-rrhh-portal-asistencia-cierre.md",
+      "title": "2026-12-31 — RRHH: pruebas de TASK-035 y TASK-036",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: pruebas de TASK-035 y TASK-036\n\n- Corregida la preparación de `rrhhPortalAsistenciaTest`.\n- `.sql` de plazo de oposición aplicado en desarrollo.\n"
+    },
+    {
+      "filename": "20261231-rrhh-portal-asistencia-acuses.md",
+      "title": "\"Portal de trabajadores: asistencia, permisos y acuses\"",
+      "excerpt": "El trabajador puede marcar, revisar su asistencia, oponerse a una corrección, pedir permisos y dar acuse de recibo desde el portal.",
+      "tags": [
+        "recursos-humanos",
+        "portal"
+      ],
+      "date": "2026-12-31",
+      "content": "# Portal de trabajadores: asistencia, permisos y acuses\n\n## Resumen\n\nEl trabajador puede marcar, revisar su asistencia, oponerse a una corrección, pedir permisos y dar acuse de recibo desde el portal.\n\n## Descripción\n\n### Contexto\n\nEl portal solo ofrecía datos personales, préstamos, bonificaciones y solicitudes.\n\n### Porqué\n\nLas correcciones de marcas necesitan que el trabajador pueda oponerse antes de aplicarse.\n\n### Descripción\n\nSe agregaron las pantallas, el helper de acuses y los permisos MySQL necesarios, y el egreso ahora cierra las sesiones abiertas. Las pruebas están escritas y **sin ejecutar**.\n\n## Contenido del cambio\n\nEl trabajador tiene comprobante verificable de cada marca y plazo para discutir los cambios que proponga RR.HH.\n\n## Notas\n\nAcción requerida: aplicar `20261231_04_recursosHumanos_plazo_oposicion.sql` antes de activar el cron y volver a aplicar `portal_trabajadores_usuario.sql`.\n"
+    },
+    {
+      "filename": "20261231-rrhh-permisos-vacaciones.md",
+      "title": "Recursos Humanos, permisos y vacaciones",
+      "excerpt": "El módulo de Recursos Humanos incorpora permisos, licencias y vacaciones (TASK-033).",
+      "tags": [
+        "recursos-humanos",
+        "permisos",
+        "vacaciones"
+      ],
+      "date": "2026-12-31",
+      "content": "## Descripción\n\nEl módulo de Recursos Humanos incorpora permisos, licencias y vacaciones (TASK-033).\n\n- Permisos que se solicitan, aprueban, rechazan y anulan, sin superponerse.\n- Vacaciones en días hábiles de la sede, con saldo calculado desde sus movimientos; aprobar sin saldo exige motivo y nivel 4.\n- Licencias con folio y respaldo cifrado, sin diagnóstico.\n- Tipos de permiso configurables y aceptación de solicitudes de permiso del portal.\n- Una sede con feriados propios ya no se puede borrar.\n\nLas suites automáticas quedaron escritas pero **no se han ejecutado** al cerrar esta entrada.\n\nMemoria técnica: `docs/history/2026-12-31_rrhh-permisos-vacaciones--developer.md`.\n"
+    },
+    {
+      "filename": "20261231-rrhh-permisos-cierre-pruebas.md",
+      "title": "2026-12-31 — RRHH: cierre de TASK-033",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: cierre de TASK-033\n\n- Permisos, vacaciones y bloqueo de borrado de sede con las suites del módulo en verde, salvo el rojo aceptado.\n"
+    },
+    {
+      "filename": "20261231-rrhh-modulo-actualizado-desarrollo.md",
+      "title": "\"Recursos Humanos: secciones de personas visibles en el entorno de desarrollo\"",
+      "excerpt": "El entorno de desarrollo no tenía cargadas las secciones nuevas.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: secciones de personas visibles en el entorno de desarrollo\n\n## Descripción\n\n### Contexto\n\nEl entorno de desarrollo no tenía cargadas las secciones nuevas.\n\n### Porqué\n\nPara poder probarlas.\n\n### Detalle\n\n- Se cargaron los permisos y valores iniciales. Varias secciones todavía no tienen pantalla.\n- Si no se marca la colación, se descuenta la pactada en el turno.\n"
+    },
+    {
+      "filename": "20261231-rrhh-jornada-asistencia.md",
+      "title": "\"Recursos Humanos: cálculo de jornada y registro de asistencia\"",
+      "excerpt": "El módulo ya sabe registrar marcas que no se alteran y calcular cada día las horas, el atraso, el exceso y la ausencia. Las pantallas llegan en las siguientes tareas.",
+      "tags": [
+        "recursos-humanos",
+        "asistencia"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: cálculo de jornada y registro de asistencia\n\n## Resumen\n\nEl módulo ya sabe registrar marcas que no se alteran y calcular cada día las horas, el atraso, el exceso y la ausencia. Las pantallas llegan en las siguientes tareas.\n\n## Descripción\n\n### Contexto\n\nLas tablas de asistencia existían sin código que las usara.\n\n### Porqué\n\nBackoffice, portal, app y cron deben aplicar las mismas reglas.\n\n### Descripción\n\nDos helpers en `vendors/application/functions_commons/`: `FunctionsRrhhJornada`, de cálculo puro, y `FunctionsRrhhAsistencia`, que inserta marcas, verifica su código y recalcula el resumen diario. Probados con 18 pruebas automáticas.\n\n## Contenido del cambio\n\n- Una marca nunca se rechaza por ubicación, turno, permiso o mes cerrado.\n- Reenviar una marca no la duplica.\n- Un turno de noche cuenta en el día en que empieza y los cambios de hora no alteran las horas.\n\n## Notas\n\nSin breaking changes ni acción requerida.\n"
+    },
+    {
+      "filename": "20261231-rrhh-jornada-asistencia-review.md",
+      "title": "\"Recursos Humanos: hora de la plataforma en la asistencia\"",
+      "excerpt": "El cálculo de asistencia usa siempre la hora de la plataforma, aunque el sitio que lo llame esté en otra zona.",
+      "tags": [
+        "recursos-humanos",
+        "asistencia"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: hora de la plataforma en la asistencia\n\n## Resumen\n\nEl cálculo de asistencia usa siempre la hora de la plataforma, aunque el sitio que lo llame esté en otra zona.\n\n## Descripción\n\n### Contexto\n\nRevisión de los helpers de jornada y asistencia, todavía sin pantallas que los usen.\n\n### Porqué\n\nUn sitio sin zona fijada habría guardado las marcas con horas desplazadas.\n\n### Descripción\n\nSe fija la zona en los helpers, se corrige el resumen de los feriados sin turno y se abre la consulta de la jornada de un trabajador para el cron y la app.\n\n## Contenido del cambio\n\n- Las marcas se guardan en hora de Chile.\n- Un feriado sin turno, marcas ni permiso ya no genera resumen.\n- El recálculo informa un error si no pudo guardar.\n\n## Notas\n\nSin breaking changes ni acción requerida.\n"
+    },
+    {
+      "filename": "20261231-rrhh-fechas-y-resumen-trabajador.md",
+      "title": "\"Recursos Humanos: corregidos errores con fechas y con la ficha del trabajador\"",
+      "excerpt": "Las revisiones automáticas detectaron fallos en la primera etapa del módulo.",
+      "tags": [
+        "recursos-humanos",
+        "correcciones"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: corregidos errores con fechas y con la ficha del trabajador\n\n## Descripción\n\n### Contexto\n\nLas revisiones automáticas detectaron fallos en la primera etapa del módulo.\n\n### Porqué\n\nEn ciertos casos la plataforma mostraba un error general en vez de responder correctamente.\n\n### Detalle\n\n- Una fecha con caracteres no válidos ahora se rechaza con un aviso.\n- La actualización del resumen de un trabajador vuelve a funcionar.\n"
+    },
+    {
+      "filename": "20261231-rrhh-evaluaciones.md",
+      "title": "\"Evaluación anual en Recursos Humanos\"",
+      "excerpt": "Recursos Humanos permite definir plantillas de evaluación, abrirlas por trabajador o en bloque, recibir la autoevaluación desde el portal y cerrar la nota.",
+      "tags": [
+        "recursos-humanos",
+        "evaluaciones"
+      ],
+      "date": "2026-12-31",
+      "content": "# Evaluación anual en Recursos Humanos\n\n## Resumen\n\nRecursos Humanos permite definir plantillas de evaluación, abrirlas por trabajador o en bloque, recibir la autoevaluación desde el portal y cerrar la nota.\n\n## Descripción\n\n### Contexto\n\nEl módulo ya tenía las tablas de evaluaciones, pero ninguna pantalla.\n\n### Porqué\n\nHacía falta llevar la evaluación anual dentro de la plataforma, con criterios ponderados y una nota calculada por el servidor.\n\n### Descripción\n\nSe añadieron el controlador y las vistas de evaluaciones, los catálogos de plantillas y criterios, la pestaña en la ficha del trabajador y las pantallas del portal. Las suites de pruebas están escritas y aún sin ejecutar.\n\n## Contenido del cambio\n\nLa persona designada evalúa cada criterio, el sistema calcula la nota ponderada y el trabajador la ve cuando está evaluada.\n\n## Notas\n\nAcción requerida en instalaciones existentes: volver a ejecutar los permisos de evaluaciones de `portal_trabajadores_usuario.sql`.\n"
+    },
+    {
+      "filename": "20261231-rrhh-epp-suites.md",
+      "title": "Recursos Humanos: corrección de pruebas de EPP",
+      "excerpt": "Cuatro pruebas de EPP fallaban por cómo preparaban sus datos. Se corrigieron las suites sin quitar comprobaciones; la aplicación no cambió.",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: corrección de pruebas de EPP\n\n## Descripción\n\nCuatro pruebas de EPP fallaban por cómo preparaban sus datos. Se corrigieron las suites sin quitar comprobaciones; la aplicación no cambió.\n"
+    },
+    {
+      "filename": "20261231-rrhh-epp-bodega.md",
+      "title": "\"Recursos Humanos: elementos de protección con salida de bodega\"",
+      "excerpt": "Entregas de EPP que descuentan stock de bodega, con devoluciones, anulación y propuesta según el cargo. Las pruebas automáticas están escritas y aún no se han ejecutado.",
+      "tags": [
+        "recursos-humanos",
+        "bodegas"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: elementos de protección con salida de bodega\n\n## Resumen\n\nEntregas de EPP que descuentan stock de bodega, con devoluciones, anulación y propuesta según el cargo. Las pruebas automáticas están escritas y aún no se han ejecutado.\n\n## Descripción\n\n### Contexto\n\nLos elementos de protección se entregan desde bodega y había que registrar quién los tiene.\n\n### Porqué\n\nLa entrega y el egreso de bodega deben guardarse juntos o no guardarse.\n\n### Detalle\n\n- Elementos vinculados a productos de bodega y requisitos por cargo, en Configuración.\n- Entrega con stock visible, comprobante en PDF y archivo firmado.\n- Devolución a bodega o desecho; anulación con ingreso compensatorio.\n- La ficha muestra lo entregado y el egreso lo pendiente de devolver.\n- Un curso con capacitaciones realizadas ya no cambia de nombre ni de horas.\n"
+    },
+    {
+      "filename": "20261231-rrhh-egreso-contrato.md",
+      "title": "\"Al egresar un trabajador, su contrato termina\"",
+      "excerpt": "Registrar la salida de un trabajador no cerraba su contrato.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-31",
+      "content": "# Al egresar un trabajador, su contrato termina\n\n## Descripción\n\n### Contexto\n\nRegistrar la salida de un trabajador no cerraba su contrato.\n\n### Porqué\n\nQuedaban contratos vigentes de personas que ya no trabajan.\n\n### Detalle\n\n- El contrato vigente termina en la fecha de salida.\n- Un anexo que debía empezar después se anula.\n"
+    },
+    {
+      "filename": "20261231-rrhh-documentos.md",
+      "title": "\"Carpeta de documentos del trabajador\"",
+      "excerpt": "Cada trabajador tiene sus documentos con vencimiento y archivo cifrado, y la ficha avisa los obligatorios pendientes.",
+      "tags": [
+        "recursos-humanos",
+        "documentos"
+      ],
+      "date": "2026-12-31",
+      "content": "# Carpeta de documentos del trabajador\n\n## Resumen\n\nCada trabajador tiene sus documentos con vencimiento y archivo cifrado, y la ficha avisa los obligatorios pendientes.\n\n## Descripción\n\n### Contexto\n\nEl módulo de Recursos Humanos no tenía dónde guardar la documentación personal.\n\n### Porqué\n\nHay que saber qué documentos faltan o vencieron, y una carta ya emitida no debe cambiar de texto.\n\n### Descripción\n\nTipos de documento configurables (vigencia, obligatorio, visible en el portal), carga con reemplazo del vigente, anulación con motivo y lista en el portal. Además, los tipos de amonestación y las normas usados en cartas emitidas quedan con su texto fijo.\n\n## Contenido del cambio\n\nRR.HH. ve de inmediato qué le falta a cada persona, y cada trabajador puede consultar sus documentos.\n\n## Notas\n\nHay que volver a ejecutar el script de permisos del usuario MySQL del portal. Pruebas automáticas aún sin ejecutar.\n"
+    },
+    {
+      "filename": "20261231-rrhh-documentacion-fase2.md",
+      "title": "Documentación de la fase 2 de Recursos Humanos",
+      "excerpt": "La documentación de Recursos Humanos pasa a reflejar la fase 2: asistencia, EPP, denuncias y la app de trabajadores (TASK-045).",
+      "tags": [
+        "recursos-humanos",
+        "documentacion",
+        "despliegue"
+      ],
+      "date": "2026-12-31",
+      "content": "## Descripción\n\nLa documentación de Recursos Humanos pasa a reflejar la fase 2: asistencia, EPP, denuncias y la app de trabajadores (TASK-045).\n\n- Guía de despliegue en [INSTALLATION.md](../../INSTALLATION.md): scripts `.sql`, actualización del módulo, revocación y reaplicación de permisos MySQL, proxies y carpetas.\n- La API de la app tiene un ejemplo ficticio por ruta.\n- La asistencia de la plataforma no reemplaza el registro legal de asistencia.\n- Cada denuncia admite hasta 5 archivos en total y solo una persona designada cambia la lista de designados.\n"
+    },
+    {
+      "filename": "20261231-rrhh-denuncias-avisos-y-permiso.md",
+      "title": "\"Denuncias: avisos que no se apagan y destinatarias con permiso\"",
+      "excerpt": "Solo cuenta como destinataria de una denuncia la persona designada que además tiene permiso para verlas. Los avisos de cambio de designados y de caso sin destinatarios ya no se pueden desactivar.",
+      "tags": [
+        "recursos-humanos",
+        "seguridad"
+      ],
+      "date": "2026-12-31",
+      "content": "# Denuncias: avisos que no se apagan y destinatarias con permiso\n\n## Resumen\n\nSolo cuenta como destinataria de una denuncia la persona designada que además tiene permiso para verlas. Los avisos de cambio de designados y de caso sin destinatarios ya no se pueden desactivar.\n\n## Descripción\n\n### Contexto\n\nLa auditoría encontró que una designación sin permiso se daba por válida y que los avisos de control se podían apagar.\n\n### Porqué\n\nUn caso podía quedar sin nadie capaz de abrirlo sin que se notara, y los cambios en la lista podían pasar en silencio.\n\n### Descripción\n\nSe exige el permiso al elegir destinatarias y los dos avisos dejan de ser configurables, incluso si ya estaban desactivados.\n\n## Contenido del cambio\n\nAl excluir a alguien de un caso debe quedar otra persona que realmente pueda abrirlo. Si no queda ninguna, se avisa a quienes administran la configuración.\n\n## Notas\n\nLos dos avisos dejan de aparecer en la configuración de correos. Una desactivación o un motor propio guardados antes ya no se aplican.\n"
+    },
+    {
+      "filename": "20261231-rrhh-defectos-navegador-fase2.md",
+      "title": "\"Recursos Humanos: correos de tareas programadas y otros arreglos\"",
+      "excerpt": "Las tareas programadas vuelven a enviar correo, un aviso de denuncia que no sale se reintenta y se corrigen errores en contratos, solicitudes y capacitaciones.",
+      "tags": [
+        "recursos-humanos",
+        "correccion"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: correos de tareas programadas y otros arreglos\n\n## Resumen\n\nLas tareas programadas vuelven a enviar correo, un aviso de denuncia que no sale se reintenta y se corrigen errores en contratos, solicitudes y capacitaciones.\n\n## Descripción\n\n### Contexto\n\nLas pruebas en navegador de la fase 2 encontraron defectos.\n\n### Porqué\n\nImpedían enviar avisos, descargar el contrato o inscribir trabajadores en una capacitación.\n\n### Descripción\n\nCorregidos: envío de correo desde `admin/cron.php`, reintento de avisos, botón de PDF del contrato, fechas de solicitudes, selección múltiple en los formularios, título de los correos y cantidades en los acuses de elementos de protección.\n\n## Contenido del cambio\n\nEl detalle técnico está en `docs/history/2026-12-31_rrhh-defectos-navegador-fase2--developer.md`.\n\n## Notas\n\nSin breaking changes ni acción requerida.\n"
+    },
+    {
+      "filename": "20261231-rrhh-cron-aviso-sin-correo.md",
+      "title": "\"Recursos Humanos: aviso por trabajador sin correo\"",
+      "excerpt": "Un trabajador sin correo válido se quedaba sin comprobante de marca y nadie se enteraba.",
+      "tags": [
+        "recursos-humanos",
+        "asistencia"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: aviso por trabajador sin correo\n\n## Descripción\n\n### Contexto\n\nUn trabajador sin correo válido se quedaba sin comprobante de marca y nadie se enteraba.\n\n### Porqué\n\nRecursos Humanos necesita saberlo para completar el correo.\n\n### Detalle\n\n- El cron de asistencia notifica en el sistema a quienes ven Trabajadores, una sola vez por trabajador.\n- El comprobante no se reintenta.\n- Las pruebas están escritas y aún no se han ejecutado.\n"
+    },
+    {
+      "filename": "20261231-rrhh-cron-aviso-cierre.md",
+      "title": "2026-12-31 — RRHH: pruebas del aviso sin correo",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: pruebas del aviso sin correo\n\n- `rrhhAsistenciaCronTest` en verde.\n"
+    },
+    {
+      "filename": "20261231-rrhh-cron-asistencia.md",
+      "title": "\"Recursos Humanos: cron de asistencia\"",
+      "excerpt": "Tarea programada que entrega comprobantes de marca, avisa marcas faltantes, consolida correcciones, devenga vacaciones y avisa vencimientos. Las pruebas automáticas están escritas y aún no se han ejec…",
+      "tags": [
+        "recursos-humanos",
+        "asistencia"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: cron de asistencia\n\n## Resumen\n\nTarea programada que entrega comprobantes de marca, avisa marcas faltantes, consolida correcciones, devenga vacaciones y avisa vencimientos. Las pruebas automáticas están escritas y aún no se han ejecutado.\n\n## Descripción\n\n### Contexto\n\nSegunda fase del módulo de Recursos Humanos. Las marcas se guardaban, pero nada las procesaba después.\n\n### Porqué\n\nEl trabajador debe recibir un comprobante de cada marca y las reglas con plazo no pueden depender de que alguien abra una pantalla.\n\n### Detalle\n\n- Se ejecuta cada 5 minutos y nace inactivo: se activa en Crones, junto con el de envío de correos.\n- Repetirlo no duplica comprobantes, alertas, devengos ni avisos, y tras detenerse se pone al día.\n- Aplica en su fecha los contratos y anexos aprobados.\n- Los avisos por correo no llevan detalle; el comprobante lleva los datos de la marca.\n"
+    },
+    {
+      "filename": "20261231-rrhh-cron-asistencia-cierre.md",
+      "title": "2026-12-31 — RRHH: cierre de TASK-034",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: cierre de TASK-034\n\n- Corregidas 2 pruebas (segundos trabajados y claves de plantillas). Sin cambios en código productivo.\n- Suites en verde, salvo el rojo aceptado.\n"
+    },
+    {
+      "filename": "20261231-rrhh-correcciones-auditoria-cierre.md",
+      "title": "2026-12-31 — RRHH: cierre de las correcciones de la auditoría",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: cierre de las correcciones de la auditoría\n\n- Corregido un error fatal en las pruebas de la API.\n- `.sql` de intentos de acceso aplicado en desarrollo.\n- Suites en verde, salvo los rojos aceptados.\n"
+    },
+    {
+      "filename": "20261231-rrhh-correcciones-auditoria-app-portal.md",
+      "title": "\"Recursos Humanos: app y portal más resistentes\"",
+      "excerpt": "Se corrigen los hallazgos de la auditoría de la app de asistencia y del portal de trabajadores.",
+      "tags": [
+        "recursos-humanos",
+        "seguridad"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: app y portal más resistentes\n\n## Resumen\n\nSe corrigen los hallazgos de la auditoría de la app de asistencia y del portal de trabajadores.\n\n## Descripción\n\n### Contexto\n\nUna revisión encontró límites incompletos y que bastaba conocer un RUT para bloquear una cuenta.\n\n### Porqué\n\nEl trabajador debe poder entrar y marcar aunque otra persona intente impedirlo.\n\n### Descripción\n\nDetalle en `docs/history/2026-12-31_rrhh-correcciones-auditoria-app-portal--developer.md`. Las suites están sin ejecutar.\n\n## Contenido del cambio\n\nEl bloqueo por claves erradas es por cuenta y red. La app limita las marcas y rechaza las del futuro. El portal funciona\ndetrás de un proxy y no muestra errores. El usuario de base de datos del portal lee menos columnas.\n\n## Notas\n\nEl administrador debe instalar el archivo de actualización `20261231_05`, volver a aplicar los permisos MySQL y declarar\nsus proxies (`PORTAL_PROXIES`, `APP_PROXIES`).\n"
+    },
+    {
+      "filename": "20261231-rrhh-contratos.md",
+      "title": "\"Recursos Humanos: contratos de trabajo\"",
+      "excerpt": "La etapa de Personas tenía preparada la base de datos, sin pantallas.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: contratos de trabajo\n\n## Descripción\n\n### Contexto\n\nLa etapa de Personas tenía preparada la base de datos, sin pantallas.\n\n### Porqué\n\nPara saber qué condiciones rigen para cada trabajador y desde cuándo, y tener el contrato firmado a mano.\n\n### Detalle\n\n- Contratos y anexos, con un solo contrato vigente por persona.\n- Texto a partir de plantillas, en PDF, firmado en papel o electrónicamente.\n- Al activar un contrato se actualizan el cargo, la sede y el tipo de contrato en la ficha.\n- Avisos en los contratos a plazo fijo que superan un año o van en su segunda renovación.\n\n## Pendiente / Notas\n\nFalta probarlo en el navegador y actualizar la base de desarrollo. Aún no se avisa el vencimiento.\n"
+    },
+    {
+      "filename": "20261231-rrhh-contratos-review-vigencia.md",
+      "title": "\"Recursos Humanos: contratos que entran en vigencia en su fecha\"",
+      "excerpt": "Un contrato o anexo con inicio futuro ahora se aprueba antes y se aplica en su fecha. Se corrigen además los hallazgos de la revisión de contratos.",
+      "tags": [
+        "recursos-humanos",
+        "contratos"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: contratos que entran en vigencia en su fecha\n\n## Resumen\n\nUn contrato o anexo con inicio futuro ahora se aprueba antes y se aplica en su fecha. Se corrigen además los hallazgos de la revisión de contratos.\n\n## Descripción\n\n### Contexto\n\nLos contratos solo se podían activar desde su fecha de inicio, y la revisión encontró un choque de identificadores de adjuntos y seis advertencias.\n\n### Porqué\n\nLos contratos y anexos se firman antes de empezar a regir.\n\n### Descripción\n\nEstado «Aprobado», función para que el cron aplique lo vencido, prórroga como anexo, anulación de firmas a medias con nivel 4, y adjuntos con identificadores propios.\n\n## Contenido del cambio\n\nAl aprobar un contrato futuro no cambia nada todavía. Llegada la fecha, termina lo anterior la víspera y se actualiza la ficha.\n\n## Notas\n\nEl cron que lo aplica solo todavía no existe: mientras tanto se usa «Aplicar ahora». La acción «Anular firma a medias» aparece al instalar o actualizar el módulo.\n"
+    },
+    {
+      "filename": "20261231-rrhh-capacitaciones.md",
+      "title": "2026-12-31 — RRHH: capacitaciones",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: capacitaciones\n\n## Descripción\nFaltaban las pantallas de capacitaciones y el aviso de documentos por vencer no llevaba a ningún lado.\n\n- Cursos en Configuración, capacitaciones con inscritos, asistencia, resultado y respaldo, y pestaña en la ficha del trabajador.\n- La vigencia corre solo para quien asistió y aprobó. Una capacitación realizada solo se anula.\n- La notificación de vencimientos enlaza a la ficha del documento o capacitación, o al listado.\n- El portal lee solo las columnas que necesita de las tablas de capacitaciones. Hay que revocar y volver a aplicar sus permisos.\n- Sin cambios de tabla. Pruebas escritas y sin ejecutar.\n"
+    },
+    {
+      "filename": "20261231-rrhh-base-de-personas.md",
+      "title": "\"Recursos Humanos: preparada la base para la etapa de Personas\"",
+      "excerpt": "La primera etapa cubre préstamos y bonificaciones. La segunda agrega contratos, turnos, asistencia, permisos, evaluaciones, documentos, elementos de protección y denuncias.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: preparada la base para la etapa de Personas\n\n## Descripción\n\n### Contexto\n\nLa primera etapa cubre préstamos y bonificaciones. La segunda agrega contratos, turnos, asistencia, permisos, evaluaciones, documentos, elementos de protección y denuncias.\n\n### Porqué\n\nAntes de construir las pantallas hay que crear dónde se guarda la información y quién puede entrar a cada sección.\n\n### Detalle\n\n- Se crearon las estructuras de datos y los permisos de las nuevas secciones.\n- Vienen cargados valores iniciales: tipos de permiso, plantillas base y feriados de 2026 y 2027.\n\n## Pendiente / Notas\n\nLas pantallas todavía no existen. Los feriados deben confirmarse con una fuente oficial.\n"
+    },
+    {
+      "filename": "20261231-rrhh-auditoria-app-portal.md",
+      "title": "2026-12-31 — RRHH: auditoría de seguridad de la app y el portal",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: auditoría de seguridad de la app y el portal\n\n- Sin hallazgos críticos ni altos; 7 hallazgos de severidad media y baja. Sin cambios de código.\n"
+    },
+    {
+      "filename": "20261231-rrhh-asistencia-correcciones.md",
+      "title": "\"Asistencia diaria y correcciones de marcas\"",
+      "excerpt": "Recursos Humanos ya tiene la pantalla de asistencia: una fila por trabajador y día, con entradas, salidas, atrasos y horas de exceso.",
+      "tags": [
+        "recursos-humanos",
+        "asistencia"
+      ],
+      "date": "2026-12-31",
+      "content": "## Descripción\n\nRecursos Humanos ya tiene la pantalla de asistencia: una fila por trabajador y día, con entradas, salidas, atrasos y horas de exceso.\n\n- Las marcas no se editan ni se borran. Si algo está mal, se propone una corrección con su motivo y el trabajador recibe un correo con plazo para oponerse.\n- Las horas extra cuentan solo cuando alguien las autoriza.\n- Se puede recalcular un período, revisar las marcas señaladas y descargar el mes en PDF.\n- Las sedes admiten ubicación y radio.\n- En una licencia médica las observaciones ya no se rechazan: simplemente no se guardan.\n\nLas pruebas automáticas de estos cambios todavía no se han ejecutado.\n"
+    },
+    {
+      "filename": "20261231-rrhh-asistencia-cierre-pruebas.md",
+      "title": "2026-12-31 — RRHH: cierre de TASK-032",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — RRHH: cierre de TASK-032\n\n- Asistencia, correcciones y descarte de observaciones en licencias con las suites en verde, salvo el rojo aceptado.\n"
+    },
+    {
+      "filename": "20261231-rrhh-app-lectura-sede-contrato.md",
+      "title": "\"La app de trabajadores usa la sede del contrato en sus feriados\"",
+      "excerpt": "La cuenta de base de datos de la app puede leer, por columnas, lo necesario para conocer la sede del contrato. Sin acceso al sueldo.",
+      "tags": [
+        "recursos-humanos",
+        "seguridad"
+      ],
+      "date": "2026-12-31",
+      "content": "# La app de trabajadores usa la sede del contrato en sus feriados\n\n## Resumen\n\nLa cuenta de base de datos de la app puede leer, por columnas, lo necesario para conocer la sede del contrato. Sin acceso al sueldo.\n\n## Descripción\n\n### Contexto\n\nLa app no podía leer los contratos y usaba la sede de la ficha del trabajador.\n\n### Porqué\n\nLos feriados locales del turno podían corresponder a otra sede.\n\n### Descripción\n\nSe agregó un permiso de lectura de seis columnas de `rrhh_contratos` al script de la cuenta `app_trabajadores`.\n\n## Contenido del cambio\n\nEl turno que muestra la app aplica los feriados de la sede del contrato vigente en cada fecha.\n\n## Notas\n\nAcción requerida en instalaciones existentes: el administrador debe ejecutar, con su base de datos y su host:\n\n```sql\nGRANT SELECT (`idContrato`, `idTrabajador`, `idSede`, `idEstadoContrato`, `FechaInicio`, `FechaTermino`) ON `<BASE_DE_DATOS>`.`rrhh_contratos` TO 'app_trabajadores'@'localhost';\n```\n"
+    },
+    {
+      "filename": "20261231-rrhh-api-app-turnos-empezados.md",
+      "title": "\"Recursos Humanos: API para la app de asistencia\"",
+      "excerpt": "Nueva API para marcar asistencia desde el teléfono con la cuenta del portal. Los turnos ya empezados dejan de poder cambiarse.",
+      "tags": [
+        "recursos-humanos",
+        "asistencia"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: API para la app de asistencia\n\n## Resumen\n\nNueva API para marcar asistencia desde el teléfono con la cuenta del portal. Los turnos ya empezados dejan de poder cambiarse.\n\n## Descripción\n\n### Contexto\n\nNo había un sitio para la app, y editar un turno empezado cambiaba días pasados.\n\n### Porqué\n\nLos trabajadores necesitan marcar desde el teléfono, y la asistencia ya transcurrida no debe reescribirse.\n\n### Descripción\n\nSe creó `sites_portal_trabajadores_aplication` y se restringió la edición en Turnos. Detalle en\n`docs/history/2026-12-31_rrhh-task-035-api-app-turnos-empezados--developer.md`. Las suites están escritas, sin ejecutar.\n\n## Contenido del cambio\n\nLa app permite entrar, marcar (también sin señal) y consultar marcas y resumen. Las marcas no se pueden modificar.\nPara cambiar el turno de alguien que ya lo empezó se crea una asignación nueva.\n\n## Notas\n\nEl administrador debe crear el usuario MySQL (`app_trabajadores_usuario.sql`), configurar el `.env` del sitio, publicar\nsolo `public/` por HTTPS y encender la app en Configuración de Personas.\n"
+    },
+    {
+      "filename": "20261231-rrhh-amonestaciones.md",
+      "title": "\"Amonestaciones en Recursos Humanos\"",
+      "excerpt": "El módulo tenía las tablas de amonestaciones, sin pantallas.",
+      "tags": [
+        "recursos-humanos",
+        "amonestaciones"
+      ],
+      "date": "2026-12-31",
+      "content": "# Amonestaciones en Recursos Humanos\n\n## Descripción\n\n### Contexto\n\nEl módulo tenía las tablas de amonestaciones, sin pantallas.\n\n### Porqué\n\nHacía falta emitir las cartas, entregarlas y recibir los descargos dentro de la plataforma.\n\n### Detalle\n\nSe añadieron el controlador y las vistas, los tipos de amonestación y las normas del reglamento en Configuración, y la pantalla del portal. Además, las evaluaciones ya no se abren con el plazo de autoevaluación vencido. Las suites están escritas y sin ejecutar.\n\n## Contenido\n\nUna carta nace como borrador, se emite y desde entonces solo se puede anular con motivo. El trabajador la ve en el portal y puede presentar descargos al dar acuse.\n"
+    },
+    {
+      "filename": "20261231-rrhh-almacenamiento-compartido.md",
+      "title": "\"Archivos del portal de trabajadores en una carpeta privada compartida\"",
+      "excerpt": "La carpeta de los archivos sellados del portal ahora se puede configurar, para que portal y backoffice la compartan con usuarios distintos del mismo grupo o desde una carpeta de red.",
+      "tags": [
+        "recursos-humanos",
+        "seguridad"
+      ],
+      "date": "2026-12-31",
+      "content": "# Archivos del portal de trabajadores en una carpeta privada compartida\n\n## Resumen\n\nLa carpeta de los archivos sellados del portal ahora se puede configurar, para que portal y backoffice la compartan con usuarios distintos del mismo grupo o desde una carpeta de red.\n\n## Descripción\n\n### Contexto\n\nLos archivos se guardaban dentro del proyecto con permisos que solo servían si ambos sitios ejecutaban PHP con el mismo usuario.\n\n### Porqué\n\nPermitir usuarios separados o almacenamiento en red.\n\n### Descripción\n\nNueva variable `PORTAL_TRABAJADORES_STORAGE` en el `.env` del backoffice y del portal. Carpetas 2770 y archivos 0660. Se rechazan rutas relativas, inexistentes, dentro del proyecto o publicadas por el sitio.\n\n## Contenido del cambio\n\nSin configurar, todo sigue en `sites_portal_trabajadores/storage`.\n\n## Notas\n\nCon usuarios PHP distintos hay que crear el grupo común y ajustar los permisos de lo ya guardado; si se cambia de carpeta, copiar los archivos existentes. Pasos en `INSTALLATION.md` §6.5.\n"
+    },
+    {
+      "filename": "20261231-riesgo-cancelacion-spec-pliegue.md",
+      "title": "2026-12-31 — Spec de riesgo de cancelacion",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — Spec de riesgo de cancelacion\n\n- `projects/informes-predictivos-phpml`: la regla de tasas de entrenamiento pasa de leave-one-out a fuera de pliegue (aprobado).\n"
+    },
+    {
+      "filename": "20261231-reservas-pruebas-en-rojo.md",
+      "title": "\"Reservas: validaciones y correcciones en espacios y servicios\"",
+      "excerpt": "Las reservas de espacios y de servicios rechazan datos mal formados, aplican reglas que faltaban y corrigen varios errores de edición e historial.",
+      "tags": [
+        "reservas",
+        "correccion"
+      ],
+      "date": "2026-12-31",
+      "content": "# Reservas: validaciones y correcciones en espacios y servicios\n\n## Resumen\n\nLas reservas de espacios y de servicios rechazan datos mal formados, aplican reglas que faltaban y corrigen varios errores de edición e historial.\n\n## Descripción\n\n### Contexto\n\nVarias pruebas automáticas de ambos módulos estaban en rojo.\n\n### Porqué\n\nHabía formularios que respondían con error interno y reglas de negocio que no se cumplían.\n\n### Descripción\n\nSe corrigieron controladores, algunas vistas y el bloque de inicio. Detalle en `docs/history/2026-12-31_reservas-pruebas-en-rojo--developer.md`.\n\n## Contenido del cambio\n\nNo se asigna un cliente o trabajador inactivo, ni un documento de facturación de otro cliente; los textos opcionales se pueden borrar; cambiar la comuna actualiza el total; el riesgo de cancelación vuelve a distinguir los casos.\n\n## Notas\n\nSin cambios de base de datos. Algunas operaciones antes admitidas ahora se rechazan.\n"
+    },
+    {
+      "filename": "20261231-pruebas-por-task.md",
+      "title": "\"Cada tarea prueba solo lo que construye\"",
+      "excerpt": "Cada tarea terminaba revisando el módulo entero.",
+      "tags": [
+        "pruebas",
+        "rendimiento"
+      ],
+      "date": "2026-12-31",
+      "content": "# Cada tarea prueba solo lo que construye\n\n## Descripción\n\n### Contexto\n\nCada tarea terminaba revisando el módulo entero.\n\n### Porqué\n\nEra lento y repetía comprobaciones sin relación con la tarea.\n\n### Detalle\n\n- Cada tarea revisa solo lo que creó o cambió.\n- El módulo completo se revisa al cerrar cada etapa, o antes si el cambio afecta a partes compartidas.\n"
+    },
+    {
+      "filename": "20261231-portal-trabajadores-menu-escritorio.md",
+      "title": "\"Portal de trabajadores: el menú vuelve a caber en escritorio\"",
+      "excerpt": "En pantallas de escritorio, las últimas opciones del menú quedaban fuera de la vista. Ahora el menú se reparte en líneas bajo el nombre del portal y la opción activa se lee en blanco.",
+      "tags": [
+        "portal-trabajadores",
+        "interfaz"
+      ],
+      "date": "2026-12-31",
+      "content": "# Portal de trabajadores: el menú vuelve a caber en escritorio\n\n## Resumen\n\nEn pantallas de escritorio, las últimas opciones del menú quedaban fuera de la vista. Ahora el menú se reparte en líneas bajo el nombre del portal y la opción activa se lee en blanco.\n\n## Descripción\n\n### Contexto\n\nEl menú del portal fue ganando opciones hasta no caber en una sola fila.\n\n### Porqué\n\nEntre 992 y 1920 px no se podía llegar a opciones como Denuncias, Cambiar clave o Salir sin desplazar la página en horizontal. Además, la opción activa aparecía oscura sobre fondo azul.\n\n### Detalle\n\n- Desde 992 px, con la sesión iniciada, el menú ocupa su propia zona y salta de línea cuando hace falta.\n- La opción activa se muestra en blanco y subrayada, también en el menú móvil.\n- La disposición en móvil no cambia.\n\nSe comprobó en navegador con una maqueta de la cabecera, no con el portal en funcionamiento.\n"
+    },
+    {
+      "filename": "20261231-pendientes-prestamos-contrato-vencimientos.md",
+      "title": "\"Recursos Humanos: préstamos en el móvil, botón Contrato y avisos de vencimientos\"",
+      "excerpt": "Había tres fallos anotados en Recursos Humanos y el portal de trabajadores.",
+      "tags": [
+        "recursos-humanos",
+        "portal-trabajadores"
+      ],
+      "date": "2026-12-31",
+      "content": "# Recursos Humanos: préstamos en el móvil, botón Contrato y avisos de vencimientos\n\n## Descripción\n\n### Contexto\n\nHabía tres fallos anotados en Recursos Humanos y el portal de trabajadores.\n\n### Porqué\n\nMolestaban al usar el teléfono, confundían al pedir un contrato y podían perder un aviso.\n\n### Detalle\n\n- Préstamos y Solicitudes del portal ya no se desplazan hacia el lado en el teléfono.\n- Si el contrato no se puede generar, se ve un aviso con el motivo en vez de un texto técnico.\n- Si falla el aviso de vencimientos a Recursos Humanos, se vuelve a intentar sin repetir el correo al trabajador.\n- Las pruebas se ejecutaron; dos estaban mal escritas y ya pasan.\n"
+    },
+    {
+      "filename": "20261231-crm-documental-maquinas-pruebas-en-rojo.md",
+      "title": "\"Correcciones en CRM, gestión documental y máquinas\"",
+      "excerpt": "Se cierran transacciones que quedaban abiertas al rechazar una operación y se agrega la ubicación de las máquinas en instalaciones anteriores.",
+      "tags": [
+        "correcciones",
+        "pruebas"
+      ],
+      "date": "2026-12-31",
+      "content": "# Correcciones en CRM, gestión documental y máquinas\n\n## Resumen\n\nSe cierran transacciones que quedaban abiertas al rechazar una operación y se agrega la ubicación de las máquinas en instalaciones anteriores.\n\n## Descripción\n\n### Contexto\n\nLa última pasada de pruebas tenía fallos en CRM, gestión documental, máquinas y la plataforma.\n\n### Porqué\n\nVarios correspondían a defectos reales del código.\n\n### Descripción\n\nDetalle técnico en `docs/history/2026-12-31_crm-documental-maquinas-pruebas-en-rojo--developer.md`.\n\n## Contenido del cambio\n\nLas notificaciones del CRM y los componentes de máquinas rechazan los datos inválidos sin dejar operaciones a medias; crear un documento incompleto ya no genera avisos internos.\n\n## Notas\n\nInstalar `20261231_01_maquinas_ubicacion.sql` desde Plataforma > Actualizador de Base de Datos.\n"
+    },
+    {
+      "filename": "20261231-correccion-rojos-suites-convertidas.md",
+      "title": "Pruebas convertidas: corregidos los cinco fallos",
+      "excerpt": "La primera ejecución de las suites pasadas a PHPUnit dejó cinco pruebas en rojo.",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# Pruebas convertidas: corregidos los cinco fallos\n\n## Descripción\n\n### Contexto\n\nLa primera ejecución de las suites pasadas a PHPUnit dejó cinco pruebas en rojo.\n\n### Porqué\n\nHabía que saber si eran defectos de la aplicación o de las pruebas.\n\n### Descripción\n\nLas cinco eran de las pruebas: expectativas mal trasladadas o datos de prueba incompletos. Se corrigieron sin quitar exigencias y pasan con `--fallidas`. Queda la pasada completa de comprobación.\n"
+    },
+    {
+      "filename": "20261231-conversion-suites-antiguas-a-phpunit.md",
+      "title": "\"Veinte suites antiguas pasan a PHPUnit\"",
+      "excerpt": "Veinte suites Testing.php de recursos humanos, reservas de servicios, plataforma, sistema y el portal de trabajadores pasan al formato PHPUnit. Aún no se han ejecutado.",
+      "tags": [
+        "pruebas",
+        "phpunit"
+      ],
+      "date": "2026-12-31",
+      "content": "# Veinte suites antiguas pasan a PHPUnit\n\n## Resumen\n\nVeinte suites `*Testing.php` de recursos humanos, reservas de servicios, plataforma, sistema y el portal de trabajadores pasan al formato PHPUnit. Aún no se han ejecutado.\n\n## Descripción\n\n### Contexto\n\nEl proyecto sustituye sus suites propias por PHPUnit (ADR-0060). Quedaban suites antiguas recién editadas, y las del portal de trabajadores no las ejecutaba el lanzador de pruebas.\n\n### Porqué\n\nTener una sola forma de probar y que lo escrito se ejecute de verdad.\n\n### Descripción\n\nCada caso antiguo se cubrió con una regla común, una prueba heredada o una nueva, o se descartó con motivo. Las pruebas del portal de trabajadores viven ahora en el módulo de recursos humanos. La tabla de correspondencia está en `docs/history/2026-12-31_conversion-suites-antiguas-a-phpunit--tester.md`.\n\n## Contenido del cambio\n\nSolo cambian pruebas. Se añade además la comprobación de las actualizaciones de base de datos 04, 06 y 07 de recursos humanos.\n\n## Notas\n\nSin breaking changes. Queda pendiente ejecutar las suites.\n"
+    },
+    {
+      "filename": "20261231-ciclo-de-pruebas-con-tope.md",
+      "title": "\"Las pruebas siguen un orden fijo y tienen un límite\"",
+      "excerpt": "El sistema de pruebas cuenta cuántas veces se revisa cada módulo, repite solo lo que falló y se detiene al llegar a un límite.",
+      "tags": [
+        "pruebas",
+        "rendimiento"
+      ],
+      "date": "2026-12-31",
+      "content": "# Las pruebas siguen un orden fijo y tienen un límite\n\n## Resumen\n\nEl sistema de pruebas cuenta cuántas veces se revisa cada módulo, repite solo lo que falló y se detiene al llegar a un límite.\n\n## Descripción\n\n### Contexto\n\nUn módulo llegó a revisarse entero más de 70 veces en una misma tarea. Tras cada corrección se repetía todo, y nada indicaba cuándo parar.\n\n### Porqué\n\nRepetir pruebas que ya pasaban gasta tiempo y recursos. Hacía falta un orden claro y un final.\n\n### Descripción\n\n- Se prueba todo el módulo una vez y se corrigen los errores.\n- Después se repiten solo las pruebas que fallaron.\n- Cuando pasan, se prueba todo otra vez y el trabajo se da por cerrado.\n- Cada módulo admite 3 revisiones completas y 5 rondas de corrección por petición. Al agotarse, el sistema no ejecuta nada más y se informa de lo que queda pendiente.\n- Al final de cada ejecución se ve el contador y el paso siguiente.\n\n## Contenido del cambio\n\n- Herramienta de pruebas y normas de trabajo del equipo.\n- La aplicación no cambia.\n\n## Pendiente / Notas\n\n- El límite solo se amplía con autorización expresa.\n- La comprobación con errores introducidos a propósito, que era la más costosa, se hace solo cuando se pide.\n"
+    },
+    {
+      "filename": "20261231-borrado-archivos-pruebas.md",
+      "title": "2026-12-31 — Seguridad: pruebas del borrado central de archivos",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — Seguridad: pruebas del borrado central de archivos\n\n- Sin fallos atribuibles al cambio. Quedan rojos en otros módulos, sin diagnosticar.\n"
+    },
+    {
+      "filename": "20261231-borrado-archivos-correccion-central.md",
+      "title": "Al quitar un archivo solo se borra el de la ficha",
+      "excerpt": "Al quitar la imagen o el archivo de un registro, la plataforma borraba la ruta que llegaba en la petición. Ahora la lee del propio registro antes de limpiarlo, por lo que no se puede borrar el archivo…",
+      "tags": [
+        "seguridad",
+        "archivos"
+      ],
+      "date": "2026-12-31",
+      "content": "## Descripción\n\nAl quitar la imagen o el archivo de un registro, la plataforma borraba la ruta que llegaba en la petición. Ahora la lee del propio registro antes de limpiarlo, por lo que no se puede borrar el archivo de otra ficha.\n\n- Si el registro no existe, la operación devuelve error.\n- El almacenamiento local y SFTP no borra nombres que empiecen por punto, como `.htaccess`.\n- Las pantallas no cambian.\n\nLas suites de pruebas todavía no se han ejecutado.\n"
+    },
+    {
+      "filename": "20261231-bodegas-pruebas-en-rojo.md",
+      "title": "\"Bodegas: borrado de imágenes seguro y errores corregidos\"",
+      "excerpt": "Al borrar la imagen de una bodega solo se elimina la suya. Además se corrigen rechazos, cantidades mal interpretadas e informes con más de 25 bodegas.",
+      "tags": [
+        "bodegas",
+        "seguridad"
+      ],
+      "date": "2026-12-31",
+      "content": "# Bodegas: borrado de imágenes seguro y errores corregidos\n\n## Resumen\n\nAl borrar la imagen de una bodega solo se elimina la suya. Además se corrigen rechazos, cantidades mal interpretadas e informes con más de 25 bodegas.\n\n## Descripción\n\n### Contexto\n\nEl módulo de bodegas tenía siete pruebas en rojo.\n\n### Porqué\n\nUna petición manipulada podía borrar del servidor una imagen ajena, y otras provocaban errores o movían stock que no correspondía.\n\n### Descripción\n\n- El borrado de imagen comprueba el nombre contra la base de datos.\n- Los datos enviados como lista se rechazan en lugar de fallar o contar como 1.\n- Las operaciones rechazadas cierran su transacción.\n- Los informes de stock ignoran las bodegas sin columna de stock.\n\n## Contenido del cambio\n\nEl módulo responde con un rechazo claro ante datos inválidos y los informes siguen funcionando aunque existan más de 25 bodegas.\n\n## Notas\n\nSin cambios de base de datos. Las bodegas sin columna de stock no aparecen en la tabla del informe de productos.\n"
+    },
+    {
+      "filename": "20261231-bodegas-pruebas-en-rojo-cierre.md",
+      "title": "2026-12-31 — Bodegas: suites en verde",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — Bodegas: suites en verde\n\n- Pasada completa del módulo sin rojos propios.\n"
+    },
+    {
+      "filename": "20261231-automatizaciones-widget-fallos-secretos.md",
+      "title": "\"Automatizaciones: secretos tapados en el widget de últimos fallos\"",
+      "excerpt": "El detalle, el listado y el Excel de ejecuciones ya tapaban las variables secretas en el mensaje de error. El widget de últimas ejecuciones fallidas de la pantalla principal no.",
+      "tags": [
+        "automatizaciones",
+        "seguridad"
+      ],
+      "date": "2026-12-31",
+      "content": "# Automatizaciones: secretos tapados en el widget de últimos fallos\n\n## Descripción\n\n### Contexto\n\nEl detalle, el listado y el Excel de ejecuciones ya tapaban las variables secretas en el mensaje de error. El widget de últimas ejecuciones fallidas de la pantalla principal no.\n\n### Porqué\n\nUn valor marcado como secreto podía verse en la pantalla principal.\n\n### Detalle\n\nEl widget enmascara el mensaje antes de recortarlo a 80 caracteres. Se añadió una prueba, todavía sin ejecutar porque el ciclo de pruebas del módulo estaba cerrado.\n"
+    },
+    {
+      "filename": "20261231-automatizaciones-preseleccion-aviso.md",
+      "title": "\"Automatizaciones: el resumen conserva los avisos de un workflow\"",
+      "excerpt": "Al reabrir un workflow vuelven a verse los destinatarios del aviso y el workflow de error, y guardar ya no los borra.",
+      "tags": [
+        "automatizaciones",
+        "correccion"
+      ],
+      "date": "2026-12-31",
+      "content": "# Automatizaciones: el resumen conserva los avisos de un workflow\n\n## Resumen\n\nAl reabrir un workflow vuelven a verse los destinatarios del aviso y el workflow de error, y guardar ya no los borra.\n\n## Descripción\n\n### Contexto\n\nAmbos campos aparecían vacíos en el resumen aunque estuvieran configurados.\n\n### Porqué\n\nGuardar la pantalla sin tocar nada borraba la configuración de avisos.\n\n### Descripción\n\nEl valor preseleccionado usa ahora el mismo identificador cifrado que la opción de la lista. La protección de los identificadores no cambia. Se añadió una prueba, pendiente de ejecutar.\n\n## Contenido del cambio\n\nQuien edita un workflow puede guardar otros datos sin perder a quién se avisa si falla.\n\n## Notas\n\nRevisar los workflows que se hayan guardado desde el resumen: puede que haya que volver a elegir sus destinatarios y su workflow de error.\n"
+    },
+    {
+      "filename": "20261231-automatizaciones-listado-secretos-ruta-retirada.md",
+      "title": "\"Automatizaciones: secretos tapados en el listado y el Excel de ejecuciones\"",
+      "excerpt": "El listado y la exportación a Excel de ejecuciones tapan ahora las variables secretas en el mensaje de error, igual que el detalle. La ruta retirada de disparadores sigue exigiendo token por POST.",
+      "tags": [
+        "automatizaciones",
+        "seguridad"
+      ],
+      "date": "2026-12-31",
+      "content": "# Automatizaciones: secretos tapados en el listado y el Excel de ejecuciones\n\n## Resumen\n\nEl listado y la exportación a Excel de ejecuciones tapan ahora las variables secretas en el mensaje de error, igual que el detalle. La ruta retirada de disparadores sigue exigiendo token por POST.\n\n## Descripción\n\n### Contexto\n\nSolo el detalle de una ejecución volvía a tapar las variables marcadas como secretas. La especificación pedía un aviso 410 por GET y POST en la ruta retirada, pero por POST respondía 419.\n\n### Porqué\n\nUn valor marcado como secreto después de la ejecución se veía en el listado y en el Excel. Sobre la ruta retirada se decidió no quitarle el control CSRF.\n\n### Descripción\n\nEl mensaje de error se enmascara antes de recortarse (`automatizacionesEjecuciones.php`), con una prueba nueva. La especificación y la prueba de la ruta retirada describen ahora 410 por GET y 419 por POST sin token.\n\n## Contenido del cambio\n\nQuien consulte o exporte el historial ya no ve en el mensaje de error el valor de una variable secreta.\n\n## Notas\n\nSin breaking changes ni acción requerida. El widget de últimas ejecuciones fallidas todavía muestra el mensaje sin enmascarar.\n"
+    },
+    {
+      "filename": "20261231-automatizaciones-detalle-secretos.md",
+      "title": "\"El detalle de una ejecución ya no muestra variables secretas\"",
+      "excerpt": "Si una variable se marcaba como secreta después de ejecutar un flujo, su valor seguía visible en el detalle de esa ejecución. Ahora se muestra como [secreto].",
+      "tags": [
+        "automatizaciones",
+        "seguridad"
+      ],
+      "date": "2026-12-31",
+      "content": "# El detalle de una ejecución ya no muestra variables secretas\n\n## Resumen\n\nSi una variable se marcaba como secreta después de ejecutar un flujo, su valor seguía visible en el detalle de esa ejecución. Ahora se muestra como `[secreto]`.\n\n## Descripción\n\n### Contexto\n\nEl motor tapa los secretos al guardar cada ejecución. El detalle volvía a filtrar los datos, pero sin conocer los secretos vigentes.\n\n### Porqué\n\nEl valor de una variable marcada secreta más tarde quedaba a la vista de quien abriera el detalle.\n\n### Descripción\n\n`automatizacionesEjecuciones.php` carga las variables secretas antes de pintar el detalle y enmascara entradas, salidas y textos de error. La suite de ejecuciones pasa (27 pruebas, 0 fallos).\n\n## Contenido del cambio\n\nEl historial de ejecuciones respeta la marca de secreto aunque se ponga después. Las variables de menos de 8 caracteres no se enmascaran, igual que antes.\n\n## Notas\n\nSin breaking changes ni acción requerida. Sigue pendiente la respuesta de la ruta retirada `POST /automatizaciones/trigger` (419 en lugar de 410).\n"
+    },
+    {
+      "filename": "20261231-auditoria-borrado-archivos.md",
+      "title": "2026-12-31 — Seguridad: auditoría del borrado de archivos",
+      "excerpt": "",
+      "tags": [],
+      "date": "2026-12-31",
+      "content": "# 2026-12-31 — Seguridad: auditoría del borrado de archivos\n\n- 7 pantallas permiten borrar archivos ajenos. Sin cambios de código.\n"
+    },
+    {
+      "filename": "20261231-adr-rrhh-aceptados.md",
+      "title": "\"Aprobado el diseño de la app de asistencia y de las liquidaciones\"",
+      "excerpt": "El módulo de Recursos Humanos terminó su primera etapa. Las dos siguientes dependían de dos decisiones de diseño sin aprobar.",
+      "tags": [
+        "recursos-humanos",
+        "decisiones"
+      ],
+      "date": "2026-12-31",
+      "content": "# Aprobado el diseño de la app de asistencia y de las liquidaciones\n\n## Descripción\n\n### Contexto\n\nEl módulo de Recursos Humanos terminó su primera etapa. Las dos siguientes dependían de dos decisiones de diseño sin aprobar.\n\n### Porqué\n\nSin esa aprobación no podía empezar la etapa de Personas, ni más adelante la de Sueldos.\n\n### Detalle\n\n- La app de asistencia tendrá su propio acceso, con la misma cuenta del portal, y las marcas registradas no se podrán alterar.\n- Los valores legales de sueldos se cargarán y validarán cada mes, y una liquidación aprobada no se modificará: se creará una nueva versión.\n\n## Pendiente / Notas\n\nAntes de construir la etapa de Sueldos, un contador o abogado laboral debe validar sus reglas.\n"
+    },
+    {
+      "filename": "20261230-skills-tareas-y-suites-formularios.md",
+      "title": "\"Guías y tareas alineadas con los campos estándar\"",
+      "excerpt": "Las guías de trabajo y las tareas pendientes de Recursos Humanos piden ahora usar la librería de formularios. No cambia ninguna pantalla.",
+      "tags": [
+        "formularios",
+        "documentacion"
+      ],
+      "date": "2026-12-30",
+      "content": "# Guías y tareas alineadas con los campos estándar\n\n## Resumen\n\nLas guías de trabajo y las tareas pendientes de Recursos Humanos piden ahora usar la librería de formularios. No cambia ninguna pantalla.\n\n## Pendiente\n\nDecidir cómo hacer los formularios del portal de trabajadores (TASK-036, 038, 039, 040, 043 y 052), que queda fuera de los módulos.\n"
+    },
+    {
+      "filename": "20261230-rrhh-task-027-cierre-fase-1.md",
+      "title": "\"Recursos Humanos: cierre de la fase 1\"",
+      "excerpt": "La fase 1 (Bienestar) quedó cerrada: fichas, préstamos, bonificaciones, liquidaciones, informes, correos y portal de trabajadores.",
+      "tags": [
+        "recursos-humanos",
+        "cierre"
+      ],
+      "date": "2026-12-30",
+      "content": "# Recursos Humanos: cierre de la fase 1\n\n## Resumen\n\nLa fase 1 (Bienestar) quedó cerrada: fichas, préstamos, bonificaciones, liquidaciones, informes, correos y portal de trabajadores.\n\n## Resultado de la revisión\n\n- El módulo y los portales pasan sus pruebas.\n- Instalar, actualizar, desinstalar y reinstalar funcionan en una base vacía.\n- Se corrigieron formularios que no usaban los campos estándar de la plataforma.\n\n## Pendiente antes de usar en producción\n\n- Recorrer las pantallas en navegador y guardar cada formulario.\n- Probar el envío real de correo y activar los crons.\n- Aplicar el usuario MySQL del portal, dar escritura a sus carpetas y configurar su `.env`.\n\n## Aviso\n\nEn Observaciones y Comprobante del egreso el teclado ya no admite algunos símbolos (por ejemplo `#`, `$`, `%`), como en el resto de campos de texto de la plataforma.\n"
+    },
+    {
+      "filename": "20261230-rrhh-task-026-documentacion.md",
+      "title": "\"Recursos Humanos: documentación de la fase 1\"",
+      "excerpt": "Se documentó el módulo de Recursos Humanos y el portal de trabajadores: uso, reglas, crons, instalación, variables de entorno, clave de sellado y usuario MySQL.",
+      "tags": [
+        "recursos-humanos",
+        "documentacion"
+      ],
+      "date": "2026-12-30",
+      "content": "# Recursos Humanos: documentación de la fase 1\n\n## Resumen\n\nSe documentó el módulo de Recursos Humanos y el portal de trabajadores: uso, reglas, crons, instalación, variables de entorno, clave de sellado y usuario MySQL.\n\n## Dónde leer\n\n- `admin/app/modules/recursosHumanos/README.md`\n- `sites_portal_trabajadores/README.md`\n"
+    },
+    {
+      "filename": "20261230-rrhh-task-025-auditoria-seguridad.md",
+      "title": "\"Recursos Humanos: auditoría de seguridad de la fase 1\"",
+      "excerpt": "Se auditó el módulo y el portal de trabajadores. No hubo hallazgos críticos; se corrigieron uno alto, dos medios y los bajos de código.",
+      "tags": [
+        "recursos-humanos",
+        "seguridad"
+      ],
+      "date": "2026-12-30",
+      "content": "# Recursos Humanos: auditoría de seguridad de la fase 1\n\n## Resumen\n\nSe auditó el módulo y el portal de trabajadores. No hubo hallazgos críticos; se corrigieron uno alto, dos medios y los bajos de código.\n\n## Cambios que se notan\n\n- **Todos los sitios:** los límites de intentos ahora duran lo declarado. Antes, una llamada con ventana corta borraba los de 15 minutos o 1 hora.\n- **Todos los sitios:** los registros de errores de base de datos ya no guardan los valores (RUT, correos).\n- **Portal de trabajadores:** pedir un código tarda al menos 4 segundos, exista o no la cuenta.\n- **Portal de trabajadores:** la clave nueva no puede contener el RUT.\n\n## Antes de desplegar\n\n- Aplicar el GRANT nuevo; si el usuario ya existe, revocar antes sus permisos.\n- Dar escritura a `storage/` del portal y configurar `PORTAL_BOX_PUBLIC`.\n\n## Pendiente\n\nProbar las pantallas en navegador y el envío real de correo.\n"
+    },
+    {
+      "filename": "20261230-rrhh-task-024-avisos.md",
+      "title": "\"Recursos Humanos: avisos al trabajador\"",
+      "excerpt": "El trabajador recibe un correo cuando se aprueba o rechaza su préstamo y cuando se paga una bonificación, también si se abona directo a un préstamo.",
+      "tags": [
+        "recursos-humanos",
+        "correo"
+      ],
+      "date": "2026-12-30",
+      "content": "# Recursos Humanos: avisos al trabajador\n\n## Resumen\n\nEl trabajador recibe un correo cuando se aprueba o rechaza su préstamo y cuando se paga una bonificación, también si se abona directo a un préstamo.\n\n## Cómo funciona\n\n- El correo queda en la cola junto con la operación: si la operación no se guarda, no hay aviso.\n- No incluye montos, motivos ni el nombre del beneficio.\n- Sin correo válido la operación se realiza igual y la pantalla lo informa.\n- Las tres plantillas se pueden personalizar o apagar en Plataforma, como las demás.\n\n## Pendiente\n\nProbar el envío real y las pantallas en navegador.\n"
+    },
+    {
+      "filename": "20261230-rrhh-task-023-cierres.md",
+      "title": "\"Recursos Humanos: cierre mensual\"",
+      "excerpt": "Nueva pantalla Cierres para cerrar un mes y, si hace falta, reabrirlo.",
+      "tags": [
+        "recursos-humanos",
+        "cierres"
+      ],
+      "date": "2026-12-30",
+      "content": "# Recursos Humanos: cierre mensual\n\n## Resumen\n\nNueva pantalla Cierres para cerrar un mes y, si hace falta, reabrirlo.\n\n## Cómo funciona\n\n- Un mes cerrado no admite operaciones con fecha en él.\n- No se cierra un mes futuro ni uno con liquidaciones abiertas o conciliadas. El mes en curso sí se puede cerrar.\n- Reabrir exige nivel 4 y un motivo. Un mes reabierto se puede volver a cerrar.\n- Al ver un mes aparece el historial completo de cierres y reaperturas.\n\n## Pendiente\n\nProbar la pantalla en navegador.\n"
+    },
+    {
+      "filename": "20261230-rrhh-task-022-informe-mora.md",
+      "title": "\"Recursos Humanos: informe de mora y aviso\"",
+      "excerpt": "Nuevo informe de mora y aviso automático cuando hay cuotas de préstamos que entran en mora.",
+      "tags": [
+        "recursos-humanos",
+        "mora",
+        "informes"
+      ],
+      "date": "2026-12-30",
+      "content": "# Recursos Humanos: informe de mora y aviso\n\n## Resumen\n\nNuevo informe de mora y aviso automático cuando hay cuotas de préstamos que entran en mora.\n\n## Informe\n\n- Una fila por préstamo con cuotas vencidas, repartidas en 1 a 30, 31 a 60, 61 a 90 y más de 90 días.\n- Filtros por trabajador, sede y tipo de préstamo, detalle de las cuotas y exportación a Excel.\n- En préstamos en UF, sin la UF del día los montos en pesos quedan vacíos y se avisa.\n\n## Aviso\n\nEl proceso diario de avisos notifica a quienes tienen permiso sobre el informe cuántas cuotas entraron en mora, sin montos ni nombres. Cada cuota se avisa una sola vez.\n\n## Para instalaciones ya en uso\n\nInstalar en Plataforma > Actualizador de Base de Datos el archivo `20261230_01_recursosHumanos_informe_mora_detalle.sql`, que habilita el detalle.\n"
+    },
+    {
+      "filename": "20261230-rrhh-task-021-egreso.md",
+      "title": "\"Recursos Humanos: egreso y reincorporación\"",
+      "excerpt": "La ficha del trabajador tiene una pestaña Egreso para registrar su salida y, después, reincorporarlo.",
+      "tags": [
+        "recursos-humanos",
+        "egreso"
+      ],
+      "date": "2026-12-30",
+      "content": "# Recursos Humanos: egreso y reincorporación\n\n## Resumen\n\nLa ficha del trabajador tiene una pestaña Egreso para registrar su salida y, después, reincorporarlo.\n\n## Al registrar un egreso\n\n- Se indica fecha y motivo. Si hay préstamos vigentes, se elige qué pasa con la deuda: prepago, descuento en el finiquito o plan de pago.\n- En un finiquito que no cubre la deuda, se pagan primero los préstamos más antiguos y el resto pasa a un plan de pago.\n- Los préstamos sin entregar se anulan y las solicitudes abiertas se rechazan.\n- El trabajador deja de poder pedir préstamos y bonificaciones y de entrar al portal. Las bonificaciones pendientes se pueden pagar.\n\nSi el trabajador tiene deuda, quien registra el egreso necesita además permiso de Préstamos.\n\n## Reincorporar\n\nExige nivel 4 y un motivo. Los préstamos vigentes vuelven a la nómina; lo anulado o rechazado en el egreso no se recupera.\n\n## Pendiente\n\nProbar la pestaña en navegador.\n"
+    },
+    {
+      "filename": "20261230-rrhh-task-019-simulador-y-cartola.md",
+      "title": "\"Recursos Humanos: simulador y cartola del portal\"",
+      "excerpt": "El portal de trabajadores suma un simulador de préstamos y la descarga de la cartola en PDF.",
+      "tags": [
+        "recursos-humanos",
+        "portal"
+      ],
+      "date": "2026-12-30",
+      "content": "# Recursos Humanos: simulador y cartola del portal\n\n## Resumen\n\nEl portal de trabajadores suma un simulador de préstamos y la descarga de la cartola en PDF.\n\n## Simulador\n\nEligiendo tipo, monto y número de cuotas, muestra el plan con las mismas reglas que usa Recursos Humanos. Es referencial: no crea una solicitud ni guarda datos. En préstamos en UF indica la fecha del valor de UF usado.\n\n## Cartola\n\nUn PDF con los préstamos del trabajador, sus cuotas y las bonificaciones. Solo contiene sus propios datos.\n\n## Pendiente\n\nProbar en navegador la pantalla y la descarga con sesión iniciada.\n"
+    },
+    {
+      "filename": "20261230-rrhh-task-018-solicitudes-en-linea.md",
+      "title": "\"Recursos Humanos: solicitudes en línea\"",
+      "excerpt": "El trabajador pide desde el portal un préstamo, una bonificación o un cambio de teléfono o dirección, y Recursos Humanos lo resuelve en el backoffice. Lo enviado viaja sellado: el portal no puede volv…",
+      "tags": [
+        "recursos-humanos",
+        "portal",
+        "solicitudes"
+      ],
+      "date": "2026-12-30",
+      "content": "# Recursos Humanos: solicitudes en línea\n\n## Resumen\n\nEl trabajador pide desde el portal un préstamo, una bonificación o un cambio de teléfono o dirección, y Recursos Humanos lo resuelve en el backoffice. Lo enviado viaja sellado: el portal no puede volver a leerlo.\n\n## Qué puede hacer el trabajador\n\n- Enviar la solicitud con hasta 5 adjuntos (PDF, JPG o PNG, 10 MB cada uno).\n- Ver su estado y las respuestas.\n- Agregar antecedentes cuando la solicitud queda «Con observaciones».\n\n## Qué puede hacer Recursos Humanos\n\nEn Recursos Humanos → Solicitudes:\n\n- Aceptar, corrigiendo antes los datos si hace falta. Un préstamo queda «Solicitado» y quien lo aceptó puede aprobarlo; una bonificación queda «Pendiente», con las mismas reglas del alta manual; un cambio de datos actualiza solo teléfono y dirección.\n- Rechazar o pedir antecedentes, con un motivo que el trabajador ve. Una solicitud «Con observaciones» también se puede rechazar.\n\nEl trabajador recibe un correo que avisa que hay respuesta, sin montos ni motivos. Para que incluya el enlace hay que definir `PORTAL_TRABAJADORES_URL` en la configuración del backoffice.\n\n## Corrección incluida\n\nLas pantallas del portal entregadas en TASK-017 mostraban mal los textos con comillas o apóstrofos (doble escape). Quedó corregido.\n\n## Pendiente\n\n- Probar en navegador las pantallas con sesión iniciada.\n- El egreso todavía no rechaza las solicitudes abiertas (TASK-021).\n"
+    },
+    {
+      "filename": "20261230-rrhh-task-017-portal-trabajadores.md",
+      "title": "Recursos Humanos: portal de trabajadores (sitio, cuentas y consulta)",
+      "excerpt": "TASK-017 estaba pendiente. Las tablas rrhhportalcuentas y rrhhportalcodigos y las rutas de habilitar y bloquear ya existían en el instalador, sin código detrás.",
+      "tags": [],
+      "date": "2026-12-30",
+      "content": "# Recursos Humanos: portal de trabajadores (sitio, cuentas y consulta)\n\n## 1. Contexto / Estado previo\n\nTASK-017 estaba pendiente. Las tablas `rrhh_portal_cuentas` y `rrhh_portal_codigos` y las rutas de habilitar y bloquear ya existían en el instalador, sin código detrás.\n\n## 2. Porqué (motivación, problema, requisito)\n\nRF-027, RF-028 y RT-005: el trabajador consulta sus datos, préstamos y bonificaciones desde un sitio aislado del backoffice (ADR-0055).\n\n## 3. Qué cambió (lista detallada + diff resumido)\n\n- Sitio nuevo `sites_portal_trabajadores`: activación, acceso, recuperación, cambio de clave, resumen, datos, préstamos con cuotas y bonificaciones.\n- `FunctionsRrhhCuentas`: códigos de un solo uso, bloqueo por intentos, `VersionSesion` y comprobación de la cuenta, sin sesión ni salida.\n- Ficha del trabajador: pestaña Portal para habilitar y bloquear.\n- Archivo de GRANT por columnas para el usuario MySQL del portal (lo ejecuta el administrador).\n- No cambia ninguna tabla: no hay archivo de actualización `.sql`.\n- Se copian al sitio los estáticos (Bootstrap, iconos, jQuery), la fuente del captcha y la plantilla de correo del portal ciudadano.\n\n## 4. Alternativas descartadas y porqué\n\n- Enviar el código de activación desde el backoffice al habilitar: vence a los 15 minutos y habría que escribir códigos desde dos aplicaciones. Lo pide el trabajador en el portal.\n- Cargar estáticos o el captcha desde `sites_portal_ciudadano`: acopla dos sitios que se despliegan por separado.\n\n## 5. Impacto y compatibilidad\n\nEl portal nace apagado («Portal activo» en No). La ficha del trabajador suma una pestaña.\n\n## 6. Validación\n\nVer la evidencia en `projects/recursos-humanos/tasks/TASK-017.md`. Sin verificar: GRANT con el usuario real, envío de correo y pantallas con sesión en navegador.\n"
+    },
+    {
+      "filename": "20261230-regla-campos-sin-html-a-mano.md",
+      "title": "\"Formularios: no se escriben campos a mano\"",
+      "excerpt": "En los módulos de la plataforma los campos se crean siempre con la librería de formularios. Lo que esté fuera de los módulos se consulta antes de hacerlo.",
+      "tags": [
+        "formularios",
+        "reglas"
+      ],
+      "date": "2026-12-30",
+      "content": "# Formularios: no se escriben campos a mano\n\n## Resumen\n\nEn los módulos de la plataforma los campos se crean siempre con la librería de formularios. Lo que esté fuera de los módulos se consulta antes de hacerlo.\n\n## Qué cambia\n\n- La regla quedó escrita en las instrucciones que usan los proyectos nuevos.\n- Una prueba automática avisa si aparece un campo nuevo escrito a mano.\n"
+    },
+    {
+      "filename": "20261230-pruebas-sin-repeticiones.md",
+      "title": "\"Las pruebas ya no se repiten sin motivo\"",
+      "excerpt": "El sistema de pruebas recuerda lo que ya comprobó. Si nada ha cambiado, muestra el resultado anterior en menos de un segundo en lugar de ejecutarlo todo otra vez.",
+      "tags": [
+        "pruebas",
+        "rendimiento"
+      ],
+      "date": "2026-12-30",
+      "content": "# Las pruebas ya no se repiten sin motivo\n\n## Resumen\n\nEl sistema de pruebas recuerda lo que ya comprobó. Si nada ha cambiado, muestra el resultado anterior en menos de un segundo en lugar de ejecutarlo todo otra vez.\n\n## Descripción\n\n### Contexto\n\nCada vez que se pedía revisar un módulo, se ejecutaban todas sus pruebas, aunque acabaran de pasar.\n\n### Porqué\n\nEsas repeticiones gastaban tiempo y recursos sin aportar información nueva.\n\n### Descripción\n\n- Una prueba solo se repite si cambia algo que pueda afectar a su resultado.\n- Los fallos que ya se conocían se cuentan; solo se explican los nuevos.\n- La comprobación de que las pruebas detectan errores tiene ahora un límite y revisa solo la parte afectada.\n\n## Contenido del cambio\n\n- Herramienta de pruebas y normas de trabajo del equipo.\n- La aplicación no cambia.\n\n## Pendiente / Notas\n\n- La primera revisión de cada módulo sigue siendo completa: a partir de ella se guardan los resultados.\n"
+    },
+    {
+      "filename": "20261230-pantallas-internas-campos-estandar.md",
+      "title": "\"Pantallas internas con campos estándar\"",
+      "excerpt": "Las pantallas internas que aún tenían campos escritos a mano usan ahora la librería de formularios. No cambia lo que se envía al guardar.",
+      "tags": [
+        "formularios"
+      ],
+      "date": "2026-12-30",
+      "content": "# Pantallas internas con campos estándar\n\n## Resumen\n\nLas pantallas internas que aún tenían campos escritos a mano usan ahora la librería de formularios. No cambia lo que se envía al guardar.\n\n## Pendiente\n\nRecorrer en navegador: permisos de usuarios y tokens, tablero de oportunidades, cobranza, sesiones del Asistente IA, componentes de máquinas y filtros de CRM.\n"
+    },
+    {
+      "filename": "20261230-normas-pruebas-phpunit.md",
+      "title": "\"Nueva forma de probar la plataforma\"",
+      "excerpt": "Las guías del proyecto adoptan el nuevo sistema de pruebas. A partir de ahora toda prueba nueva ejecuta la aplicación sobre una copia temporal de la base de datos.",
+      "tags": [
+        "pruebas",
+        "documentacion"
+      ],
+      "date": "2026-12-30",
+      "content": "# Nueva forma de probar la plataforma\n\n## Resumen\n\nLas guías del proyecto adoptan el nuevo sistema de pruebas. A partir de ahora toda prueba nueva ejecuta la aplicación sobre una copia temporal de la base de datos.\n\n## Descripción\n\n### Contexto\n\nEl piloto con Bodegas demostró que las pruebas nuevas ocupan mucho menos y encuentran más errores.\n\n### Porqué\n\nLas guías seguían pidiendo el formato anterior, que obligaba a copiar código en cada archivo.\n\n### Descripción\n\n- Un solo documento explica cómo escribir y ejecutar una prueba.\n- Las pruebas antiguas de Bodegas se retiraron, con copia de seguridad.\n- El plan anterior de ampliar pruebas queda en pausa: lo que faltaba se hará directamente en el formato nuevo.\n\n## Contenido del cambio\n\nPara el uso diario de la plataforma no cambia nada. La pantalla interna de pruebas ya no muestra las de Bodegas, que se ejecutan con el comando nuevo.\n"
+    },
+    {
+      "filename": "20261230-migracion-pruebas-phpunit-piloto.md",
+      "title": "\"Pruebas más rápidas: piloto con PHPUnit\"",
+      "excerpt": "Todas las pruebas de la plataforma se ejecutan ahora con un solo comando, en paralelo y sobre una copia temporal de la base de datos. Las de Bodegas se reescribieron en un formato mucho más corto y se…",
+      "tags": [
+        "pruebas",
+        "bodegas",
+        "maquinas"
+      ],
+      "date": "2026-12-30",
+      "content": "# Pruebas más rápidas: piloto con PHPUnit\n\n## Resumen\n\nTodas las pruebas de la plataforma se ejecutan ahora con un solo comando, en paralelo y sobre una copia temporal de la base de datos. Las de Bodegas se reescribieron en un formato mucho más corto y se crearon las tres que faltaban en Máquinas. No cambia ninguna pantalla.\n\n## Detalle\n\n- Las pruebas nuevas usan la aplicación de verdad: crean, editan y borran registros en la copia, en lugar de revisar el texto del código.\n- Diecisiete reglas comunes revisan de una vez los 34 módulos.\n- La revisión encontró 16 defectos que siguen sin corregir. Los más importantes afectan al stock de bodegas al borrar movimientos y a la edición de zonas y racks.\n\n## Pendiente\n\nDecidir si se convierte el resto de los módulos y en qué orden se corrigen los defectos.\n"
+    },
+    {
+      "filename": "20261230-migracion-pruebas-phpunit-conversion.md",
+      "title": "\"Tres módulos más con las pruebas nuevas\"",
+      "excerpt": "Gestión documental, el asistente de correos y las automatizaciones se comprueban ya con el nuevo sistema de pruebas. Revisar toda la plataforma lleva menos de tres minutos.",
+      "tags": [
+        "pruebas",
+        "calidad"
+      ],
+      "date": "2026-12-30",
+      "content": "# Tres módulos más con las pruebas nuevas\n\n## Resumen\n\nGestión documental, el asistente de correos y las automatizaciones se comprueban ya con el nuevo sistema de pruebas. Revisar toda la plataforma lleva menos de tres minutos.\n\n## Descripción\n\n### Contexto\n\nBodegas fue el primer módulo en usar el nuevo sistema. Los tres siguientes eran los que más código de pruebas acumulaban.\n\n### Porqué\n\nLas pruebas anteriores eran lentas y a menudo solo leían el código, sin ejecutarlo.\n\n### Descripción\n\n- Las pruebas nuevas usan los tres módulos como lo haría una persona, sobre una copia temporal de los datos.\n- Los correos y servicios externos se simulan: ninguna prueba nueva sale a Internet.\n- La revisión final detectó trece pruebas del asistente de correos que se habían quedado sin convertir. Se recuperaron de la copia de seguridad.\n- Aparecieron tres defectos menores, anotados para corregirlos.\n\n## Contenido del cambio\n\nPara el uso diario de la plataforma no cambia nada. El equipo técnico puede comprobar un cambio en menos de un minuto por módulo.\n\n## Pendiente\n\nQuedan 29 módulos con las pruebas anteriores, que siguen funcionando. Cada uno se convertirá cuando se trabaje en él.\n"
+    },
+    {
+      "filename": "20261230-formularios-campos-rrhh-y-ocultos.md",
+      "title": "\"Formularios: campos estándar en Recursos Humanos\"",
+      "excerpt": "Las pantallas de Recursos Humanos y las casillas de permisos de otros módulos generan sus campos con la librería de formularios de la plataforma.",
+      "tags": [
+        "recursos-humanos",
+        "formularios"
+      ],
+      "date": "2026-12-30",
+      "content": "# Formularios: campos estándar en Recursos Humanos\n\n## Resumen\n\nLas pantallas de Recursos Humanos y las casillas de permisos de otros módulos generan sus campos con la librería de formularios de la plataforma.\n\n## Qué cambia para el usuario\n\n- Los datos que se envían al guardar son los mismos.\n- Algunas cajas de texto muestran ahora el nombre del campo como texto de ayuda.\n\n## Pendiente\n\n- Recorrer en navegador las pantallas cambiadas: préstamos (prepago, repactación, pago de cuotas, contrato), liquidaciones, importaciones, solicitudes, cierres, egreso y permisos.\n"
+    },
+    {
+      "filename": "20261230-defectos-graves-bodegas-terceros.md",
+      "title": "\"Bodegas y Terceros: stock correcto y permisos en su sitio\"",
+      "excerpt": "Se corrigen cuatro defectos que dejaban datos incorrectos en Bodegas y Terceros. Además, los usuarios con bodegas asignadas ya solo ven y crean movimientos en ellas.",
+      "tags": [
+        "bodegas",
+        "terceros",
+        "seguridad"
+      ],
+      "date": "2026-12-30",
+      "content": "# Bodegas y Terceros: stock correcto y permisos en su sitio\n\n## Resumen\n\nSe corrigen cuatro defectos que dejaban datos incorrectos en Bodegas y Terceros. Además, los usuarios con bodegas asignadas ya solo ven y crean movimientos en ellas.\n\n## Descripción\n\n### Contexto\n\nLas pruebas nuevas ejecutan la aplicación de verdad y encontraron errores que las anteriores no veían.\n\n### Porqué\n\nTres de los defectos cambiaban datos sin avisar y el cuarto impedía editar racks. Uno de ellos permitía además manipular una consulta desde el formulario.\n\n### Descripción\n\n- **Borrar movimientos de bodega** devuelve el stock correcto aunque un producto aparezca en dos líneas o se trate de un traspaso.\n- **Editar una zona** ya no la cambia de bodega, y **editar un rack** funciona en cualquier pasillo.\n- **Máquinas visibles de un usuario de Terceros**: los cambios se guardan en el usuario que se está editando. Antes iban a otro.\n- **Notificaciones de un usuario de Terceros**: el formulario ya no acepta usuarios de otra entidad ni valores manipulados.\n- **Límite por bodegas**: con la opción activa, la lista de ingresos, egresos y traspasos solo muestra los movimientos de las bodegas asignadas. Crear uno en otra bodega se rechaza.\n\n## Contenido del cambio\n\nSi la opción de permisos por bodega está activa, conviene revisar que cada usuario tenga sus bodegas asignadas: sin ninguna, su lista de movimientos aparece vacía. El arreglo no corrige datos anteriores, así que hay que revisar el stock de productos con movimientos borrados y las máquinas asignadas a usuarios de Terceros.\n"
+    },
+    {
+      "filename": "20261229-rrhh-task-020-importaciones.md",
+      "title": "\"Recursos Humanos: carga inicial desde Excel\"",
+      "excerpt": "Se pueden cargar trabajadores y préstamos vigentes desde un Excel.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: carga inicial desde Excel\n\n## Resumen\n\nSe pueden cargar trabajadores y préstamos vigentes desde un Excel.\n\n## Descripción\n\n### Contexto\n\nMódulo Recursos Humanos.\n\n### Porqué\n\nIngresarlos a mano era lento y propenso a errores.\n\n### Descripción\n\nSe revisa el archivo completo, se muestra un resumen y solo entonces se graba todo; repetir el archivo no duplica.\n\n## Contenido del cambio\n\nSe pueden cargar trabajadores y préstamos vigentes desde un Excel.\n\n## Notas\n\nEl Actualizador mostrará pendiente una actualización de base de datos. Cargas grandes conviene hacerlas fuera del horario de uso.\n"
+    },
+    {
+      "filename": "20261229-rrhh-task-015-widgets.md",
+      "title": "\"Recursos Humanos: widgets del inicio\"",
+      "excerpt": "El inicio muestra cuatro indicadores de Recursos Humanos.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: widgets del inicio\n\n## Resumen\n\nEl inicio muestra cuatro indicadores de Recursos Humanos.\n\n## Descripción\n\n### Contexto\n\nMódulo Recursos Humanos.\n\n### Porqué\n\nHabía que abrir cada informe.\n\n### Descripción\n\nCada usuario ve solo los indicadores de las secciones a las que tiene acceso.\n\n## Contenido del cambio\n\nEl inicio muestra cuatro indicadores de Recursos Humanos.\n\n## Notas\n\nSin breaking changes.\n"
+    },
+    {
+      "filename": "20261229-rrhh-task-013-correos.md",
+      "title": "\"Recursos Humanos: correos y avisos de cargas\"",
+      "excerpt": "Se pueden enviar correos a los trabajadores y avisar cargas por vencer.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: correos y avisos de cargas\n\n## Resumen\n\nSe pueden enviar correos a los trabajadores y avisar cargas por vencer.\n\n## Descripción\n\n### Contexto\n\nMódulo Recursos Humanos.\n\n### Porqué\n\nLos avisos se hacían fuera del sistema.\n\n### Descripción\n\nEnvío manual, aviso único por vencimiento, reintentos y control para no duplicar correos.\n\n## Contenido del cambio\n\nSe pueden enviar correos a los trabajadores y avisar cargas por vencer.\n\n## Notas\n\nLos crons de envío y avisos están sin activar. No se probó con correo real.\n"
+    },
+    {
+      "filename": "20261229-rrhh-task-012-presupuestos.md",
+      "title": "\"Recursos Humanos: presupuestos y su informe\"",
+      "excerpt": "Se puede fijar un presupuesto anual por beneficio y ver cuánto se ha gastado.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: presupuestos y su informe\n\n## Resumen\n\nSe puede fijar un presupuesto anual por beneficio y ver cuánto se ha gastado.\n\n## Descripción\n\n### Contexto\n\nMódulo Recursos Humanos.\n\n### Porqué\n\nNo se podía comparar el gasto en beneficios con lo previsto.\n\n### Descripción\n\nPresupuestos por beneficio y año, informe con saldo y porcentaje, y aviso al registrar una bonificación que se acerca al límite o lo supera.\n\n## Contenido del cambio\n\nSe puede fijar un presupuesto anual por beneficio y ver cuánto se ha gastado.\n\n## Notas\n\nSin breaking changes.\n"
+    },
+    {
+      "filename": "20261229-rrhh-informe-presupuesto-sin-presupuesto.md",
+      "title": "\"Recursos Humanos: gasto sin presupuesto en el informe\"",
+      "excerpt": "El informe muestra también el gasto de beneficios sin presupuesto.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: gasto sin presupuesto en el informe\n\n## Resumen\n\nEl informe muestra también el gasto de beneficios sin presupuesto.\n\n## Descripción\n\n### Contexto\n\nMódulo Recursos Humanos.\n\n### Porqué\n\nEse gasto quedaba invisible.\n\n### Descripción\n\nAparece como «Sin presupuesto», con un total aparte.\n\n## Contenido del cambio\n\nEl informe muestra también el gasto de beneficios sin presupuesto.\n\n## Notas\n\nEl total de saldo no descuenta ese gasto.\n"
+    },
+    {
+      "filename": "20261229-rrhh-importacion-datos-previsionales.md",
+      "title": "\"Recursos Humanos: AFP, salud y banco en la carga inicial\"",
+      "excerpt": "La carga inicial trae también los datos previsionales y bancarios.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: AFP, salud y banco en la carga inicial\n\n## Resumen\n\nLa carga inicial trae también los datos previsionales y bancarios.\n\n## Descripción\n\n### Contexto\n\nMódulo Recursos Humanos.\n\n### Porqué\n\nEvita completar cada ficha a mano.\n\n### Descripción\n\nCinco columnas nuevas y opcionales en la hoja de trabajadores.\n\n## Contenido del cambio\n\nLa carga inicial trae también los datos previsionales y bancarios.\n\n## Notas\n\nLas plantillas descargadas antes (10 columnas) se rechazan: hay que descargar la nueva. En celdas sin formato Texto, Excel quita los ceros iniciales de la cuenta.\n"
+    },
+    {
+      "filename": "20261229-rrhh-correos-sin-correo-vigente.md",
+      "title": "\"Recursos Humanos: envíos pendientes sin correo vigente\"",
+      "excerpt": "Ya no se envían correos a direcciones que se quitaron de la ficha.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: envíos pendientes sin correo vigente\n\n## Resumen\n\nYa no se envían correos a direcciones que se quitaron de la ficha.\n\n## Descripción\n\n### Contexto\n\nMódulo Recursos Humanos.\n\n### Porqué\n\nPodía llegar a una dirección obsoleta.\n\n### Descripción\n\nEl envío queda marcado como fallido y se puede reintentar tras corregir el correo.\n\n## Contenido del cambio\n\nYa no se envían correos a direcciones que se quitaron de la ficha.\n\n## Notas\n\nSin breaking changes.\n"
+    },
+    {
+      "filename": "20261229-rrhh-borrar-ficha-importada.md",
+      "title": "\"Recursos Humanos: borrar fichas cargadas por error\"",
+      "excerpt": "Una ficha cargada por error se puede borrar.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: borrar fichas cargadas por error\n\n## Resumen\n\nUna ficha cargada por error se puede borrar.\n\n## Descripción\n\n### Contexto\n\nMódulo Recursos Humanos.\n\n### Porqué\n\nNo había forma de eliminarla.\n\n### Descripción\n\nSolo si no tiene movimientos posteriores a la carga.\n\n## Contenido del cambio\n\nUna ficha cargada por error se puede borrar.\n\n## Notas\n\nLa persona sigue registrada en Entidades.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-valor-uf.md",
+      "title": "\"Recursos Humanos: el valor de la UF, con fecha verificada\"",
+      "excerpt": "La plataforma obtiene la UF de tres fuentes y solo acepta la de la fecha pedida.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: el valor de la UF, con fecha verificada\n\n## Resumen\n\nLa plataforma obtiene la UF de tres fuentes y solo acepta la de la fecha pedida.\n\n## Descripción\n\n### Contexto\n\nLos préstamos en UF necesitan el valor del día.\n\n### Porqué\n\nUna fuente atrasada puede cobrar un monto incorrecto sin que se note.\n\n### Descripción\n\nSe probaron las fuentes en orden, se guarda cada valor por fecha y un cron la carga cada mañana.\n\n## Contenido del cambio\n\nSi ninguna fuente responde, se pide el valor a mano; nunca se calcula con cero.\n\n## Notas\n\nEl cron nace inactivo: hay que activarlo.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-trabajadores.md",
+      "title": "\"Recursos Humanos: ficha del trabajador\"",
+      "excerpt": "Ya se puede crear y mantener la ficha laboral de cada trabajador.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: ficha del trabajador\n\n## Resumen\n\nYa se puede crear y mantener la ficha laboral de cada trabajador.\n\n## Descripción\n\n### Contexto\n\nEl módulo solo tenía la pantalla de Configuración.\n\n### Porqué\n\nPréstamos, bonificaciones y sueldos parten de esta ficha.\n\n### Descripción\n\nListado, búsqueda, alta a partir de una entidad y resumen con datos, cargas y contactos.\n\n## Contenido del cambio\n\nCada cambio de sueldo queda en un historial. Una ficha con movimientos no se puede borrar.\n\n## Notas\n\nSin breaking changes. Aún no se ha probado en navegador.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-sueldos.md",
+      "title": "\"Recursos Humanos: reajustes de sueldo\"",
+      "excerpt": "Se pueden reajustar sueldos en lote y revertir un reajuste.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: reajustes de sueldo\n\n## Resumen\n\nSe pueden reajustar sueldos en lote y revertir un reajuste.\n\n## Descripción\n\n### Contexto\n\nEl módulo ya gestionaba préstamos y bonificaciones.\n\n### Porqué\n\nCompletar la gestión de personas y pagos.\n\n### Descripción\n\nSe pueden reajustar sueldos en lote y revertir un reajuste.\n\n## Contenido del cambio\n\nSe pueden reajustar sueldos en lote y revertir un reajuste.\n\n## Notas\n\nSin breaking changes.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-prestamos.md",
+      "title": "\"Recursos Humanos: préstamos y cuotas\"",
+      "excerpt": "Ya se pueden registrar, aprobar, entregar y cobrar préstamos a trabajadores.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: préstamos y cuotas\n\n## Resumen\n\nYa se pueden registrar, aprobar, entregar y cobrar préstamos a trabajadores.\n\n## Descripción\n\n### Contexto\n\nEl módulo tenía la configuración y la ficha del trabajador.\n\n### Porqué\n\nEs la función central de la gestión de préstamos.\n\n### Descripción\n\nSolicitud, aprobación con tope de endeudamiento, entrega con plan de cuotas, pago directo y anulación.\n\n## Contenido del cambio\n\nLa ficha del trabajador muestra sus préstamos.\n\n## Notas\n\nSin breaking changes. La subida del respaldo escaneado llega más adelante: hasta entonces solo se entregan préstamos de tipos sin firma.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-prestamos-controles.md",
+      "title": "\"Recursos Humanos: controles sobre préstamos\"",
+      "excerpt": "Controles más estrictos al aprobar préstamos y al mostrarlos.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: controles sobre préstamos\n\n## Resumen\n\nControles más estrictos al aprobar préstamos y al mostrarlos.\n\n## Descripción\n\n### Contexto\n\nQuien modificaba un préstamo podía aprobarlo.\n\n### Porqué\n\nSeparar quién prepara de quién aprueba.\n\n### Descripción\n\nQuien editó un préstamo no lo aprueba. El tope usa la UF del día. La pestaña Préstamos exige permiso.\n\n## Contenido del cambio\n\nIncluye una actualización de base de datos.\n\n## Notas\n\nSin breaking changes. Instalar la actualización de base de datos antes de usar préstamos.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-prepago.md",
+      "title": "\"Recursos Humanos: prepago y repactación\"",
+      "excerpt": "Se pueden prepagar y repactar préstamos.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: prepago y repactación\n\n## Resumen\n\nSe pueden prepagar y repactar préstamos.\n\n## Descripción\n\n### Contexto\n\nSolo se podían pagar cuotas.\n\n### Porqué\n\nLos trabajadores adelantan pagos o necesitan cambiar su plan.\n\n### Descripción\n\nPrepago total o parcial y nuevo plan de cuotas, con vista previa antes de confirmar.\n\n## Contenido del cambio\n\nRegistrar un prepago con más de cinco días de atraso requiere el nivel de permiso más alto.\n\n## Notas\n\nSin breaking changes. Aún no se ha probado en navegador.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-liquidacion-prestamos.md",
+      "title": "\"Recursos Humanos: liquidación de préstamos\"",
+      "excerpt": "Se puede generar y confirmar el descuento mensual por nómina.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: liquidación de préstamos\n\n## Resumen\n\nSe puede generar y confirmar el descuento mensual por nómina.\n\n## Descripción\n\n### Contexto\n\nYa existían los préstamos.\n\n### Porqué\n\nCompletar la gestión mensual.\n\n### Descripción\n\nArchivo de nómina, plantilla de descuentos, conciliación y registro de pagos.\n\n## Contenido del cambio\n\nArchivo de nómina, plantilla de descuentos, conciliación y registro de pagos.\n\n## Notas\n\nSin breaking changes. El formato de nómina debe validarse con el sistema de remuneraciones.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-liquidacion-bonificaciones.md",
+      "title": "\"Recursos Humanos: liquidación de bonificaciones\"",
+      "excerpt": "Se pueden pagar bonificaciones en lote.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: liquidación de bonificaciones\n\n## Resumen\n\nSe pueden pagar bonificaciones en lote.\n\n## Descripción\n\n### Contexto\n\nEl módulo ya gestionaba préstamos y bonificaciones.\n\n### Porqué\n\nCompletar y asegurar los pagos.\n\n### Descripción\n\nReúne las pendientes, permite confirmar el pago o anular.\n\n## Contenido del cambio\n\nReúne las pendientes, permite confirmar el pago o anular.\n\n## Notas\n\nSin breaking changes. Aún no se ha probado en navegador.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-instalador.md",
+      "title": "\"Recursos Humanos: primer paso del módulo, su instalador\"",
+      "excerpt": "Comienza el módulo de Recursos Humanos. Su instalador crea las tablas, carga los catálogos y registra los permisos.",
+      "tags": [
+        "recursos-humanos",
+        "instalador"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: primer paso del módulo, su instalador\n\n## Resumen\n\nComienza el módulo de Recursos Humanos. Su instalador crea las tablas, carga los catálogos y registra los permisos.\n\n## Descripción\n\n### Contexto\n\nEl módulo estaba especificado, sin código.\n\n### Porqué\n\nTodo lo demás (fichas, préstamos, bonificaciones y portal) necesita estas tablas y permisos.\n\n### Descripción\n\nSe creó `recursosHumanosInstaller` con 35 tablas, catálogos iniciales y 18 permisos. Sus datos quedan fuera del MCP y de las consultas por IA. Se probó instalar, reinstalar y desinstalar en una base temporal.\n\n## Contenido del cambio\n\nEl instalador se puede repetir sin duplicar datos ni pisar catálogos editados. Las pantallas llegan en las siguientes entregas.\n\n## Notas\n\nSin breaking changes. Conviene esperar a las pantallas antes de instalarlo en un entorno de uso.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-informes.md",
+      "title": "\"Recursos Humanos: informes\"",
+      "excerpt": "Informes de trabajadores, cargas, préstamos y bonificaciones, exportables a Excel.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: informes\n\n## Resumen\n\nInformes de trabajadores, cargas, préstamos y bonificaciones, exportables a Excel.\n\n## Descripción\n\n### Contexto\n\nEl módulo ya gestionaba préstamos y bonificaciones.\n\n### Porqué\n\nCompletar la gestión de personas y pagos.\n\n### Descripción\n\nInformes de trabajadores, cargas, préstamos y bonificaciones, exportables a Excel.\n\n## Contenido del cambio\n\nInformes de trabajadores, cargas, préstamos y bonificaciones, exportables a Excel.\n\n## Notas\n\nSin breaking changes.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-firma-contrato.md",
+      "title": "\"Recursos Humanos: firma del contrato y reversa de sueldos\"",
+      "excerpt": "El contrato lo firman trabajador y representante, con más controles.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: firma del contrato y reversa de sueldos\n\n## Resumen\n\nEl contrato lo firman trabajador y representante, con más controles.\n\n## Descripción\n\n### Contexto\n\nSolo firmaba el trabajador.\n\n### Porqué\n\nLa institución también debe firmar y no debe poder entregarse sin firma válida.\n\n### Descripción\n\nFirma en dos pasos, regenerar contrato, borrar escaneados y reversa de reajustes en orden inverso.\n\n## Contenido del cambio\n\nIncluye actualizaciones de base de datos y el correo del representante en Configuración.\n\n## Notas\n\nSin breaking changes. La firma electrónica aún no se ha probado con correo real.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-controles-pago.md",
+      "title": "\"Recursos Humanos: controles en los pagos\"",
+      "excerpt": "Controles más estrictos al pagar.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: controles en los pagos\n\n## Resumen\n\nControles más estrictos al pagar.\n\n## Descripción\n\n### Contexto\n\nEl módulo ya gestionaba préstamos y bonificaciones.\n\n### Porqué\n\nCompletar y asegurar los pagos.\n\n### Descripción\n\nConfirmación con total, fecha del pago directo limitada, abono con permiso de préstamos y boletas solo dentro de la vigencia de la carga.\n\n## Contenido del cambio\n\nConfirmación con total, fecha del pago directo limitada, abono con permiso de préstamos y boletas solo dentro de la vigencia de la carga.\n\n## Notas\n\nSin breaking changes. El archivo de nómina adopta el formato anterior.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-contrato-prestamo.md",
+      "title": "\"Recursos Humanos: contrato y firma del préstamo\"",
+      "excerpt": "Se genera el contrato del préstamo y se firma o se adjunta escaneado.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: contrato y firma del préstamo\n\n## Resumen\n\nSe genera el contrato del préstamo y se firma o se adjunta escaneado.\n\n## Descripción\n\n### Contexto\n\nEl módulo ya gestionaba préstamos y bonificaciones.\n\n### Porqué\n\nCompletar la gestión de personas y pagos.\n\n### Descripción\n\nSe genera el contrato del préstamo y se firma o se adjunta escaneado.\n\n## Contenido del cambio\n\nSe genera el contrato del préstamo y se firma o se adjunta escaneado.\n\n## Notas\n\nSin breaking changes.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-configuracion.md",
+      "title": "\"Recursos Humanos: pantalla de Configuración\"",
+      "excerpt": "Primera pantalla del módulo: ajustes generales, texto del contrato de préstamo y catálogos.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: pantalla de Configuración\n\n## Resumen\n\nPrimera pantalla del módulo: ajustes generales, texto del contrato de préstamo y catálogos.\n\n## Descripción\n\n### Contexto\n\nEl módulo tenía tablas y cálculos, sin pantallas.\n\n### Porqué\n\nLas demás funciones dependen de estos ajustes y catálogos.\n\n### Descripción\n\nUna sola pantalla con pestañas, con vista previa del contrato y protección de los catálogos en uso.\n\n## Contenido del cambio\n\nRRHH podrá ajustar el módulo sin intervención técnica.\n\n## Notas\n\nSin breaking changes. Aún no se ha probado en navegador.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-condiciones-beneficios.md",
+      "title": "\"Recursos Humanos: condiciones y respaldos de los beneficios\"",
+      "excerpt": "Cada beneficio conserva sus condiciones y marca si exige un documento.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: condiciones y respaldos de los beneficios\n\n## Resumen\n\nCada beneficio conserva sus condiciones y marca si exige un documento.\n\n## Descripción\n\n### Contexto\n\nLos beneficios se cargaban sin sus condiciones.\n\n### Porqué\n\nDecisión del usuario tras revisar el instalador.\n\n### Descripción\n\nSe agregó el texto de condiciones y se marcó el respaldo en 17 beneficios.\n\n## Contenido del cambio\n\nAl registrar una bonificación se sabrá qué documento pide cada beneficio.\n\n## Notas\n\nSin breaking changes ni acción requerida.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-calculo.md",
+      "title": "\"Recursos Humanos: un solo cálculo para préstamos y bonificaciones\"",
+      "excerpt": "Cuotas, abonos, prepagos y cobertura se calculan en un único lugar del servidor.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: un solo cálculo para préstamos y bonificaciones\n\n## Resumen\n\nCuotas, abonos, prepagos y cobertura se calculan en un único lugar del servidor.\n\n## Descripción\n\n### Contexto\n\nEl sistema anterior calculaba en el navegador.\n\n### Porqué\n\nEvitar diferencias entre pantallas y montos manipulables.\n\n### Descripción\n\nSe creó el helper de cálculo y sus pruebas.\n\n## Contenido del cambio\n\nEl backoffice y el portal mostrarán los mismos montos.\n\n## Notas\n\nSin breaking changes ni acción requerida.\n"
+    },
+    {
+      "filename": "20261229-recursos-humanos-bonificaciones.md",
+      "title": "\"Recursos Humanos: bonificaciones\"",
+      "excerpt": "Se pueden registrar bonificaciones y abonarlas a préstamos.",
+      "tags": [
+        "recursos-humanos"
+      ],
+      "date": "2026-12-29",
+      "content": "# Recursos Humanos: bonificaciones\n\n## Resumen\n\nSe pueden registrar bonificaciones y abonarlas a préstamos.\n\n## Descripción\n\n### Contexto\n\nYa existían los préstamos.\n\n### Porqué\n\nCompletar la gestión mensual.\n\n### Descripción\n\nAlta individual y masiva, respaldos adjuntos, tope anual y abono a préstamos.\n\n## Contenido del cambio\n\nAlta individual y masiva, respaldos adjuntos, tope anual y abono a préstamos.\n\n## Notas\n\nSin breaking changes.\n"
+    },
+    {
+      "filename": "20261229-instalador-nucleo-al-dia.md",
+      "title": "\"Instalador: núcleo al día\"",
+      "excerpt": "Una instalación nueva trae el núcleo actual.",
+      "tags": [
+        "instalador"
+      ],
+      "date": "2026-12-29",
+      "content": "# Instalador: núcleo al día\n\n## Resumen\n\nUna instalación nueva trae el núcleo actual.\n\n## Descripción\n\n### Contexto\n\nEl archivo de instalación estaba atrasado.\n\n### Porqué\n\nInstalaciones nuevas nacían sin la geografía actual ni las tablas recientes del núcleo.\n\n### Descripción\n\nGeografía oficial con códigos, categorías de menú, tablas de soporte y correo del usuario demo corregido.\n\n## Contenido del cambio\n\nSolo el núcleo; los módulos se instalan como antes.\n\n## Notas\n\nNo cambia instalaciones existentes.\n"
+    },
+    {
+      "filename": "20261229-documentacion-capturas-modulo-archivos.md",
+      "title": "Documentación del módulo archivos puesta al día",
+      "excerpt": "Contexto: la documentación del Gestor de Archivos describía una versión anterior del explorador y no tenía capturas.",
+      "tags": [],
+      "date": "2026-12-29",
+      "content": "# Documentación del módulo `archivos` puesta al día\n\n## Descripción\n\n**Contexto:** la documentación del Gestor de Archivos describía una versión anterior del explorador y no tenía capturas.\n\n**Porqué:** reflejar las correcciones recientes y mostrar la pantalla.\n\n**Detalle:** se revisaron los documentos del módulo y se añadieron tres capturas (cuadrícula, lista y vista previa), hechas con datos de ejemplo.\n\nDurante la revisión se detectó que la pantalla hoy no puede abrirse con ningún nivel de permiso y que la vista previa y la descarga apuntan a una ubicación equivocada. Ambos puntos quedan documentados y pendientes de corrección.\n"
+    },
+    {
+      "filename": "20261229-auditoria-tablas-instaladores.md",
+      "title": "\"Auditoría de tablas e instaladores\"",
+      "excerpt": "Todas las tablas de la base salen de algún instalador.",
+      "tags": [
+        "instalador"
+      ],
+      "date": "2026-12-29",
+      "content": "# Auditoría de tablas e instaladores\n\n## Resumen\n\nTodas las tablas de la base salen de algún instalador.\n\n## Descripción\n\n### Contexto\n\nRevisión posterior a la actualización del instalador.\n\n### Porqué\n\nConfirmar que una instalación nueva puede reproducir la base.\n\n### Descripción\n\nSe instaló todo en una base temporal y se comparó.\n\n## Contenido del cambio\n\nSin cambios de código.\n\n## Notas\n\nLa comparación es de tablas y columnas, no de datos.\n"
+    },
+    {
+      "filename": "20261229-archivos-nivel-ruta-vista-previa.md",
+      "title": "Gestor de Archivos: acceso y vista previa corregidos",
+      "excerpt": "Contexto: parte de los usuarios veía la opción en el menú pero recibía \"página no encontrada\", y la vista previa no encontraba los archivos.",
+      "tags": [],
+      "date": "2026-12-29",
+      "content": "# Gestor de Archivos: acceso y vista previa corregidos\n\n## Descripción\n\n**Contexto:** parte de los usuarios veía la opción en el menú pero recibía \"página no encontrada\", y la vista previa no encontraba los archivos.\n\n**Porqué:** dejar la pantalla utilizable y con los mismos niveles de permiso que el resto de la plataforma.\n\n**Detalle:** la pantalla se abre desde el nivel de solo lectura; subir y crear carpetas requiere nivel 3 y borrar requiere nivel 4. La vista previa y la descarga apuntan a la ubicación correcta. Las instalaciones existentes deben aplicar la actualización de base de datos incluida.\n"
+    },
+    {
+      "filename": "20261228-tercera-revision-instrucciones-ia.md",
+      "title": "\"Guías de IA contrastadas con el código\"",
+      "excerpt": "Se revisaron de nuevo las guías que usan los agentes de IA y se corrigieron las que no coincidían con la aplicación real.",
+      "tags": [
+        "documentacion",
+        "ia"
+      ],
+      "date": "2026-12-28",
+      "content": "# Guías de IA contrastadas con el código\n\n## Resumen\n\nSe revisaron de nuevo las guías que usan los agentes de IA y se corrigieron las que no coincidían con la aplicación real.\n\n## Descripción\n\n### Contexto\n\nLas revisiones anteriores resolvieron contradicciones entre guías. Faltaba comprobar si lo que dicen coincide con el código.\n\n### Porqué\n\nUna guía desfasada lleva a duplicar funciones, copiar ejemplos incompletos o dar por fallidas comprobaciones correctas.\n\n### Descripción\n\nSe compararon las guías con el código y con el estado de las decisiones de arquitectura, y se corrigió cada diferencia.\n\n## Contenido del cambio\n\n- Antes de escribir una función nueva, los agentes buscan también en la carpeta de funciones compartidas.\n- Los ejemplos de listados incluyen la carga por bloques.\n- La lista de decisiones de arquitectura vigentes está completa.\n- El inventario de módulos refleja los controladores, pruebas y widgets que existen.\n- Dos comprobaciones automáticas dejan de dar falsos errores.\n\n## Notas\n\nSin breaking changes ni acción requerida. No cambia código de la aplicación.\n"
+    },
+    {
+      "filename": "20261228-password-largo-minimo-8.md",
+      "title": "\"Contraseñas de al menos 8 caracteres por defecto\"",
+      "excerpt": "Al restablecer una contraseña, el mínimo por defecto pasa de 3 a 8 caracteres.",
+      "tags": [
+        "seguridad"
+      ],
+      "date": "2026-12-28",
+      "content": "# Contraseñas de al menos 8 caracteres por defecto\n\n## Resumen\n\nAl restablecer una contraseña, el mínimo por defecto pasa de 3 a 8 caracteres.\n\n## Descripción\n\n### Contexto\n\nEl valor por defecto permitía contraseñas de 3 caracteres.\n\n### Porqué\n\nEra demasiado corto para un entorno de producción.\n\n### Descripción\n\nSe cambió el valor por defecto de la política y se actualizaron sus pruebas y documentos.\n\n## Contenido del cambio\n\nLas contraseñas nuevas creadas al restablecer son más difíciles de adivinar. Las existentes siguen funcionando.\n\n## Notas\n\nEl cambio de contraseña desde el perfil y el alta de usuarios mantienen su mínimo anterior. Quien haya guardado otro valor en las opciones lo conserva.\n"
+    },
+    {
+      "filename": "20261228-documentacion-raiz.md",
+      "title": "\"La documentación principal vuelve a reflejar la plataforma\"",
+      "excerpt": "Se actualizaron los documentos de la raíz de coreEngine: módulos nuevos, modelo de datos completo, arquitectura, seguridad, instalación y operación.",
+      "tags": [
+        "documentacion"
+      ],
+      "date": "2026-12-28",
+      "content": "# La documentación principal vuelve a reflejar la plataforma\n\n## Resumen\n\nSe actualizaron los documentos de la raíz de coreEngine: módulos nuevos, modelo de datos completo, arquitectura, seguridad, instalación y operación.\n\n## Descripción\n\n### Contexto\n\nLa plataforma creció más rápido que su documentación: faltaban módulos como CRM, gestión documental, firma electrónica o buscador.\n\n### Porqué\n\nQuien instala, opera o amplía la plataforma necesita saber qué existe y de qué depende.\n\n### Descripción\n\nSe contrastaron los documentos con el código de los módulos y de `vendors/` y se corrigieron las diferencias. Los usuarios de la demo indican ahora qué incluye cada rol.\n\n## Contenido del cambio\n\nUn catálogo de módulos completo, un modelo de datos con todas las tablas y guías de instalación y seguridad al día.\n\n## Notas\n\nSin breaking changes ni acción requerida.\n"
+    },
+    {
+      "filename": "20261228-decisiones-tercera-revision-instrucciones-ia.md",
+      "title": "\"Decisiones pendientes de las guías de IA, resueltas\"",
+      "excerpt": "Se cerraron los puntos que la última revisión de las guías de IA había dejado a decisión del equipo.",
+      "tags": [
+        "documentacion",
+        "ia"
+      ],
+      "date": "2026-12-28",
+      "content": "# Decisiones pendientes de las guías de IA, resueltas\n\n## Resumen\n\nSe cerraron los puntos que la última revisión de las guías de IA había dejado a decisión del equipo.\n\n## Descripción\n\n### Contexto\n\nLa revisión detectó reglas que chocaban entre sí o con la aplicación, pero que requerían una decisión.\n\n### Porqué\n\nMientras una regla admite dos lecturas, cada agente puede aplicarla de forma distinta.\n\n### Descripción\n\nEl equipo aprobó las recomendaciones y se aplicaron en las guías afectadas.\n\n## Contenido del cambio\n\n- Las guías para cargar catálogos iniciales dicen lo mismo en todos los documentos.\n- La auditoría de seguridad distingue las rutas públicas autorizadas de las que no lo están.\n- Hay una regla escrita para evitar datos antiguos cuando dos personas guardan a la vez.\n- Los documentos ya no mencionan como vigente un archivo que se retiró.\n\n## Notas\n\nSin breaking changes ni acción requerida. No cambia código de la aplicación.\n"
+    },
+    {
+      "filename": "20261228-decisiones-auditoria-instrucciones-ia.md",
+      "title": "\"Reglas más claras para los agentes de IA\"",
+      "excerpt": "Se resolvieron las contradicciones que la auditoría de instrucciones había dejado a decisión del equipo.",
+      "tags": [
+        "documentacion",
+        "ia"
+      ],
+      "date": "2026-12-28",
+      "content": "# Reglas más claras para los agentes de IA\n\n## Resumen\n\nSe resolvieron las contradicciones que la auditoría de instrucciones había dejado a decisión del equipo.\n\n## Descripción\n\n### Contexto\n\nAlgunas guías daban órdenes opuestas y hacía falta elegir una.\n\n### Porqué\n\nCon dos reglas contradictorias, cada agente podía actuar de forma distinta.\n\n### Descripción\n\nCada punto se decidió por cuestionario y se aplicó en las guías afectadas.\n\n## Contenido del cambio\n\n- Un borrado impedido por datos dependientes responde 400.\n- Los agentes de pruebas y diagnóstico pueden dejar evidencia en `validation/` en proyectos SDD.\n- El ADR-0011 figura como sustituido por el ADR-0031.\n- Los límites de lectura y de tamaño de los documentos son realistas.\n\n## Notas\n\nSin breaking changes ni acción requerida. No cambia código de la aplicación.\n"
+    },
+    {
+      "filename": "20261228-auditoria-instrucciones-ia.md",
+      "title": "\"Las guías para la IA vuelven a coincidir con el código\"",
+      "excerpt": "Se revisaron las instrucciones que usan los agentes de IA y se corrigieron las que contradecían el código.",
+      "tags": [
+        "documentacion",
+        "ia"
+      ],
+      "date": "2026-12-28",
+      "content": "# Las guías para la IA vuelven a coincidir con el código\n\n## Resumen\n\nSe revisaron las instrucciones que usan los agentes de IA y se corrigieron las que contradecían el código.\n\n## Descripción\n\n### Contexto\n\nLas guías y skills se escribieron en distintos momentos y el código siguió avanzando.\n\n### Porqué\n\nUna guía desfasada lleva a la IA a recortar exportaciones, a rechazar código correcto o a leer el método equivocado.\n\n### Descripción\n\nSe contrastaron `AGENTS.md`, las skills y la documentación de arquitectura con el código, y se corrigieron las diferencias.\n\n## Contenido del cambio\n\n- La exportación a PDF figura como disponible y el tope de Excel es el real.\n- La guía de escape de salida sigue la norma vigente (ADR-0042).\n- Las referencias al código nombran el método en lugar del número de línea.\n\n## Notas\n\nSin breaking changes ni acción requerida. No cambia código de la aplicación.\n"
+    },
+    {
       "filename": "20261226-upgrade-tablas-sistema-mariadb-local.md",
       "title": "La base de datos local vuelve a sincronizarse sin el error 558",
       "excerpt": "Se corrigió la causa del error 558 que impedía sincronizar la base de datos local con herramientas como Navicat.",
